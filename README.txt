@@ -1,1 +1,3 @@
-LifeUndo V3 beta. Replace index.html and sw.js in existing repository. Same local storage key as V2. Export backup before updating. Receipt assistant uses pasted text, not built-in OCR. Verify all suggestions. No payments or AI service. Test on iPhone.
+LifeUndo V10 development beta. See LAUNCH-CHECKLIST.txt. No billing enabled. Existing guest records use the original storage key. Cloud setup and device testing required.
+
+V10.1: project URL and publishable key preconfigured. Live authentication and security not tested. Configure Auth Site URL to deployed app URL before signup. Do not rerun backend.sql if already installed.

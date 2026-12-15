@@ -1,0 +1,4 @@
+LifeUndo V10 consolidated development beta
+Deploy index.html, accounts.js, sw.js, manifest.webmanifest and both icons. Back up guest records first. Run backend.sql in a NEW Supabase project only; configure public key, email verification and owner UUID. Never publish service role keys.
+Test guest migration, account A/B isolation, sign-out, backup restore, deletion, expired tokens, OCR and offline behavior on iPhone. Verify database RLS with two real test users. Signed-in records are temporary until manually backed up.
+Before commercial release: select commercial hosting; verify trademark, privacy notices, applicable privacy rights, processor terms, retention and security; obtain legal review. Pin and audit OCR dependencies; assess third-party script risk. Configure payment provider, verified server webhooks and server-enforced entitlements, cancellation and refund flows. Billing is not implemented or enabled. No refund eligibility guarantees.
