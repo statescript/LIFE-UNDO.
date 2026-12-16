@@ -1,0 +1,35 @@
+LIFEUNDO — LEGAL AND IP LAUNCH GATE (V18, 2026-12-15)
+Status: private development beta only. Not attorney-reviewed and not a guarantee of legal compliance.
+
+Implemented in this version:
+- In-app privacy notice and beta terms accessible without an account.
+- Clear private-beta status and consent checkbox before creating a test account.
+- Recovery Radar uses only user-entered facts and arithmetic, not automated merchant policy or eligibility determinations.
+- No payment, bank integration, email access or third-party AI API introduced.
+- Users control copying and exporting request drafts. The app does not send requests.
+- Evidence checklists store only self-reported readiness flags; exported case files are unencrypted and optionally shared.
+- Existing separate guest/cloud deletion and export controls retained.
+- New feature interface, code and request templates independently authored.
+- Existing approved branding retained, not represented as legally cleared or registered.
+
+Mandatory BEFORE public release:
+[ ] Confirm operator's legal name, business/contact details and a real support/privacy contact. Replace private-beta text with truthful, finalized public policies.
+[ ] Map actual hosting, Supabase auth/storage, OCR CDN/core/language-provider data flows, retention, access, data processing arrangements, international transfers and incident-response handling. Audit security, RLS across separate test accounts, deletion including applicable retention, exports, authentication refresh and backups.
+[ ] Identify applicable federal, state and international privacy, consumer-protection and accessibility requirements. If relevant, review GDPR, CCPA/CPRA and other state privacy laws, age handling and legal grounds/consent. Implement applicable processes; do not claim compliance until verified.
+[ ] Clear LifeUndo name, logo and slogan by searching the USPTO federal records, similar spellings/sounds, common-law use, state registers, domains, app stores and relevant markets. Review the existing logo's provenance and originality. No clearance conclusion is made here; consider qualified counsel.
+[ ] Audit all third-party scripts, workers, language data, icons, frameworks, licenses, notices and dependency vulnerabilities. Pin exact versions and test a safer isolated/local OCR delivery. Do not use competitor logos, screenshots, text, code or copied interfaces. Maintain a provenance/rights record.
+[ ] Review app classification, App Store/Google Play requirements, accessible privacy link, account deletion and data disclosures. Configure payment/subscription, cancellation and refund handling only after platform and legal review. No billing yet.
+[ ] Ensure public marketing does not guarantee recovery, misstate AI or automation, promise earnings, imply affiliation, or claim copyright/trademark clearance.
+[ ] Verify on real iPhone and Android, conduct independent testing and address vulnerabilities before public launch. Internal prototype test results are not approval.
+
+Official research references:
+FTC — Protecting Personal Information: A Guide for Business:
+https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business
+USPTO — Comprehensive clearance search for similar trademarks:
+https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks
+USPTO — Federal trademark searching:
+https://www.uspto.gov/trademarks/search/federal-trademark-searching
+Apple — App Review Guidelines (esp. data collection/privacy and account deletion):
+https://developer.apple.com/app-store/review/guidelines/
+Apple — Offering account deletion in your app:
+https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion/

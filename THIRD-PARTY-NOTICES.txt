@@ -1,0 +1,20 @@
+V19 media and visual additions
+Original synthesized chime and original abstract motion-graphics sequence created for this project; no sampled commercial music, downloaded stock clips, or additional frameworks were used. Uses the existing approved LifeUndo icon (prior provenance and trademark clearance remain pending). Video typography rendered with installed Manrope family (SIL Open Font License 1.1); the font itself is not bundled. App interface uses device/system fonts. Source font information: https://github.com/sharanda/manrope
+No new paid media service, tracking, or SDK was added.
+
+LIFEUNDO V18 — THIRD-PARTY SOFTWARE & ASSET INVENTORY (PRELAUNCH DRAFT)
+LifeUndo new interface, recovery rules and request templates are original work for this project. Retain provenance records and verify rights to the prior logo, icons and wordmark before releasing. No independent trademark clearance has been completed. No competitor code or visual assets were used in this version.
+
+Optional OCR:
+Tesseract.js 5.1.1 (Project Naptha and contributors), loaded from jsDelivr; upstream project is distributed under Apache License 2.0:
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js/blob/master/LICENSE.md
+https://www.apache.org/licenses/LICENSE-2.0
+Tesseract.js also loads worker, compiled core and trained language data. Verify exact resolved versions, upstream notices, source and licensing; include required notices and full license texts before public distribution. No third-party OCR code or language data is bundled in this archive. The user can skip online OCR by entering text manually.
+
+Cloud provider: Supabase (optional authentication and manual backup). Review current provider terms, privacy, and data processing before launch:
+https://supabase.com/privacy
+Hosting provider: operator must identify and verify. Hosting may log requests.
+External support links are independent websites and their trademarks remain the respective owners' property.
+
+No new paid SDK, AI service, competitor assets, or billing code introduced in v18.

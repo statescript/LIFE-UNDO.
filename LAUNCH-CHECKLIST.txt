@@ -1,4 +1,39 @@
+V20 checks (replace V19 intro-control checks)
+- Confirm Settings says v20 beta and no replay, disable, mute or skip options remain.
+- Test cold opening and background/foreground reopening; ensure the intro requests unmuted playback, displays a Start LifeUndo gesture only when needed, ends by itself, and does not disrupt file-picker return.
+- Simulate missing external launch MP4 and blocked media. Embedded fallback, reduced-motion poster and failure dismissal should prevent a stuck app.
+- Test all three native theme radios, live switching, launch after changing the theme, local persistence, and preference behavior if browser storage is blocked.
+- Check iPhone audio playback with the device volume enabled, app layout and cache update using the SAME URL. Keep guest data backed up. Do not clear website storage or change origin to resolve a styling problem.
+- All prior security and legal launch gates still apply. Not a public commercial release.
+Earlier checks follow; V20 rules supersede V19 intro-control preferences.
+V19 EXPERIENCE CHECKS
+- On iPhone, launch the updated web app and see the intro once. Test Skip, Continue, automatic completion, Sound on/off, mute on replay and Settings > Replay video intro. Test Always and Off modes, all three themes and retained local preferences.
+- Enable iOS reduced motion; verify static fallback. Simulate offline/unavailable media; ensure app does not get stuck. Test offline playback only after cache is populated. Check Safari inline playback and no unexpected fullscreen behavior.
+- Check readable contrast and no clipping on portrait/landscape, small screens, text enlargement, all four tabs and Radar/case detail screens. Validate existing records and cloud isolation remain intact.
+- Check that appearance preferences do not sync to cloud, and clear site storage only after export/backup.
+- Before public distribution complete prior security/legal/trademark and accessibility gate. No billing enabled.
+
+PRIOR CHECKS:
+V18 PRIORITY CHECKS
+- Make a backup before deploying. Confirm older guest data loads and cloud records preserve evidence/history metadata.
+- Check all six Radar situations and zero/negative differences. Confirm the suggested amount is never automatically counted as money recovered. Validate duplicates, manual amounts and the requested case.
+- Open a case, toggle evidence, add a follow-up and reference, review activity, draft/copy/export and record actual recovery. Verify Home totals and next-action queue. Switch workspaces and confirm no cross-account case details spill over.
+- Check terms/privacy links and signup acknowledgement in a real browser; verify the OCR confirmation and manual text alternative.
+- Review LEGAL-LAUNCH-GATE.txt and THIRD-PARTY-NOTICES.txt; obtain verified operator contact and name/logo clearance before public launch. Review data handling and security and do not enable payment before approval.
+- Real iPhone testing is required; app is a development beta.
+
+EARLIER CHECKS:
 LifeUndo V10 consolidated development beta
 Deploy index.html, accounts.js, sw.js, manifest.webmanifest and both icons. Back up guest records first. Run backend.sql in a NEW Supabase project only; configure public key, email verification and owner UUID. Never publish service role keys.
 Test guest migration, account A/B isolation, sign-out, backup restore, deletion, expired tokens, OCR and offline behavior on iPhone. Verify database RLS with two real test users. Signed-in records are temporary until manually backed up.
 Before commercial release: select commercial hosting; verify trademark, privacy notices, applicable privacy rights, processor terms, retention and security; obtain legal review. Pin and audit OCR dependencies; assess third-party script risk. Configure payment provider, verified server webhooks and server-enforced entitlements, cancellation and refund flows. Billing is not implemented or enabled. No refund eligibility guarantees.
+
+V16: Include the two added brand files (brand-logo.png and apple-touch-icon.png) in deployment. Confirm new icons on a real iPhone, local storage preservation, no cross-screen scroll navigation, receipt review and start-over behavior. Test installed app update and offline opening. The iOS icon may stay cached; back up local data first before removing an old installation.
+
+V17 regression checks before public testing:
+1. Export current guest records and save any temporary cloud changes before updating. Deploy at existing URL. Confirm the prior logo and guest records survive.
+2. Switch four bottom tabs. Add an opportunity, edit it, filter overdue / next 7 days / no deadline, record actual recovery, and verify dashboard totals.
+3. Sign in with a verified test account and check its last saved cloud backup loads. Make changes, verify header shows unsaved status, cancel sign-out, save, restore, sign out and verify guest records remain separate.
+4. Test an invalid or unavailable backup, expired session, interrupted save and two-device overwrite warning. A warning is not a transactional conflict lock. Verify account A cannot access account B; use backend RLS tests and test-account deletion in a non-production setup.
+5. On a real iPhone, test camera/image picker, recognition, manual text, keyboard, safe-area padding, offline loading, backup import/export, calendar file and service worker update.
+6. Do not enable billing or publish commercially until security and privacy/terms review, name clearance, real-device checks and platform/payment requirements are satisfied.

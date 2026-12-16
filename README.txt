@@ -1,8 +1,1 @@
-LifeUndo V10 development beta. See LAUNCH-CHECKLIST.txt. No billing enabled. Existing guest records use the original storage key. Cloud setup and device testing required.
-
-V10.1: project URL and publishable key preconfigured. Live authentication and security not tested. Configure Auth Site URL to deployed app URL before signup. Do not rerun backend.sql if already installed.
-
-V11: receipt suggestions, optional contrast enhancement, currency/date review. Crop screenshots manually in Photos. Recovery amounts remain USD and must be entered manually. Existing database unchanged.
-
-V15: Four independent mobile screens (Home, Receipt, Tracker, Settings), persistent bottom navigation, active tab indicator and dedicated add/edit flow. Receipt suggestions have a Review and add opportunity button. Existing local storage, Supabase configuration, database schema, OCR and backup flow are unchanged.
-Deploy by replacing the existing hosted files at the SAME URL (including sw.js); do not recreate your Supabase database. Open with internet access to install the updated service worker. Close and reopen the installed app if it still shows V14.
+Developer-only motion graphics generator. Not required for hosting. Rebuild uses Python 3, Pillow, NumPy, FFmpeg with libx264/AAC and locally installed Manrope font files (adjust path for your system). It reads the existing icon and creates the original synthesized sound and animated video, then writes launch-intro.mp4 and launch-poster.jpg. Source code and media are bundled for reproducibility; do not publish optional generator or other developer files to the hosting root.

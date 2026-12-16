@@ -1,0 +1,33 @@
+LifeUndo V20 — Automated validation (December 15, 2026)
+PASS: V19 intro off/seen preferences ignored in V20.
+PASS: Fresh launch and background/foreground return; file-picker exception; launch gate and unmuted play request; ends automatically; no normal skip/mute/disable/replay controls.
+PASS: Mocked autoplay rejection shows Start LifeUndo and a user gesture starts the unmuted video.
+PASS: Mocked missing media starts an embedded copy; reduced motion and failed gesture use short poster fallback; launch never traps.
+PASS: Native radio controls switch all themes, update selection, show status and preserve theme on relaunch; blocked browser storage still applies theme for current session.
+PASS: HTML inline CSS/runtime match their developer source; embedded MP4 is byte-identical to approved existing media; unique element IDs and local asset availability.
+PASS: Video range unit tests; unchanged V18 core recovery engine unit tests; JS syntax; ZIP integrity; prior recovery/account/backend code unchanged.
+NOT VERIFIED: physical iPhone/Safari playback and audible autoplay, actual Home Screen PWA cache updates and resumption, real UI rendering (local browser binary unavailable), live OCR and cloud security. Simulator does not represent actual iOS autoplay policy.
+
+Earlier test history (prior releases):
+LifeUndo V19 beta validation — December 15, 2026
+
+PASS — Original intro MP4 encoded as H.264, 720x1280, five seconds, AAC stereo; real decoded without errors, visual keyframes inspected. Audio peak measured below clipping.
+PASS — JavaScript syntax: app inline, existing accounts and recovery scripts, experience.js, sw.js.
+PASS — Simulated experience tests: first-launch behavior and persistence, always/off selection, three theme choices, replay, sound toggle, skip/continue, finish, reduced-motion poster and rejected media fallback. Keyboard/focus management is implemented; real browser accessibility is not yet verified.
+PASS — Service-worker byte-range tests: normal, suffix, open-ended, bounds and invalid ranges.
+PASS — Prior six-scenario recovery engine tests.
+PASS — Existing backend SQL and core recovery/account JS unchanged; same records key.
+PASS — HTML element IDs, asset references, updated privacy notice, cache references and archive integrity.
+NOT TESTED — Real iPhone/Safari visual rendering, browser actual autoplay/audio, accessibility, service-worker/offline operation and live backend security (local browser executable unavailable). Beta, not approved for commercial launch.
+
+LifeUndo V18 beta validation — December 15, 2026
+
+PASS — Original engine unit tests: six Radar scenarios, cent-level arithmetic, invalid and missing values, evidence normalization, category changes, prioritized next action, limited activity history, case-file export and neutral request templates.
+PASS — JavaScript syntax for main inline app, recovery engine/UI, accounts and service worker.
+PASS — Simulated app DOM: V17 data migration, independent navigation including Radar and case detail screens, existing receipt extraction, receipt-to-Radar, positive-result case creation and zero-result guard, checkbox evidence persistence, draft text preservation during case changes, progress and recent history, confirmed recovery impact.
+PASS — Simulated accounts: private-beta signup acknowledgement, failed backup leaves guest data intact, cloud restores new case metadata, cloud save preserves new metadata, sign-out restores separate guest data.
+PASS — HTML element IDs unique; local script, graphic and policy links exist; service-worker cache includes new assets.
+PASS — ZIP archive integrity and underlying database configuration retain the prior schema.
+NOT TESTED — Actual Safari/iPhone or Chromium rendering (browser binary unavailable), live service-worker/offline flow, real camera/OCR, live Supabase authentication/row-level security/deletion, provider retention, trademark clearance, legal review or commercial readiness.
+
+No new fees, billing, bank integration, paid AI or merchant request automation in this version.
