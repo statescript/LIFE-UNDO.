@@ -1,3 +1,5 @@
+V52 — Budget checkup: adds local, read-only guidance for unassigned income, overspending, missing income and untargeted outflows. No storage schema changes. No new financial connections or payments.
+
 POCKETRESOLVE V51 — MONTHLY BUDGET PRIVATE BETA
 No payments, purchases, live bank connections, advances or public launch performed.
 

@@ -1,0 +1,1 @@
+V53 visual beta: recovery totals moved above Money Monitor; new headline, refined midnight palette, cards, active navigation and reduced-motion CSS. Existing logo, intro, three themes and data schemas retained. No new financial integrations. Static checks only; physical iPhone and regression testing pending. New logo and additional themes pending.

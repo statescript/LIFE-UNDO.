@@ -1,3 +1,5 @@
+V52 — Static validation only for this increment. Prior V51 test results below are historical; full regression and physical iPhone testing remain required.
+
 POCKETRESOLVE V51 — MONTHLY BUDGET QA
 Scope: V50 plus local manual monthly budget and temporary hypothetical payday preview.
 

@@ -1,0 +1,1 @@
+V54 personalization beta: three additional dark palettes, persisted using existing theme preference. Embedded audit screen may retain original palette. No native device or visual testing. Existing logo, launch media and financial logic unchanged.
