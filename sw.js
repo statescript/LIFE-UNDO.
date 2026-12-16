@@ -1,5 +1,5 @@
-const CACHE='lifeundo-v20';
-const ASSETS=['./index.html','./accounts.js','./recovery-engine.js','./recovery-ui.js','./privacy.html','./terms.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
+const CACHE='lifeundo-v39';
+const ASSETS=['./index.html','./privacy.html','./terms.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
 const VIDEO='./launch-intro.mp4';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
@@ -8,7 +8,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  try{await cache.add(new Request(VIDEO,{cache:'reload'}))}catch{}
  await self.skipWaiting();
 })()));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('lifeundo-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^lifeundo-v\d+$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 async function cachedRange(response,range){
  const data=await response.arrayBuffer(),length=data.byteLength,m=/^bytes=(\d*)-(\d*)$/.exec(range);
  const fail=()=>new Response(null,{status:416,headers:{'Content-Range':'bytes */'+length}});
@@ -35,9 +35,16 @@ self.addEventListener('fetch',e=>{
    }catch{return Response.error()}
   })());return
  }
- e.respondWith(fetch(e.request,e.request.mode==='navigate'?{cache:'no-store'}:undefined).catch(async()=>{
+ // Use only the installed release shell. Never intercept unrelated app paths or private API requests.
+ const indexUrl=new URL('./index.html',self.registration.scope);
+ const rootUrl=new URL('./',self.registration.scope);
+ const navigation=e.request.mode==='navigate'&&(url.pathname===indexUrl.pathname||url.pathname===rootUrl.pathname);
+ const asset=ASSETS.some(path=>new URL(path,self.registration.scope).href===url.href);
+ if(!navigation&&!asset)return;
+ e.respondWith((async()=>{
   const cache=await caches.open(CACHE);
-  const saved=await cache.match(e.request);
-  return saved||(e.request.mode==='navigate'?await cache.match('./index.html'):null)||Response.error();
- }));
+  const saved=await cache.match(navigation?indexUrl.href:url.href);
+  if(saved)return saved;
+  try{return await fetch(e.request,{cache:'no-store'})}catch{return Response.error()}
+ })());
 });

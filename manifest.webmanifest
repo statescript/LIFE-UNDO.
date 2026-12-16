@@ -1,6 +1,6 @@
 {
-  "name": "LifeUndo",
-  "short_name": "LifeUndo",
+  "name": "PocketResolve",
+  "short_name": "PocketResolve",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

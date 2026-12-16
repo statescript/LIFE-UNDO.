@@ -1,3 +1,5 @@
+V26 PocketResolve: updated original wordmark layout and regenerated intro visuals with the existing approved receipt icon and original synthesized audio. The brand and asset rights still require prelaunch review. Previous project references below use the historical working name.
+
 V19 media and visual additions
 Original synthesized chime and original abstract motion-graphics sequence created for this project; no sampled commercial music, downloaded stock clips, or additional frameworks were used. Uses the existing approved LifeUndo icon (prior provenance and trademark clearance remain pending). Video typography rendered with installed Manrope family (SIL Open Font License 1.1); the font itself is not bundled. App interface uses device/system fonts. Source font information: https://github.com/sharanda/manrope
 No new paid media service, tracking, or SDK was added.
