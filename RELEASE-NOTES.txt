@@ -1,14 +1,52 @@
-POCKETRESOLVE V47 — RECEIPT QUICK START PRIVATE BETA
-No spending, public deployment, or use of private receipts.
+POCKETRESOLVE V51 — MONTHLY BUDGET PRIVATE BETA
+No payments, purchases, live bank connections, advances or public launch performed.
 
-• Home puts receipt scanning, a fictional receipt, the recovery checkup, and manual entry first. Money Center and other tools remain available.
-• The fictional receipt runs through the same purchase-text parser as a real receipt. Results are displayed separately. No OCR download, camera, storage change, case creation, or real-receipt draft overwrite. The exercise clears on leaving the Receipt screen.
-• The existing real receipt review, Money Monitor consent, and local data keys remain unchanged. Service worker cache version advanced to V47.
-• This is a web beta, not a native iOS build. A real iPhone camera scan and Home Screen install remain unverified.
+WHAT CHANGED
+• Monthly Budget: guest-only manually entered monthly income, category limits, outflows, savings set aside, actual vs planned totals and category progress.
+• Copy prior month's plan without copying actual activity; edit or remove individual outflows; delete selected month or all budget data.
+• Encrypted backup supports a separate budget export and explicit replace-only restore. Ordinary browser storage is not encrypted; no cloud budget sync.
+• Payday impact calculator: hypothetical arithmetic only, using a paycheck, advance and fee entered temporarily. Not a loan, credit application, earned wage access, transfer or repayment service.
+• Retains V50 Money Monitor and all prior tools. Existing local records are not migrated, merged or removed by this version. Update all release files and service worker together.
+• Privacy notice, terms and manual device checklist updated. Scan consent remains v4 and does not authorize financial connections, advances or debits.
 
-PREVIOUS RELEASE
-POCKETRESOLVE V46 — SPENDING TRENDS PRIVATE BETA
+US/NEW YORK FINANCIAL LAUNCH GATE
+The beta intentionally does not originate advances, collect bank credentials, initiate transfers, or automatically debit paychecks. Do not enable or advertise real advances without qualified New York and U.S. legal/compliance review of the specific business model, state licensing and money transmission/credit requirements, wage/payroll rules, electronic funds transfer consent and revocation, data privacy/security, fees and disclosures, consumer complaint/error handling, and a vetted payroll/financial partner. Provider approval, eligibility, real device tests, security review and commercial costs remain open. This checklist is not legal advice, legal certification, or a guarantee against claims. No lending integration has been started or paid for.
+
+V50 HISTORY
+POCKETRESOLVE V50 — CUSTOM CSV COLUMN MATCH PRIVATE BETA
 No payments, purchases, live financial connections or public launch performed.
+
+WHAT CHANGED IN V50
+• Money Monitor keeps the standard named-column scanner and adds Match my columns for files with different headers or order. Select comma, tab or semicolon delimiter, inspect the redacted indexed header labels, choose date/merchant, signed amount or separate unsigned debit and credit, and status (required if recognized). Duplicate column labels can be selected by number.
+• A limited preview shows accepted/skipped/pending/excluded counts, interpreted money out/in and a few redacted accepted transaction examples. A customer must compare against the original settled USD statement and explicitly confirm before analyzing. Changed input, delimiter, amount format or mapping invalidates preview; no automatic claim, bank connection or transaction occurs.
+• Duplicate selections, unknown indexes, bad delimiters, empty/invalid tables and mismatched-width rows are rejected or skipped. Recognizable status fields must be used; unknown status strings still need independent verification. Existing sign modes and date/USD formats remain supported; this does not support every bank's file format, PDFs, multiple currencies, direct account access or type-coded unsigned single amounts.
+• Column choices and preview are session-only in the isolated network-blocked frame. No raw rows, mappings or previews automatically leave the frame or persist; input and preview clear on successful scan, switching mode, clearing, withdrawal or leaving. Only deliberately reviewed limited draft fields can leave the scan. Consent v4 remains the same (fresh acceptance still required); updated disclosures explain the preview.
+• New fictional custom CSV accompanies the existing dummy CSV. Use it for device testing, not real customer data. No changes to persistent watchlist, planner or recovery formats from V49.
+• 25 core groups, 14 simulated app groups and scanner, mapping, consent, manual-entry and service-worker suites passed. Physical iPhone Safari, file picker, real provider services and production privacy/security review remain pending.
+
+WHAT CHANGED IN V49
+• Money Monitor now recognizes weekly, every-two-weeks, monthly, quarterly, six-month and yearly-like payment intervals. Three latest distinct single-debit dates with consistent intervals and matching first two amounts are required for costed candidates. These are heuristics, not proof of a subscription, bill, fraud, overcharge or future payment.
+• If prior amounts differ, four regularly spaced unique dates are required to display a separate variable-amount candidate. The card shows the latest amount and observed range. Variable findings are excluded from recurring cost and hypothetical cancellation totals; they offer exact-description debit drilldown, not an automatic watchlist/claim/cancellation action. Variable bills or habitual spending may match the heuristic.
+• All findings can be filtered and paged (12 per page). Selection for optional cancellation review persists across filter/page changes and is cleared with the scan. Pending, reversed, failed and invalid rows remain excluded under the existing rules. Older manually selected data remains potentially incomplete.
+• Watchlist supports confirmed every-two-weeks, quarterly and six-month billing intervals, including annualization (26, 4 and 2 occurrences per year), edit, cancellation-state projections, request drafts, manual renewal dates, and encrypted backup. No automatic recurring date, balancing, cancellation, notification, or live financial connection.
+• Agreement v4 remains the current consent version because no new data category, data destination or analysis purpose is introduced. Fresh consent is still always required. The updated disclosures explain regular-date variable findings and estimates.
+• Storage keys unchanged, but V48 and earlier cannot normalize the three new cycle values. Keep a private encrypted backup before upgrading, and do not roll back or overwrite the watchlist from an older build after saving new cycles.
+• Regression: 25 core groups and 14 simulated app groups passed along with isolated scanner, consent, manual-entry and service-worker suites. Browser and physical iPhone verification remain pending.
+
+WHAT CHANGED IN V48
+• Money Monitor offers a choice between importing a local file/CSV and guided manual transaction entry. This makes scanning usable even when a bank does not provide CSV on iPhone. Enter the verified date, non-sensitive merchant label, explicit money-out or money-in direction and positive USD amount from one account's settled transactions, then add and verify the temporary list (up to 100 rows).
+• The same local scanner processes manual rows, including recurring-charge patterns, possible increases/repeats, transaction review, refund-credit matching and equal-period trends. Displayed totals describe only the entered rows, never a full statement or actual available balance. A separate notice labels incomplete manual data. Exact merchant labels are needed for recurring patterns and the last three dates must fit the supported cadence.
+• Agreement v4 covers manual entry and CSV import, requires two explicit confirmations, is valid only within the session, and is always required fresh. v1–v3 stored receipts remain readable but cannot authorize a review.
+• Validated dates, explicit direction, positive amount, merchant label restrictions, 100-row cap, removable rows, and independent settled-row confirmation. A pending partially entered form must be added or emptied before scan. Switching input method, withdrawing, demo, clearing or leaving removes temporary data. After analyzing, the input queue is cleared, but parsed analysis stays temporary within the isolated frame. No raw row is transferred or stored automatically. Only an explicitly reviewed draft may transfer its limited fields.
+• No new local-storage keys other than the existing historical receipt version; existing watchlist/planner/recovery data and v47 layout retained. Added a device check for manual entry, and refreshed service worker cache/version.
+• 24 engine groups, 14 simulated app groups and separate scan, consent/frame, manual-entry and service-worker tests passed. Actual browser/iPhone behavior remains unverified.
+
+WHAT CHANGED IN V47
+• Based on the owner's two iPhone screen recordings, which show V39 beta: a brief enlarged/clipped checkup results view, and the older LifeUndo Settings graphic. The corrected PocketResolve Settings asset already present in V46 is retained and was visually checked.
+• Checkup buttons and other tap targets use touch-action: manipulation to reduce unintended double-tap zoom while preserving pinch zoom. The checkup main panel now returns to its top after every answer, previous question, results, review or restart. The progress bar follows the selected theme, and result cards wrap within their grid.
+• Compact header/navigation styling for short viewports and dynamic viewport height on supporting browsers. These measures are intended to help mobile layout; actual Safari zoom, safe area and scroll behavior still require device validation.
+• All V46 money, recovery, consent and storage data formats are retained; cache and visible version advanced to V47. Backup before updating on the same origin.
+• Automated regression passed: 24 core engine groups, 14 simulated app groups and separate local scanner, consent/frame and service-worker suites.
 
 WHAT CHANGED IN V46
 • Money Monitor has a Trends view in addition to Findings, Transactions and Refunds. Pick an end date (defaults to the latest accepted transaction in this export) and compare two adjacent equal 7-, 14- or 30-day periods.
@@ -66,9 +104,9 @@ EARLIER IMPROVEMENTS INCLUDED
 WHEN YOU ARE READY TO UPDATE (NO ACTION REQUIRED YET)
 1. Before replacing hosted files, export your current recovery records and separate renewal watchlist, and Bill Planner if present. Encrypted backups are available in Settings for each data set. Remember the passphrase.
 2. Extract this ZIP and replace the app's existing web files on the same host/path/origin. The existing local-storage keys are unchanged. Do not clear website data or switch host unless you have a backup.
-3. Reopen the installed app and confirm Settings displays PocketResolve v46 beta. If cached, close/reopen on a connection so the service worker can update.
-4. Start with the fictional Money Monitor demo and the dummy CSV included here. Never use sensitive account details during testing.
-5. Use Settings > Device checks to record the on-device results. The two text reports and dummy CSV are documentation/test assets; they are not required by the app shell.
+3. Reopen the installed app and confirm Settings displays PocketResolve v50 beta. If cached, close/reopen on a connection so the service worker can update.
+4. Start with the fictional Money Monitor demo, the dummy CSV files included here (including dummy-custom-columns.csv), and the manual-entry form using made-up transactions. Never use sensitive account details during testing.
+5. Use Settings > Device checks to record on-device results (16 manual items). The two text reports and dummy CSV are documentation/test assets; they are not required by the app shell.
 
 IMPORTANT
 • Not a native App Store binary. This is the existing private web/PWA beta.
