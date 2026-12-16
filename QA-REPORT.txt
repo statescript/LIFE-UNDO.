@@ -1,0 +1,11 @@
+POCKETRESOLVE V47 — TEST REPORT
+24 core groups and 14 simulated full-app groups passed.
+Additional scanner/consent, spending trends, syntax and service-worker suites passed.
+The sample action used the existing parser and did not modify the active
+receipt draft, create a case, change local storage, or make a network request
+in the simulated full-app test. Leaving the receipt screen cleared the sample
+result. The separate real receipt text path still extracted a printed total.
+
+No live site was updated. Mobile browser startup was unavailable in the
+test environment. Physical iPhone, Safari, camera OCR, Home Screen install,
+and live provider behavior remain unverified. Use fictional data first.

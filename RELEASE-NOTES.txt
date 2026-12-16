@@ -1,0 +1,78 @@
+POCKETRESOLVE V47 — RECEIPT QUICK START PRIVATE BETA
+No spending, public deployment, or use of private receipts.
+
+• Home puts receipt scanning, a fictional receipt, the recovery checkup, and manual entry first. Money Center and other tools remain available.
+• The fictional receipt runs through the same purchase-text parser as a real receipt. Results are displayed separately. No OCR download, camera, storage change, case creation, or real-receipt draft overwrite. The exercise clears on leaving the Receipt screen.
+• The existing real receipt review, Money Monitor consent, and local data keys remain unchanged. Service worker cache version advanced to V47.
+• This is a web beta, not a native iOS build. A real iPhone camera scan and Home Screen install remain unverified.
+
+PREVIOUS RELEASE
+POCKETRESOLVE V46 — SPENDING TRENDS PRIVATE BETA
+No payments, purchases, live financial connections or public launch performed.
+
+WHAT CHANGED IN V46
+• Money Monitor has a Trends view in addition to Findings, Transactions and Refunds. Pick an end date (defaults to the latest accepted transaction in this export) and compare two adjacent equal 7-, 14- or 30-day periods.
+• View earlier and recent money-out amounts, their observed difference, accepted row/date counts, and separately displayed money-in totals. Comparison coverage warnings distinguish windows extending beyond observed dates and empty periods; even a window inside observed dates cannot prove complete statement coverage. No account balance, income, spending category or actual savings is inferred.
+• Review exact normalized descriptions ordered by absolute money-out change. Filter by changes, higher/lower observed outflow or all debit groups; page through groups. Missing debit rows in either period do not prove a service was added or stopped.
+• Drill directly into the earlier or recent debit rows for a given group in Transaction Explorer. Exact group identity stays inside the sandbox, including when different original descriptions share the same redacted display label. Clear description focus or reset the filter to review other entries. No raw transaction or trend data is stored or transferred automatically.
+• Consent agreement v3 explicitly includes equal-period comparisons and temporary local filtering; v1/v2 receipts remain historical. Fresh v3 acceptance is required. Withdrawal clears trend ranges, comparisons, totals and exact-description focus along with the imported rows.
+• Existing recovery, cancellation, watchlist, Bill Planner, weekly review, receipt and CSV tools retained. Device checks add trend coverage and drilldown.
+• 24 core groups, 13 simulated full-app DOM groups, separate scanner engine/consent/frame/service-worker checks passed. A reusable QA suite accompanies this checkpoint; it is developer-only and not part of the hosted PWA.
+
+WHAT CHANGED IN V45
+• Money Monitor now uses separate Findings, Transactions and Refunds views; no need to scroll through all three at once.
+• Transaction Explorer searches redacted displayed descriptions, direction, date range, minimum absolute amount, newest/largest order and 20-row pages. Filtered debit and credit totals remain separate. No categories, purchases, income or fraud are inferred from debit/credit direction. Source row number is shown solely inside the scan for reconciliation against the original export.
+• Select an accepted debit to compare with an independently verified amount still owed. A post-cancellation comparison requires a confirmed effective cancellation date strictly before the selected transaction date. Same-day timing is not established by date-only exports. A positive difference is a reason to investigate, not verified savings/refund or entitlement.
+• A user must explicitly verify the data and request a Radar draft; the parent asks for confirmation and clears the scan. Only the redacted label, scenario and reviewed amounts are transferred, not dates, raw rows or account identifiers. Fictional demo cannot transfer records. No request, dispute, charge or cancellation is submitted automatically.
+• Financial access agreement is now v2 and required for each new import. Prior v1 stored receipts are historical only. A local v2 consent receipt records times and end reason if available; another tab's newer receipt is not ended by an older tab. Delete the receipt in Settings.
+• Explicit pending/in-process or non-final/failed/declined/void/reversed/cancelled entries are excluded and counted separately; unknown statuses still require customer verification. V45 also clears hidden scan metrics, search filters and individual comparison fields on withdrawal/exit; detached controls from a previous scan cannot transfer.
+• Existing recovery, cancellation, watchlist, Bill Planner, weekly review and separate backup flows retained. Device checks include this scan improvement.
+• 24 core groups, 13 full-app simulated DOM groups, and separate engine, frame-consent, service-worker and parsing checks passed.
+
+WHAT CHANGED IN V44
+• Money Check now includes recorded upcoming and past-due bills, expected income, optional purchases, renewal and cancellation follow-ups, and open recovery dates in a single action list. Choose 7, 14, or 30 days, or filter by data source. Home shows the count of recorded items and past dates in the next seven-day review window.
+• Open a specific planner entry, subscription or recovery case directly from the weekly list; return to the review. Money Center's review back button now returns to Money Center.
+• Bill amounts, estimated recovery, renewal costs, expected unconfirmed income and optional purchases stay separate. Possible exact overlaps (normalized label, date, entered amount) between planned bills and watched subscriptions are flagged, not automatically merged or removed. This heuristic misses other overlaps.
+• Mark today reviewed intentionally; only the guest-local date is saved. Clear it in Money Check. No telemetry, account sync or automatic notification. It does not mark any actual transaction or case complete. Review date is not included in backup files.
+• Generic optional calendar export now includes upcoming planned bill review dates, not income or optional purchases. Dates/category only; no item names or amounts. Calendar reminders may overlap if a bill and renewal represent the same charge; import and alert behavior need iPhone testing.
+• Partial/corrupt storage is flagged; available sources remain usable without replacing unavailable originals. Cloud recovery view cannot read guest-only watchlist, planner or review date.
+• Existing local keys remain unchanged, apart from the additional optional review-date key. Existing receipt, recovery, Money Monitor, cancellation and Bill Planner functionality retained.
+• 24 core test groups, 12 full-app simulated DOM groups, plus separate scan, consent and service-worker tests passed.
+
+WHAT CHANGED IN V43
+• Money Center opens the new guest-only Bill Planner: manually enter bills, expected income, optional purchases, verified dates and costs; edit, remove, complete or reopen entries.
+• Calculate 7-, 14- or 30-day cash scenarios using a temporary entered starting amount. Include expected income only when selected. Past-due unpaid bills are modeled today, overdue expected income is excluded. Same-day outflows occur before income. Show ending and lowest projected cash, and compare without optional purchases.
+• Copy a manually verified upcoming subscription into a separate planner draft; review and save deliberately. No auto-linking or auto-counting.
+• Local-only planner records use a separate key and block detected stale-tab writes and invalid backups. Plain and password-encrypted backup/export/restore and delete available. Cash preview cleared on leaving.
+• Device check now includes Bill Planner. Existing data keys, recovery, receipt, Money Monitor, cancellation and watchlist retained. Recovery, watchlist and planner require separate backup files.
+
+WHAT CHANGED IN V42
+• Money tab now leads to the Money Center: user-entered active recurring cost, next review tasks, upcoming recorded renewal dates and cancellation progress. The CSV scan remains available through a separate button; no bank login is required.
+• Each saved subscription supports Watching → Review chosen → Cancellation requested → Reported ended → Statement checked. Valid paths allow recording already requested/ended services when the user confirms the facts; a statement check cannot occur before the selected check date. Reopening a service returns its cost to active tracking.
+• Active and requested services retain estimated costs until reported ended. Ended/verified services are excluded from the active recurring estimate. Annualized costs of statement-checked services are separate projections, not actual savings or guaranteed future results.
+• Cancellation follow-up dates appear in the weekly money review and optional generic calendar exports. No notifications are sent automatically.
+• Editable cancellation, follow-up and lower-cost-plan request drafts are generated locally. Customers review, edit and send them themselves.
+• Existing recovery, consent, watchlist, backup and guest/cloud separation remain intact; prior records default to Watching.
+• V42 regression suite covers 21 core groups, 10 full-app simulated DOM groups, and separate scan/consent/service-worker checks.
+
+EARLIER IMPROVEMENTS INCLUDED
+• Money Monitor is the main entry point for reviewing recurring charges, price increases, possible repeated charges, amount in/out, and top debit descriptions. Receipt tools and prior recovery workflows remain available.
+• Explicit v1 financial data agreement before private imports; optional demo needs no account data. Withdrawal and leaving the scan clear imported rows and active permission. A last-session minimal receipt may be saved locally and deleted in Settings; it is not a production consent system.
+• Weekly, monthly and yearly watchlist cycles with guest-only annualized/monthly-equivalent summaries and upcoming recorded renewals on Home. Watchlist drafting from a scan requires explicit transfer and a verified date before saving.
+• Recovery data is protected against detected stale-tab writes. Conflicting data is preserved; current in-memory changes can be exported.
+• Receipt review, recovery files, payment ledger, backup tools, case planner, themes and account UI from V39 retained.
+• Service worker version advanced to V42. Device Checks include Money Monitor consent/withdrawal, weekly watchlist, and cancellation status tracking.
+
+WHEN YOU ARE READY TO UPDATE (NO ACTION REQUIRED YET)
+1. Before replacing hosted files, export your current recovery records and separate renewal watchlist, and Bill Planner if present. Encrypted backups are available in Settings for each data set. Remember the passphrase.
+2. Extract this ZIP and replace the app's existing web files on the same host/path/origin. The existing local-storage keys are unchanged. Do not clear website data or switch host unless you have a backup.
+3. Reopen the installed app and confirm Settings displays PocketResolve v46 beta. If cached, close/reopen on a connection so the service worker can update.
+4. Start with the fictional Money Monitor demo and the dummy CSV included here. Never use sensitive account details during testing.
+5. Use Settings > Device checks to record the on-device results. The two text reports and dummy CSV are documentation/test assets; they are not required by the app shell.
+
+IMPORTANT
+• Not a native App Store binary. This is the existing private web/PWA beta.
+• No live bank/card/email connections, automatic withdrawals, automatic cancellation, automatic push alerts, or billing.
+• Financial findings are estimates. Verify charges and obligations. Actual refunds are user-recorded separately. Existing watchlist dates are manually confirmed.
+• Financial consent and privacy/terms draft notices need production/legal review before commercial launch.
+• V42 and later add review-state fields to existing watchlist records. V41 can read the old core fields but does not understand V42 review state; rolling back or re-saving in V41 could lose cancellation history and count ended subscriptions as active. Export and preserve V42 watchlist data first. Older versions may not understand weekly cycles.
