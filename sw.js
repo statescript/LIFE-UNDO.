@@ -1,14 +1,14 @@
-const CACHE='lifeundo-v67';
+const CACHE='lifeundo-v70-liquid-access-preview';
 const ASSETS=['./index.html','./privacy.html','./terms.html','./terms.es.review.html','./privacy.es.review.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
-const VIDEO='./launch-intro.mp4';
+const VIDEO='./launch-intro.mp4',JINGLE='./intro-jingle.mp3';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})));
  // Optional intro media must never cause the core app install to fail.
- try{await cache.add(new Request(VIDEO,{cache:'reload'}))}catch{}
+ for(const clip of [VIDEO,JINGLE])try{await cache.add(new Request(clip,{cache:'reload'}))}catch{}
  await self.skipWaiting();
 })()));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^lifeundo-v\d+(?:-theme-candidate)?$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^lifeundo-v\d+(?:-theme-candidate|-display-preview|-opening-audio-preview|-budget-draft-preview|-combined-preview|-assistant-studio-preview|-local-voice-input-preview)?$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 async function cachedRange(response,range){
  const data=await response.arrayBuffer(),length=data.byteLength,m=/^bytes=(\d*)-(\d*)$/.exec(range);
  const fail=()=>new Response(null,{status:416,headers:{'Content-Range':'bytes */'+length}});
@@ -39,7 +39,7 @@ self.addEventListener('fetch',e=>{
  const indexUrl=new URL('./index.html',self.registration.scope);
  const rootUrl=new URL('./',self.registration.scope);
  const navigation=e.request.mode==='navigate'&&(url.pathname===indexUrl.pathname||url.pathname===rootUrl.pathname);
- const asset=ASSETS.some(path=>new URL(path,self.registration.scope).href===url.href);
+ const asset=[...ASSETS,JINGLE].some(path=>new URL(path,self.registration.scope).href===url.href);
  if(!navigation&&!asset)return;
  e.respondWith((async()=>{
   const cache=await caches.open(CACHE);

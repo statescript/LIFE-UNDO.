@@ -1,14 +1,31 @@
-POCKETRESOLVE V67 — MULTILINGUAL POCKORA / LEGAL TRANSLATION REVIEW
-December 17, 2026 · private beta candidate; not a public launch.
-Baseline preserved: PocketResolve V66 Language Selection, SHA-256
-b657cf113543af8791038812c2afbf01332f4d0fe00566a040aa3284699038f5.
+PocketResolve V70 — Liquid Access developer preview | 2026-12-17
+Private development only; no public deployment or paid services.
+Updated from V69 without replacing prior release files.
 
-NEW
-• All eight existing selectable languages (English, Spanish, French, Portuguese, German, Arabic, Simplified Chinese and Hindi) now have Pockora's localized prompts, responses, spending estimates, instructions, budget-reading permission and manual text/share preview. 92 additional keys per language, alongside the existing 97 core keys. Arabic localized text uses RTL direction.
-• Local rule-based recognition of supported trip, purchase, budget and category requests in the selected language. Non-English free-form amounts/durations require manual confirmation in USD/days fields; multilingual number parsing and unrestricted conversation are not implemented. Calculation logic, no-bank-access boundaries and explicit budget permission remain unchanged. Default share does not include private amounts; no automatic SMS or new external service.
-• Budget category selector names are also localized while their stored IDs remain unchanged.
-• Full Spanish reference-only translation drafts of Terms & Conditions (69 source segments) and Privacy Notice (83 source segments), accessible in the legal screen when Spanish is selected, cached for offline review. They are AI-prepared, unreviewed drafts, NOT binding replacements. Do not accept documents you cannot understand; ask the beta organizer for help. English terms/privacy and current acceptance versions remain unchanged at 2026.12.17-3. No new acceptance version or server change is required solely for this candidate.
-• Language choice stays on the device. No automatic third-party translation of user records, no new paid APIs or services. Existing private beta security and provider readiness gates remain.
-
-NOT COMPLETE
-Whole-app localization is not yet achieved: advanced financial tools, validation, notifications, support/account flows, receipt/audit frame and the intro media have remaining English content. Pockora is a deterministic local beta, not a general-purpose translated AI or voice service. Other six non-English legal documents still need translation; Spanish drafts need independent native-language and legal review before reliance. No commercial or worldwide legal compliance is certified. The original V66 backend remains compatible at the same document version/hash. Real OAuth, age-verification provider, live payment/bank integrations, iPhone/browser visual checks and legal review remain pending. Do not upload the private developer QA/backend files to a public site. $0 additional development-service cost for V67.
+• Original midnight/emerald account and welcome design with pearl, aqua
+  and emerald liquid-gradient bubbles, glass panels, existing PocketResolve
+  branding, and reduced-motion support. The floating shapes are CSS
+  3D-style illustrations, not a rendered 3D engine.
+• Login/create-account modes, preserved eligibility and consent checks,
+  password show/hide, email and existing provider buttons. Google/Apple
+  remain gated by actual provider readiness. Account recovery directs
+  users to the private beta organizer; no live password reset implemented.
+• Optional six-digit browser-local PIN accessible from Account or Settings.
+  Two-entry confirmation, weak PIN rejection, numeric keypad, manual lock,
+  automatic background/reopen screen lock, change/remove with current PIN,
+  five invalid attempts trigger a 30-second local cooldown.
+• PBKDF2-SHA-256 (600,000 rounds), random 128-bit salt, no plaintext PIN
+  persisted. No server request, credential transfer, or financial writes
+  performed by PIN operations. Pending authenticated data remains governed
+  by the existing cloud security and consent checks.
+• Important: this is a local screen-privacy feature, not encryption of
+  underlying browser records, OS biometric security, or replacement for
+  cloud account authentication. Local browser access or clearing site data
+  can bypass it; clearing may destroy local-only records. No PIN reset
+  through password or social provider; verified account recovery separate.
+  Do not use on shared/untrusted devices or with real sensitive data in
+  this preview. Export/maintain backups before opting in.
+• Existing Pockora, budget, tracker, privacy consent and voice preview
+  preserved. New PIN/recovery text is English-labelled in this preview;
+  the existing language system remains intact. Real-device and translated
+  privacy/legal review are pending. No document revisions or backend changes.

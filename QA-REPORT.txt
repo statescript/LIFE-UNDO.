@@ -1,3 +1,13 @@
-PocketResolve V67 — December 17, 2026
-Adapted Node/Python regression suites PASS, including 30 engine test groups, simulated complete application DOM and navigation, multilingual Pockora intents and USD estimates, Spanish end-to-end simulated calculation and privacy-safe share, 8-language switching without financial/consent writes, Spanish reference draft coverage of all 152 source segments, offline cache and previous versions cleanup, existing legal gates and matching original document hashes, static backend controls, contrast checks. See separate developer QA package for logs.
-Spanish translation is AI-generated reference-only, not independently reviewed. Other non-English legal drafts, complete localization, real mobile/browser rendering, provider verification, live accounts and PostgreSQL runtime validation are not yet verified. No deployment or paid service.
+V70 LIQUID ACCESS — PRIVATE DEVELOPER QA
+Automated regression and simulated DOM tests; Web Crypto used for mock
+browser PIN flow. Test evidence is in the separate QA archive.
+Tested PIN opt-in/cancel, secure browser capability, numeric keypad, weak
+PIN rejection, confirmation mismatch, salted KDF verifier, attempt cooldown,
+manual/background lock, underlying screen inert state, password visibility,
+current-PIN-required change/remove, unchanged cloud auth boundaries,
+no network or financial storage writes caused by PIN actions.
+Prior V69 regression suites retained. Selected text/solid color pairs
+checked: minimum 6.80:1 among six chosen pairs. Not a complete visual audit.
+Actual browser rendering, iPhone installed PWA, permission/audio, physical
+device lock/recovery, live cloud auth and legal review remain unverified.
+Chromium executable missing in test environment. No live services used.
