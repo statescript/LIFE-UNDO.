@@ -1,0 +1,20 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path'),crypto=require('node:crypto');
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
+const html=read('index.html'),code=html.match(/<script id="prStorageUI">([\s\S]*?)<\/script>/)[1],vmctx={module:{exports:{}},URL};
+vm.runInNewContext(code,vmctx);const S=vmctx.module.exports,base='https://example.invalid/app/';
+let passed=0;
+async function test(name,fn){await fn();console.log('PASS',name);passed++}
+const getURL=f=>new URL(f,base).href;
+const map=new Map([[getURL('index.html'),200],[getURL('privacy.html'),100],[getURL('regional-us-ny-preview.html'),50],[getURL('intro-jingle.mp3'),80],[getURL('launch-intro.mp4'),250],[getURL('launch-poster.jpg'),20],[getURL('custom-unknown-file.json'),120]]);
+let opened=0,deleted=[];const cache={match:async k=>map.has(k)?{ok:true,blob:async()=>({size:map.get(k)})}:undefined,delete:async k=>{deleted.push(k);return map.delete(k)}};
+let env={storage:{estimate:async()=>({usage:1200,quota:100000})},caches:{has:async k=>k===S.CACHE,open:async k=>{assert.equal(k,S.CACHE);opened++;return cache}}};
+(async()=>{
+ await test('edition and cache identify same release',()=>{assert.ok(['full','lite'].includes(S.EDITION));assert.ok(read('sw.js').includes(S.CACHE));assert.ok(html.includes('V76 · '));});
+ await test('origin estimate and allowlisted static asset counts',async()=>{const r=await S.inspect(env,base);assert.equal(r.origin,1200);assert.equal(r.shell,700);assert.equal(r.optional,270)});
+ await test('trim removes only legacy media, never legal docs, jingle or unknown files',async()=>{assert.equal(await S.trim(env,base),2);assert.deepEqual(deleted,[getURL('launch-intro.mp4'),getURL('launch-poster.jpg')]);for(const f of ['index.html','privacy.html','regional-us-ny-preview.html','intro-jingle.mp3','custom-unknown-file.json'])assert.ok(map.has(getURL(f)));const r=await S.inspect(env,base);assert.equal(r.shell,430);assert.equal(r.optional,0);});
+ await test('no cache present: no cache creation or deletion',async()=>{const n=opened,missing={caches:{has:async()=>false,open:async()=>{throw Error('must not open')}}};assert.equal(await S.trim(missing,base),0);const r=await S.inspect(missing,base);assert.equal(r.shell,null);assert.equal(opened,n)});
+ await test('unavailable cache and storage fail safely',async()=>{const r=await S.inspect({storage:{estimate:async()=>{throw Error('unsupported')}},caches:{has:async()=>{throw Error('unsupported')}}},base);assert.equal(r.origin,null);assert.equal(r.shell,null);assert.equal(S.bytes(null),'Not available');assert.equal(S.bytes(1048576),'1.00 MiB')});
+ await test('lite excludes legacy media; full retains it, both have live CSS intro and audio',()=>{for(const f of S.OPTIONAL)assert.equal(fs.existsSync(path.join(__dirname,f)),S.EDITION==='full');assert.ok(fs.existsSync(path.join(__dirname,'intro-jingle.mp3')));assert.ok(html.includes('overlay.addEventListener(\'click\',()=>close());'));assert.ok(html.includes('<span id="launchStart" hidden>'));assert.ok(html.includes('id="openingAudioTrack"'));assert.match(read('sw.js'),/EDITION==='full'\?\[VIDEO,JINGLE\]:\[JINGLE\]/)});
+ await test('both editions retain region documents and legal hashes',()=>{for(const f of ['regional-geography.js','regional-us-ny-preview.html','terms.html','privacy.html','terms.es.review.html','privacy.es.review.html','icon-192.png','icon-512.png','brand-logo.png'])assert.ok(fs.existsSync(path.join(__dirname,f)));assert.equal(crypto.createHash('sha256').update(read('terms.html')).digest('hex'),'3197a51c9af216a46e47761fe619d84eae6c8353ba0d601d28a0cb801a03151a');assert.equal(crypto.createHash('sha256').update(read('privacy.html')).digest('hex'),'517bc9d2bdd9c3957e7f387cc521caa89558abcfd903959028fbc2a7a6b6474a');assert.ok(html.includes('No production sync is authorized.'));assert.match(html,/data-go="secureBackup">Encrypted backup &amp; restore/);});
+ console.log(passed+' storage tests passed');
+})().catch(e=>{console.error(e);process.exitCode=1});

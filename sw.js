@@ -1,5 +1,5 @@
-const CACHE='lifeundo-v76-automation-lite-preview';
-const ASSETS=['./index.html','./regional-geography.js','./regional-us-ny-preview.html','./sync-preview.html','./sync-config.js','./sync-engine.js','./sync-ui.js','./business-engine.js','./business-ui.js','./automation-center-engine.js','./automation-center-ui.js','./privacy.html','./terms.html','./terms.es.review.html','./privacy.es.review.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
+const CACHE='lifeundo-v76-notification-bell-lite-preview';
+const ASSETS=['./index.html','./regional-geography.js','./regional-us-ny-preview.html','./sync-preview.html','./sync-config.js','./sync-engine.js','./sync-ui.js','./business-engine.js','./business-ui.js','./automation-center-engine.js','./automation-center-ui.js','./companion-creator.js','./companion-creator.css','./local-calculator-engine.js','./local-calculator-ui.js','./local-calculator.css','./update-check.js','./bell.css','./privacy.html','./terms.html','./terms.es.review.html','./privacy.es.review.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
 const VIDEO='./launch-intro.mp4',JINGLE='./intro-jingle.mp3',EDITION='lite';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
@@ -10,7 +10,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const ownIndex=new URL('./index.html',self.registration.scope).href;
- const old=(await caches.keys()).filter(k=>/^lifeundo-v\d+(?:-theme-candidate|-display-preview|-opening-audio-preview|-budget-draft-preview|-combined-preview|-assistant-studio-preview|-local-voice-input-preview|-liquid-access-preview|-pockora-navigation-preview|-liquid-glass-drawer-preview|-regional-compliance-preview|-storage-full-preview|-storage-lite-preview|-staging-sync-full-preview|-staging-sync-lite-preview|-business-full-preview|-business-lite-preview|-automation-full-preview|-automation-lite-preview)?$/.test(k)&&k!==CACHE);
+ const old=(await caches.keys()).filter(k=>/^lifeundo-v\d+(?:-theme-candidate|-display-preview|-opening-audio-preview|-budget-draft-preview|-combined-preview|-assistant-studio-preview|-local-voice-input-preview|-liquid-access-preview|-pockora-navigation-preview|-liquid-glass-drawer-preview|-regional-compliance-preview|-storage-full-preview|-storage-lite-preview|-staging-sync-full-preview|-staging-sync-lite-preview|-business-full-preview|-business-lite-preview|-automation-full-preview|-automation-lite-preview|-region-search-full-preview|-region-search-lite-preview|-companion-full-preview|-companion-lite-preview|-calculator-full-preview|-calculator-lite-preview|-access-tools-full-preview|-access-tools-lite-preview|-update-check-full-preview|-update-check-lite-preview|-notification-bell-full-preview|-notification-bell-lite-preview)?$/.test(k)&&k!==CACHE);
  // An edition deployed at another scope on this origin may have its own cache.
  // Do not discard that edition's offline shell.
  for(const key of old){const previous=await caches.open(key);if(await previous.match(ownIndex))await caches.delete(key);}
@@ -46,13 +46,14 @@ self.addEventListener('fetch',e=>{
  const indexUrl=new URL('./index.html',self.registration.scope);
  const rootUrl=new URL('./',self.registration.scope);
  const navigation=e.request.mode==='navigate'&&(url.pathname===indexUrl.pathname||url.pathname===rootUrl.pathname);
- const asset=[...ASSETS,JINGLE].some(path=>new URL(path,self.registration.scope).href===url.href);
+ const companionArt=url.href===new URL('./companion-reference.jpg',self.registration.scope).href;
+ const asset=companionArt||[...ASSETS,JINGLE].some(path=>new URL(path,self.registration.scope).href===url.href);
  if(!navigation&&!asset)return;
  e.respondWith((async()=>{
   const cache=await caches.open(CACHE);
   const saved=await cache.match(navigation?indexUrl.href:url.href);
   if(saved)return saved;
-  try{return await fetch(e.request,{cache:'no-store'})}catch{return Response.error()}
+  try{const response=await fetch(e.request,{cache:'no-store'});if(companionArt&&response.ok)try{await cache.put(url.href,response.clone())}catch{}return response}catch{return Response.error()}
  })());
 });
 

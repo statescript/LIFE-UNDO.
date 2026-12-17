@@ -1,0 +1,12 @@
+#prCalcDialog{box-sizing:border-box;width:min(430px,calc(100% - 20px));max-width:100%;max-height:calc(100% - 14px);max-height:calc(100dvh - 14px);padding:16px;border-radius:23px;color:var(--text,#f0f6ff);background:var(--panel,#152a3e);border:1px solid var(--line,#87a3b8);overflow:auto}
+#prCalcDialog::backdrop{background:#050e19b0}
+#prCalcDialog h2{margin:0;color:inherit}
+#prCalcHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#prCalcHead button,#prCalcCopy{width:auto;padding:.45rem .8rem;min-height:44px;margin:0}
+#prCalcInput{width:100%;min-width:0;text-align:right;min-height:54px;font-size:1.25rem;font-variant-numeric:tabular-nums;box-sizing:border-box;margin:3px 0 0}
+#prCalcResult{display:block;text-align:right;min-height:1.8em;font-size:clamp(1.2rem,6vw,1.8rem);font-weight:800;overflow-wrap:anywhere;padding:4px 1px}
+#prCalcStatus{min-height:1.1em;margin:0 0 6px;display:block}
+#prCalcKeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#prCalcKeys button{margin:0;padding:5px;min-width:0;min-height:44px;font-size:1.1rem;border-radius:12px;font-weight:800}
+#prCalcKeys .prEquals{grid-column:span 4}
+#prCalcHint{margin:8px 0;font-size:.84rem}

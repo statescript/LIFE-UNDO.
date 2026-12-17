@@ -1,0 +1,16 @@
+#prBellPanel{position:fixed;inset:var(--pr-bell-top,68px) max(var(--pr-bell-right,12px),env(safe-area-inset-right)) auto auto;margin:0;box-sizing:border-box;width:min(340px,calc(100vw - 24px));max-width:none;max-height:min(470px,calc(100dvh - var(--pr-bell-top,68px) - 16px - env(safe-area-inset-bottom)));overflow:auto;overscroll-behavior:contain;padding:12px;color:var(--text);background:linear-gradient(150deg,var(--surface2),var(--dash-bg));border:1px solid var(--border-strong);border-radius:21px;box-shadow:0 16px 42px #0006;text-align:start}
+#prBellPanel:not([open]){display:none!important}
+#prBellPanel::backdrop{background:#03121c50}
+#prBellPanel[open]{animation:prBellIn .16s ease-out both}
+@keyframes prBellIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#prBellPanel[open]{animation:none}}
+.prBellHead,.prBellActions{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#prBellPanel h2{font-size:17px;margin:0;padding:0}
+#prBellPanel button{min-height:44px;margin:0;box-shadow:none}
+#prBellClose{min-width:44px;padding:0;font-size:20px}
+#prBellStatus{color:var(--muted);font-size:13px;margin:8px 0;overflow-wrap:anywhere}
+#prBellList{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+#prBellList button{width:100%;display:grid;gap:3px;text-align:start;padding:7px 10px;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--surface);overflow-wrap:anywhere}
+#prBellList small{color:var(--muted);font-weight:500}
+.prBellActions{margin-top:10px;flex-wrap:wrap;justify-content:flex-start}
+.prBellActions button{flex:1 1 auto;padding:7px 10px;font-size:13px}

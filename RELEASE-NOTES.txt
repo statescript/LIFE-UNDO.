@@ -1,3 +1,51 @@
+Pocket Resolve V76 Access Tools developer preview
+Includes the Companion Creator, Region Search and Daily Money Check.
+
+• Calculator: open the top-left logo menu, Money, or Budget. Use basic
+  arithmetic, parentheses and percentages. Nothing is saved to records.
+• Sign out: appears in the logo menu only when signed in. It uses the
+  existing confirmation, sync and pending-data safeguards. No deletion.
+• Liquid Glass: one fixed decorative layer fills the app viewport behind
+  sign-in and the country/region screen, including when revisiting a
+  confirmed region. No separate background banner, downloads or touch
+  interception. Honors the device’s Reduce Motion setting.
+
+No changes to authentication, trusted regions, financial data or the
+live site. Desktop and mobile Chromium preview tests used fictional
+records and simulated sign-out routing. Real iPhone Safari and hosted
+sign-in are not verified. No development cost.
+
+--- Last preview notes ---
+Pocket Resolve V76 Companion Creator developer preview
+Open the Assistant from the top-left menu, then tap Create your companion,
+or use Settings → Customize companion. The previous public-facing name
+and robot selector are replaced by the neutral Assistant label and setup.
+Choose Male, Female or Liquid Glass. Change portrait framing, lighting,
+chat background, nickname, greeting, and local voice/speed/pitch. Save
+up to four looks to the current workspace on this device. Optional setup.
+
+This preview uses portrait panels from the owner-supplied approved
+reference, not a rigged 3D model. Full individual appearance editing,
+independent native voices across every device, lifelike lip sync, and
+live calls are not implemented. New creator controls are English only.
+The voice preview uses an available local device voice (if supported);
+no recording or network transfer. The portrait asset is loaded only
+when entering Assistant; installed browsers can cache it on demand.
+No automatic payments, backend changes, or deployment. Region Search
+and the Automation Center are carried forward. Standalone calculator
+is not in this preview. Physical Safari and live voice still pending.
+
+--- Previous preview notes ---
+Pocket Resolve V76 Region Search developer preview
+Country and state/province/region lists can be searched by name or code.
+United States (USA) appears first when browsing; nothing is preselected
+for new users. Typing does not save or select a jurisdiction. Search is
+local and does not alter regional rules, consent, sync, or existing records.
+On a private test origin, try USA → NY. Exercise with fictional data only.
+Chromium desktop and mobile widths passed. Physical iPhone Safari pending.
+No production deployment or spending.
+
+--- Previous preview ---
 Pocket Resolve V76 Automation Center • Dot developer preview
 Private testing with fictional data only. Do not deploy over the live app.
 
@@ -27,3 +75,11 @@ and receipt records are not included in V75 staging sync. No actual funds
 are processed; commercial receipts, tax rules and integrations remain pending.
 All V75 regional, storage and staging restrictions remain. Do not enable
 the candidate sync schema until authorized isolated backend review.
+
+
+V76 Update Check Preview (Storage-Friendly)
+Settings > App version identifies the open build and compares it with the build the same host lists. No auto-reload, install, or data clearing. Serve release-info.json unchanged and outside service-worker caching with the entire matching release. Final release owners should assign a strictly increasing sequence and keep the manifest and Settings build label in sync. Preview only; requires physical iPhone QA.
+
+
+V76 Notification Bell Preview
+Bell opens a compact notification panel. Local reminders use manually saved bills, renewals, recovery updates and budget targets. Clearing removes current in-app notices without deleting the source financial records; guest dismissals persist on this browser. Signed-in recovery dismissals are session-only. No bank feed, background push or account changes.

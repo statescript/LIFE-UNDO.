@@ -1,0 +1,55 @@
+#screen-pockora .poOrb,.prCreatorLegacy{display:none!important}
+#prCompEntry,#prCompSettings{font-size:1rem}
+.prCompBanner{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:17px;color:#f5f3ff;background:radial-gradient(ellipse at 10% 0%,#414c91,#151f45 59%,#111932);padding:14px;border:1px solid #7796df;border-radius:24px;box-shadow:inset 0 0 18px #586eaa54}
+.prCompBanner h3{margin:0 0 4px;color:#fff}.prCompBanner p{margin:0 0 9px;color:#e0e4fc}.prCompBanner .prCompPortrait{height:116px}
+#prCompDialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(1240px,calc(100% - 16px));max-width:100%;max-height:calc(100% - 16px);max-height:calc(100dvh - 16px);overflow:auto;border-radius:25px;padding:0;color:#f5f2ff;border:1px solid #9197ed;background:radial-gradient(ellipse at 85% 0%,#403884 0%,transparent 46%),radial-gradient(ellipse at 10% 68%,#113c68 0%,transparent 48%),#111932;font-size:1rem;box-shadow:0 18px 80px #070b229e,inset 0 0 54px #8091f136;color-scheme:dark}
+#prCompDialog::backdrop{background:#040716cc;backdrop-filter:blur(7px)}
+#prCompDialog *{box-sizing:border-box}
+#prCompDialog h2,#prCompDialog h3,#prCompDialog p,#prCompDialog label{color:inherit}
+.prCompWrap{padding:clamp(14px,3vw,32px)}
+.prCompHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.prCompHeader strong{font-size:.83rem;color:#dde6ff;letter-spacing:.08em;text-transform:uppercase}
+#prCompDialog h2{font-size:clamp(1.65rem,4vw,2.8rem);margin:12px 0 3px;line-height:1.12;text-align:center}
+.prCompTag{color:#cad3f5!important;text-align:center;margin:0 0 17px}
+.prCompSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 auto 15px;padding:0;list-style:none;max-width:780px}
+.prCompSteps li{border:1px solid #8590ba80;border-radius:14px;padding:8px 4px;text-align:center;color:#d1dbf5;font-size:.83rem;align-content:center}
+.prCompSteps li[aria-current=step]{color:#fff;background:#563ea3;border-color:#c7afff;box-shadow:0 0 18px #9e70ff70}
+.prCompBody{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:16px;align-items:start}
+.prCompPane{padding:clamp(12px,2vw,20px);min-width:0;background:linear-gradient(150deg,#35456c92,#101a39dd);border:1px solid #8a9edcb0;border-radius:22px;box-shadow:inset 0 2px 12px #afbbeb40}
+.prCompPane h3{margin:0 0 5px}.prCompPane p{margin-top:6px}
+.prCompStage{margin:0;min-width:0;text-align:center}
+.prCompPortrait{overflow:hidden;isolation:isolate;position:relative;display:block;width:100%;height:100%;border-radius:inherit;background:radial-gradient(ellipse at 45% 25%,#644bd8,#162447 70%);border:1px solid #adb5f888}
+.prCompPortrait svg{display:block;width:100%;height:100%;filter:hue-rotate(var(--comp-hue,0deg));color:#fff}
+#prCompHero{height:clamp(260px,40vw,490px);border-radius:24px;box-shadow:0 5px 40px #727cf850}
+#prCompHero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 53%,#141c5772 100%);border-radius:inherit}
+#prCompHero[data-light=violet]:after{box-shadow:inset 0 0 34px #c03dff83}
+#prCompHero[data-light=ice]:after{box-shadow:inset 0 0 34px #65e9ffb0}
+#prCompHero[data-light=pearl]:after{box-shadow:inset 0 0 26px #fff8}
+#prCompHero[data-comp-tone=slow] svg{animation:prCompFloat 6s ease-in-out infinite}
+@keyframes prCompFloat{50%{transform:scale(1.032) translateY(-2px)}}
+#prCompHero figcaption,.prCompStage figcaption{margin:8px 0;color:#e1e9ff;font-weight:700;overflow-wrap:anywhere}
+.prCompActions{display:flex;flex-wrap:wrap;gap:7px}
+.prCompActions button,.prCompControls button,.prCompHeader button,#prCompEntry,#prCompSettings{width:auto;min-height:44px;padding:8px 12px;margin:0}
+.prCompControls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:14px}
+#prCompDialog button{color:#fff;background:#263963;border:1px solid #8cabe0;text-shadow:none;border-radius:12px}
+#prCompDialog button:focus-visible,.prCompBanner button:focus-visible{outline:3px solid #b9edff;outline-offset:2px}
+#prCompDialog button[aria-pressed=true]{background:#4a368b;border-color:#d6beff;box-shadow:0 0 13px #ac79ff9e}
+#prCompDialog #prCompNext{background:linear-gradient(100deg,#214ca5,#6036aa);border-color:#b4caff;font-weight:800}
+#prCompDialog button:disabled{opacity:.55}
+#prCompDialog label{margin:.65rem 0 .2rem;display:block}
+#prCompDialog select,#prCompDialog input:not([type=checkbox]){background:#192949;color:#f5f2ff;min-height:44px;border-color:#829bd0;border-radius:11px;box-sizing:border-box;max-width:100%;width:100%;margin:0}
+#prCompDialog input[type=range]{accent-color:#c5aaff;min-width:0}
+.prCompChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prCompChoice{min-width:0;min-height:44px;padding:6px!important;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;font-size:.88rem}
+.prCompChoice .prCompPortrait{height:95px;width:100%;border-radius:8px}
+#prCompDialog [hidden]{display:none!important}
+#prCompStatus{min-height:1.4em;margin:.5rem 0 0;font-size:.9rem;color:#e7e1ff!important}
+.prCompNote{font-size:.93rem;color:#d5dbf4!important}
+#prCompReview{white-space:pre-line;overflow-wrap:anywhere}
+.prCompSwatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:7px}
+.prCompSwatches button{min-height:44px;padding:3px;min-width:0;margin:0;font-size:.86rem}
+@media(max-width:660px){.prCompBody{grid-template-columns:minmax(0,1fr);gap:8px}.prCompWrap{padding:12px}.prCompSteps li{font-size:.73rem;padding:5px 2px}#prCompHero{height:clamp(143px,53vw,260px)}.prCompStage figcaption{margin:4px 0}.prCompPane{padding:10px}.prCompBanner{grid-template-columns:84px minmax(0,1fr);gap:10px}.prCompBanner .prCompPortrait{height:94px}}
+@media(prefers-reduced-motion:reduce){#prCompHero svg{animation:none!important}}
+
+@media(min-width:950px){.prCompBody{grid-template-columns:minmax(0,.68fr) minmax(0,1.25fr) minmax(0,1fr)}.prCompBasePane .prCompChoices{grid-template-columns:1fr}.prCompBasePane .prCompChoice{display:grid;grid-template-columns:65px 1fr;text-align:left}.prCompBasePane .prCompChoice .prCompPortrait{height:62px}.prCompBasePane h3{margin-bottom:10px}}
+@media(max-width:949px){.prCompBasePane{grid-column:1/-1;grid-row:2}.prCompStage{grid-row:1}.prCompBody>section{grid-row:3;grid-column:1/-1}.prCompBody{grid-template-columns:minmax(0,1fr)}#prCompDialog:not([data-step="0"]) .prCompBasePane{display:none}.prCompBasePane h3{margin-bottom:8px}}

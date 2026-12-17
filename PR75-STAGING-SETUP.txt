@@ -1,0 +1,64 @@
+POCKETRESOLVE V75 — STAGING ONLY / DEVELOPER HANDOFF
+2026-12-17
+Do not run on a production project or with actual customer data.
+
+1. Obtain the owner's authorization to inspect the existing dedicated staging
+   Supabase project. Confirm its project identity, previous V67 security schema,
+   base legal document hashes, and test account. No service-role key or password
+   belongs in a ZIP, client script, message, or public site. Use normal dashboard
+   access and the publishable/anon key only for the clients.
+2. Take a staging backup or disposable clone. Inspect the actual project schema,
+   security policies, account deletion behavior and legacy recovery backup
+   reconciliation before applying the candidate SQL. PR75-STAGING-ONLY-sync.sql
+   is additive and starts disabled. It depends on the V67 security functions.
+   It has NOT been executed or parsed against PostgreSQL in this environment.
+   Do not assume a successful simulation constitutes a safe database migration.
+3. Apply ONLY to the authorized staging project. Inspect the resulting schema,
+   grants and RLS. Test unauthenticated, non-invited, suspended, wrong-region,
+   expired approval, revoked global switch, and account A/B access. Confirm
+   existing base agreement and verified-adult requirements still apply.
+4. The staging operator must independently review the test account's region,
+   existing age/terms/consent, expiry and any legacy recovery backup. The new
+   sync workspace is intentionally separate from legacy cloud backups. If
+   legacy records exist, export, validate and explicitly migrate them before
+   marking legacy_reconciled; do not silently infer or replace a backup.
+   Set the per-account fictional-data-only staging grant only after review.
+   No customer access is granted by the migration itself. Temporarily enable the
+   controls row only after checking the configuration and permission tests.
+5. Set window.PR_SYNC_CONFIG in sync-config.js to a reviewed isolated staging
+   Supabase URL, its public publishable/anon key, and an exact allowlist of
+   authorized HTTPS test origins for full web and Lite. Never use a live project
+   even if its key appears in older client packages. Both builds must end up
+   using the SAME approved staging project. Bump the service worker/cache
+   version when editing deployed configuration to avoid stale clients.
+6. Host the full edition and Lite edition on reviewed HTTPS origins. Avoid
+   public distribution. Confirm source/config, clear only obsolete shell caches,
+   and test sign-in in Settings > Web & phone account sync with an invited user.
+   The app signs in with the existing email/password account on that staging
+   backend, checks verified approval, and records explicit supplemental consent.
+   No account credentials persist in localStorage. Reload requires re-sign-in.
+7. Test phone and browser on the SAME account. Change each of the five approved
+   datasets on each device. Confirm visible update on foreground/resume or next
+   10-second check. Test disconnected device edits, server revision conflict,
+   manual resolution, retried requests, multiple devices, local storage quota,
+   legal reset, region change, account switch, revocation and account deletion.
+   Delete account must cascade the staging data and local selected cache.
+   Local app data is not encrypted by sync; use fictional information only.
+8. Verify separate data rights export after revocation/suspension with the
+   original data-rights login and "Download saved staging sync datasets" button.
+   Test each dataset separately. Check that account deletion also cascades the
+   new schema. Do not restrict access requests merely because normal sync stops.
+9. Audit the client normalizers, server-side full field schemas, server mutation
+   retention/size, auth rate limits, cache retention/encryption, device security,
+   account deletion across devices, stale legacy clients and release-specific
+   privacy terms. Current server candidate only validates dataset/key/size shape,
+   not full financial semantics. Do not enable production until professionally
+   reviewed, legally approved and independently security-tested.
+10. Keep $0 build approach. No purchase, live deployment, production credential,
+    payment provider or App Store submission is authorized by this package.
+
+Run local package tests:
+  node REGIONAL-QA.cjs
+  node PR74-STORAGE-QA.cjs
+  node PR75-SYNC-QA.cjs
+  node PR75-SYNC-UI-QA.cjs

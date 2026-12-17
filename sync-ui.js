@@ -9,6 +9,7 @@ const labels={recovery:'Recovery records',watchlist:'Subscription watchlist',bil
 let auth=null,account=null,ready=false,working=false,cycle=false,conflict=null,epoch=0,lastText='',lastState='disconnected';
 const active=()=>!!account&&!!auth;
 window.prSyncActive=active;
+window.prSyncCanSignOut=()=>active()&&!busy&&!cycle&&!working;
 window.prSyncHeader=()=>active()?lastState==='synced'?'Account workspace · Synced to staging':'Account workspace · Local changes / sync pending':null;
 const prefix=id=>'pocketresolve-sync-v1:'+id+':',names=id=>Object.fromEntries(Object.keys(orig).map(k=>[k,prefix(id)+k]));
 const currentKeys=()=>account?names(account):orig;
