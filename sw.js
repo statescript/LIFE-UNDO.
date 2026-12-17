@@ -1,4 +1,4 @@
-const CACHE='lifeundo-v54';
+const CACHE='lifeundo-v58';
 const ASSETS=['./index.html','./privacy.html','./terms.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
 const VIDEO='./launch-intro.mp4';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -8,7 +8,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  try{await cache.add(new Request(VIDEO,{cache:'reload'}))}catch{}
  await self.skipWaiting();
 })()));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^lifeundo-v\d+$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^lifeundo-v\d+(?:-theme-candidate)?$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 async function cachedRange(response,range){
  const data=await response.arrayBuffer(),length=data.byteLength,m=/^bytes=(\d*)-(\d*)$/.exec(range);
  const fail=()=>new Response(null,{status:416,headers:{'Content-Range':'bytes */'+length}});

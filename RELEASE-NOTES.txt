@@ -1,3 +1,71 @@
+POCKETRESOLVE V58 — BACKUP SAFETY PRIVATE BETA CANDIDATE
+December 16, 2026 (New York)
+Independent development checkpoint; baseline V57 Navigation Release Candidate
+SHA-256: e68f3b7c89bc9814df3a5af32458484537017d47b25553736cdd2ec21738b74a
+
+WHAT CHANGED
+• Settings > Encrypted backups > Verify backup without restoring: choose an existing .prbak and its passphrase. The browser authenticates/decrypts the file and validates its record format, then shows only its data type and record/month count. No records are replaced, merged, synced, downloaded or uploaded by verification. Passphrase and file selection clear when the operation starts. Leaving the screen invalidates late results. Verify-only does not establish that an actual restore will succeed.
+• Verification accepts the existing four backup types: recovery, watchlist, Bill Planner, monthly budget. There is no new backup format, cryptographic algorithm, server, account or banking integration. Verification can check a chosen file even when the current local data is unreadable; it does not repair storage.
+• An encrypted guest recovery export now checks the latest local-storage snapshot even before a browser storage event, and rejects stale exports. Every encrypted export rechecks its selected records after encryption; if they differ, no download begins. When recovery storage is blocked or conflicting, use Settings to preserve the in-memory and original-data exports before reopening. Ordinary JSON exports are not encrypted.
+• The restore workflow remains separate and requires explicit replacement confirmation. Existing files, storage keys, schemas, finance engines, privacy and terms, logo and themes remain unchanged. The V58 cache, app label and device report filename are advanced together; manual device check #19 tests verification.
+• No spending, account access, deployment or new financial features.
+
+IPHONE UPDATE / BACKUP GUIDANCE
+Export each applicable data type separately; store its encrypted file and unique passphrase separately. After selecting a file in Settings > Encrypted backups, tap Verify backup without restoring. Repeat for each file and confirm the expected data type/count; save the check result before leaving or reloading. This is a read-only integrity/format check, not proof of complete data coverage, file retention or successful restore. Test actual restore only in a disposable private workspace using fictional data. Keep V57/V56 rollback ZIPs. Confirm with the primary developer before merging this independent candidate, especially if a newer version exists. Replace all web files on the same existing host/path/origin only; never clear storage to update. Reopen online, verify Settings says V58, then complete the 19 manual device checks with dummy data.
+
+TEST STATUS
+Node/Python full regressions plus real Node Web Crypto passed. Four backup types verified, invalid passphrase/tampered envelope/invalid file/invalid record and corrupt live storage tested. Tests verify no storage writes, no API requests, cancellation on leaving a screen, stale recovery guard, concurrent snapshot rejection, a valid decryptable export, explicit restore cancellation and a confirmed dummy watchlist round trip. The browser and physical iPhone were not used. Live Safari file picker, actual downloads and restores, accessibility, offline installation and production security/privacy/compliance remain unverified. Do not use real sensitive records for private-beta acceptance.
+
+OLDER RELEASE NOTES FOLLOW
+
+POCKETRESOLVE V57 — NAVIGATION & UPDATE SAFETY RELEASE CANDIDATE
+December 16, 2026 — private beta; independent development checkpoint
+Baseline: PocketResolve V56 Midnight Emerald private beta, SHA-256 4e9f8eb3e84cca0735f745fdba1caf5df84c30614b759ebb152a83b3b08556d8.
+
+CHANGES
+• Integrated PR-56-NAV-01: Home stays selected when opening the receipt scanner, including aria-current semantics. Tapping Home returns from the scanner. Existing receipt features remain unchanged.
+• Settings release label, device diagnostic release and download filename, and service-worker cache now identify V57.
+• Added an eighteenth manual device check for the five primary tabs, receipt-scanner selection and real recorded-data chart.
+• Existing six themes, brand assets, finance algorithms, storage keys/schemas, encrypted backup formats, legal notices and all other app functionality retained.
+• No new providers, expenses, bank integrations, advance or repayment functionality, account access or deployment.
+
+TEST STATUS
+The full V56-derived suite plus the new receipt-navigation assertion passed. Extended service-worker simulation verifies required-shell failure prevents activation, absence of optional intro media does not prevent shell install, old V56 cache remains before activation, and V57 serves its own shell after activation.
+Actual iPhone/Safari rendering, camera/OCR, device backups, offline launch, live backend and independent privacy/security/legal review remain pending. This is a private beta candidate, not App Store or public-launch approval.
+
+UPDATE / COORDINATION
+Keep V56 and V55 rollback archives. This candidate branches from saved V56 independently; check with the main app development conversation if newer work exists. Merge rather than overwrite any newer or divergent build.
+Before updating, export separate recovery, watchlist, Bill Planner and monthly budget backups. Replace all app-shell files on the same host/path/origin only; do not clear existing app data. Reopen online to obtain the V57 service worker, confirm Settings shows V57, then use fictional data to perform all 18 device checks. Device check results are session-local; export before reloading. Do not upload the companion developer QA ZIP to hosting.
+
+OLDER RELEASE NOTES FOLLOW
+
+POCKETRESOLVE V56 — PREMIUM MIDNIGHT EMERALD PRIVATE BETA
+December 16, 2026
+Baseline: V55 Personalization Fix (SHA-256 a07fa57089723a268a34ecb9b5f0ca77dd4f293fead1d3bb9314898ac2c238e5).
+
+WHAT CHANGED
+• The approved premium home direction is implemented: recovery overview, large all-time user-recorded recovery, this calendar month's recorded payments, last-six-calendar-month dated recovery chart, open remaining estimate, compact action tiles and a distinct Action center.
+• Five primary tabs: Home, Money, Budget, Recovery and Settings. All older tools remain reachable from the Home screen's All tools shortcut; existing separate screens remain in place. Budget tab invokes the existing guest-only controller; tapping the active tab does not reset its unsaved form.
+• All displayed recovery amounts come from the existing current workspace reporting engine. No example money, bank balance, fabricated growth trajectory, link to a bank, or claim of independently verified savings. The chart uses dated recorded payments through today; undated and future amounts are excluded, while the existing all-time recovery ledger total is retained. Zero-data and unavailable-storage states are explicit.
+• Midnight Emerald refreshed across the main UI, theme metadata and isolated Money Monitor; five other palettes, theme identifiers and preference remain. Existing approved logo, icons and launch media retained. No new cost, provider, AI service, bank integration or lending/payment functionality.
+• Existing storage keys, asset files, privacy/terms content, case record schemas, backup formats and money analysis algorithms are unchanged.
+• Settings and service worker identify V56. Update all web files on the SAME existing host/path/origin only after exporting recovery, watchlist, bill planner and budget backups separately. Keep V55 ZIP as rollback. Never clear browser storage during update.
+• This beta is not a native App Store binary or commercial launch. Test with fictional records. Check all five tabs, the Home quick actions, action center, recovery data/chart, all themes and the old tools reachable from Home. Reopen online and verify Settings V56 beta. Physical iPhone/Safari visual and functional checks, security and legal review still pending.
+
+PREVIOUS RELEASE NOTES FOLLOW
+
+POCKETRESOLVE V55 — PERSONALIZATION FIX PRIVATE BETA
+December 16, 2026
+
+• Integrated the separate V54 theme developer handoff only after matching its original baseline checksum.
+• All six themes now have main-screen and Money Monitor palettes. Added the three missing swatch previews, matching Money Center cards and budget progress bars, and palette-specific accents/shadows.
+• Matched Settings, diagnostic report, diagnostics filename and service-worker cache to V55; superseded old candidate cache is cleaned up without touching unrelated caches. Fixed singular-category budget checkup wording.
+• All existing financial logic, local-storage keys, logo, intro media, privacy and terms retained; no paid services or financial integrations added.
+• V55 is a full private PWA beta, not the handoff-only overlay. Preserve V54 and export existing guest recovery, watchlist, bill planner and budget backups before replacing the web release. Keep the same host/path/origin and never clear website data to update. Reopen online and verify Settings says PocketResolve V55 beta.
+• Test with fictional data. In Settings, select each theme, open Money Center, Monthly Budget and Money Monitor, then reopen and check persistence. Run Device checks. Real iPhone/Safari acceptance and production review are still pending.
+
+OLDER RELEASE NOTES FOLLOW
+
 V52 — Budget checkup: adds local, read-only guidance for unassigned income, overspending, missing income and untargeted outflows. No storage schema changes. No new financial connections or payments.
 
 POCKETRESOLVE V51 — MONTHLY BUDGET PRIVATE BETA
@@ -106,7 +174,7 @@ EARLIER IMPROVEMENTS INCLUDED
 WHEN YOU ARE READY TO UPDATE (NO ACTION REQUIRED YET)
 1. Before replacing hosted files, export your current recovery records and separate renewal watchlist, and Bill Planner if present. Encrypted backups are available in Settings for each data set. Remember the passphrase.
 2. Extract this ZIP and replace the app's existing web files on the same host/path/origin. The existing local-storage keys are unchanged. Do not clear website data or switch host unless you have a backup.
-3. Reopen the installed app and confirm Settings displays PocketResolve v50 beta. If cached, close/reopen on a connection so the service worker can update.
+3. Reopen the installed app and confirm Settings displays the installed release version. If cached, close/reopen on a connection so the service worker can update.
 4. Start with the fictional Money Monitor demo, the dummy CSV files included here (including dummy-custom-columns.csv), and the manual-entry form using made-up transactions. Never use sensitive account details during testing.
 5. Use Settings > Device checks to record on-device results (16 manual items). The two text reports and dummy CSV are documentation/test assets; they are not required by the app shell.
 

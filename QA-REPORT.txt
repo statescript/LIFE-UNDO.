@@ -1,3 +1,50 @@
+POCKETRESOLVE V58 — INDEPENDENT QA
+December 16, 2026
+Baseline V57 Navigation Release Candidate: e68f3b7c89bc9814df3a5af32458484537017d47b25553736cdd2ec21738b74a
+• Full 28 core engine groups plus 20 simulated DOM PASS checkpoints (including receipt navigation and two V58 backup checkpoints), scanner/consent, six theme checks and service-worker update simulation passed. Tests use fictional records, simulated UI, mock providers and Node Web Crypto.
+• V58 verify-only: all four encrypted file types, selected record/month counts, correct and wrong passphrase, invalid JSON, modified authenticated ciphertext, invalid decrypted records, verification independent of corrupt live storage, passphrase clearing, disabling concurrent actions and leaving the view while a file read is pending. No storage writes, no in-memory records replaced, no restore confirmation, no account/API requests.
+• V58 export: stale recovery snapshot rejected before a storage event, changed watchlist detected after asynchronous encryption, no download on conflict, real encrypted watchlist export decrypts to the expected records, restore cancellation retains prior snapshot and confirmed disposable watchlist restore round trip passes.
+• V58 service-worker simulation: missing required shell blocks install; missing optional intro does not; V56/V57 cache retained until activation; correct V58 shell and media-range handling. Device checklist now contains 19 items.
+• Only index.html, sw.js and release documentation changed from V57. Static check verifies storage keys/assets and finance engine code unaffected. All files other than these four are byte-identical to V57. Existing encrypted envelope engine is byte-identical.
+• Physical device testing, actual browser rendering, File app downloads, camera/OCR, real installed/offline update and actual backend/security/privacy/legal acceptance still required. Backup verification is not a completed restore or security certification.
+• No live hosting changes, charges, account access or real records used.
+
+PRIOR QA FOLLOWS
+
+POCKETRESOLVE V57 — INDEPENDENT QA
+December 16, 2026
+• Original V56 package integrity and SHA-256 verified in the independent QA pass; V57 generated from its tested receipt-navigation patch.
+• All 28 core groups, 17 simulated full-app groups, new receipt navigation assertion, Money Monitor scanner/consent, extended service worker checks and all six theme checks passed in Node/Python. No actual browser rendering occurred.
+• Added update simulations: required index.html failure rejects installation before skipWaiting and preserves V56 cache; optional video failure allows core shell install; full successful install and activation serves V57 and removes prior PocketResolve cache names only.
+• The new eighteenth device-manual item exists in both app and report and initializes to Not tested.
+• Original release app files compared against this candidate. Aside from index.html, sw.js, and the two documentation files, every file was byte-identical to V56. Index source edits are limited to navigation, release/cache and manual checklist metadata; no financial engine or storage-schema edits.
+• Static palette checks cover eight selected pairs per palette in the main view and Money Monitor; lowest ratio 6.55:1. These do not constitute accessibility certification.
+• Original V56 preserved and no live hosting update, charges, account access or real financial records used.
+• Real iPhone/Safari, actual PWA installation/update/offline behavior and camera OCR, backup restore, live backend, independent security/privacy and legal review are still outstanding.
+
+PRIOR QA FOLLOWS
+
+V56 AUTOMATED QA — PREMIUM DASHBOARD
+December 16, 2026
+• Baseline verified against V55 saved archive checksum. All existing outer element IDs retained and unique; embedded frame IDs unchanged; isolated frame changed only default palette.
+• 28 core engine groups and 17 simulated full-app DOM groups passed, as did scanner engines/UI/consent, service-worker and theme tests. New assertions cover five-tab navigation, direct Budget guest/controller setup and active tab re-tap preserving inputs, All tools route, recovery detail/action shortcuts, six chart months, zero/unknown data, chart exclusions and no storage writes, cloud/guest separation, stale storage errors, and prior behavior.
+• All six themes are selectable and persist; 8 static color pairs per theme for main and Money Monitor scored at least 6.55:1. This is a selected-pair static test, not full accessibility or rendered contrast certification.
+• V56 tested using simulated DOM and mock network, Node Web Crypto, script parsing and ZIP integrity. Browser renderer isn't available locally, so actual visual rendering, iPhone/Safari, camera/OCR, installed offline behavior, accounts/backend live policies, security/privacy and legal acceptance still need testing.
+• No paid services, deployments or real financial data used.
+
+PRIOR QA FOLLOWS
+
+POCKETRESOLVE V55 — THEME INTEGRATION AND REGRESSION QA
+December 16, 2026
+
+• Verified V54 baseline SHA-256 against the developer handoff before merging.
+• Confirmed baseline defect and independently reran the handoff's theme checks on the staged release. All six preferences, persisted selections, color rules in both screens, and frame-message filtering passed.
+• Adapted the saved V51 regression suite's release assertions to V55 and added budget checkup, theme and cache-candidate cleanup assertions. All 28 core groups and 15 simulated full-app DOM groups, plus scanner, consent and service-worker tests, passed against V55.
+• Static palette audit: eight selected foreground/background pairs per theme in main app and Money Monitor, all above 4.5:1 (lowest 6.55:1). Not a complete component/accessibility audit.
+• Browser-rendered checks could not run because local Chromium's executable was missing. Real Safari/iPhone visual layout, media, camera, installation, offline behavior, live account service and security/privacy/legal review remain unverified. No actual production connection, payment or sensitive data used.
+
+HISTORICAL QA FOLLOWS
+
 V52 — Static validation only for this increment. Prior V51 test results below are historical; full regression and physical iPhone testing remain required.
 
 POCKETRESOLVE V51 — MONTHLY BUDGET QA
