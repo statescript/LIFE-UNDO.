@@ -3,6 +3,7 @@
 const $=id=>document.getElementById(id), dialog=$('prCompDialog'), root=$('prCompHero');
 const art='./companion-reference.jpg',ns='http://www.w3.org/2000/svg';
 const groups={
+ buddy:{label:'Pocket Buddy',looks:[['Lavender',''],['Mint','']]},
  male:{label:'Male',looks:[['Midnight','49 310 149 165'],['Close-up','71 324 96 110']]},
  female:{label:'Female',looks:[['Aurora','560 204 405 547'],['Close-up','630 244 274 360']]},
  glass:{label:'Liquid Glass',looks:[['Prism','54 708 146 185'],['Close-up','72 722 117 134']]}
@@ -12,7 +13,7 @@ const copy={en:['Hi, I’m here to help you make a plan for your money.','Let’
 const amount=v=>Number.isFinite(v)&&v>=.75&&v<=1.25?Math.round(v*20)/20:1;
 const cleanName=v=>typeof v==='string'&&/^[\p{L}\p{M} .’'\-]{1,24}$/u.test(v.trim())?v.trim():'';
 const clean=v=>{
- const base=v&&Object.hasOwn(groups,v.base)?v.base:'female';
+ const base=v&&Object.hasOwn(groups,v.base)?v.base:'buddy';
  return {base,look:Number.isInteger(v?.look)&&v.look>=0&&v.look<groups[base].looks.length?v.look:0,light:lights.includes(v?.light)?v.light:'violet',
  bg:backgrounds.includes(v?.bg)?v.bg:'night',tone:tones.includes(v?.tone)?v.tone:'friendly',
  name:cleanName(v?.name),voice:typeof v?.voice==='string'&&v.voice.length<=240?v.voice:'',rate:amount(v?.rate),pitch:amount(v?.pitch)};
@@ -28,6 +29,8 @@ function read(){
 }
 function write(next){if(!session())return false;try{localStorage.setItem(scope,JSON.stringify(next));return true}catch{return false}}
 function portrait(host,base,look){
+ if(base==='buddy'){const b=document.createElement('div');b.className='prBuddy';b.dataset.look=String(look);b.setAttribute('aria-hidden','true');b.innerHTML='<div class="prBuddyShadow"></div><div class="prBuddyAntenna"></div><div class="prBuddyBody"><div class="prBuddyFace"><i class="prBuddyEye"></i><i class="prBuddyEye"></i><b class="prBuddyMouth"></b><i class="prBuddyCheek"></i><i class="prBuddyCheek"></i></div></div>';host.replaceChildren(b);return;}
+
  const view=groups[base].looks[look][1],svg=document.createElementNS(ns,'svg'),image=document.createElementNS(ns,'image');
  svg.setAttribute('viewBox',view);svg.setAttribute('preserveAspectRatio',host===root?'xMidYMid meet':'xMidYMid slice');svg.setAttribute('aria-hidden','true');
  image.setAttribute('href',art);image.setAttribute('width','1536');image.setAttribute('height','1024');svg.append(image);host.replaceChildren(svg);
@@ -90,8 +93,10 @@ function currentName(){return read().current?.name||'Assistant'}
 function refresh(){
  const banner=$('prCompBanner');banner.hidden=!allowed();$('prCompSettings').hidden=!allowed();
  const p=read().current||clean(null);if(currentScreen==='pockora'&&allowed()){const mini=$('prCompMini');if(mini.dataset.look!==p.base+':'+p.look){portrait(mini,p.base,p.look);mini.dataset.look=p.base+':'+p.look}mini.dataset.light=p.light;}
- $('prCompBannerName').textContent=p.name||'Your companion';$('prCompEntry').textContent=read().current?'Customize companion':'Create your companion';
+ $('prCompBannerName').textContent=p.name||'Pocket Resolve Assistant';$('prCompEntry').textContent=read().current?'Customize companion':'Create your companion';
  applyStudio($('poStudio'));
+ const mascot=$('prChatMascot');if(mascot&&mascot.dataset.look!==p.base+':'+p.look){portrait(mascot,p.base,p.look);mascot.dataset.look=p.base+':'+p.look}
+
 }
 function open(e){
  if(!allowed()||typeof dialog.showModal!=='function')return;
@@ -129,6 +134,6 @@ window.addEventListener('pagehide',close);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 try{window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if(session())voices()})}catch{}
 window.PRCompanion=Object.freeze({refresh,close,applyStudio,currentName,voice:()=>read().current?.voice??null,speechSettings:()=>read().current,
- greet:()=>{const p=read().current;return p?greeting(p)+' '+poText('poWelcome'):null}});
+ greet:()=>{const p=read().current;if(poLocale()==='en')return 'Hey! 😊 I’m your Pocket Resolve assistant. I can chat, help you explore the app, or make a plan for your money. How’s your day going?';return p?greeting(p)+' '+poText('poWelcome'):null}});
 refresh();
 })();

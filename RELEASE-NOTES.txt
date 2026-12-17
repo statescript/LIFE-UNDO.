@@ -77,9 +77,16 @@ All V75 regional, storage and staging restrictions remain. Do not enable
 the candidate sync schema until authorized isolated backend review.
 
 
-V76 Update Check Preview (Storage-Friendly)
+V76 Update Check Preview (Full Web)
 Settings > App version identifies the open build and compares it with the build the same host lists. No auto-reload, install, or data clearing. Serve release-info.json unchanged and outside service-worker caching with the entire matching release. Final release owners should assign a strictly increasing sequence and keep the manifest and Settings build label in sync. Preview only; requires physical iPhone QA.
 
 
 V76 Notification Bell Preview
 Bell opens a compact notification panel. Local reminders use manually saved bills, renewals, recovery updates and budget targets. Clearing removes current in-app notices without deleting the source financial records; guest dismissals persist on this browser. Signed-in recovery dismissals are session-only. No bank feed, background push or account changes.
+
+V77 Companion and Credit Preview (Full Web)
+- Original animated dimensional CSS Pocket Buddy mascot (lavender/mint) default for new companion profiles, existing saved character choices retained. Honors reduced motion.
+- English local conversational and support replies, credit center guidance, local voice-session phone mode with explicit user-initiated speech check and automatic best-ranked local voice when possible. Existing localized budgeting behavior retained; new conversational intents are English only. No cloud model, no continuous live call, no human staff, no guarantee of natural voices or dictation on Safari.
+- US/NY local preview Credit Center links to official reports, explains user-initiated inquiries, calculates entered utilization without persistence. Actual bureau checks, scores, alerts and provider onboarding are NOT connected. No sensitive identity collection or production authorization.
+- Full Web preview only; no paid services, production deployment, or real data. Next: review bureau provider, permissible purpose, consent, identity verification, data security, region-specific disclosure, terms/privacy change, dispute support and cost before enabling a real check.
+- Existing 13 regional, 7 storage, 12 sync, 6 sync UI, 9 business and 6 business UI checks passed, plus calculator, automation and 9 new conversation/voice-ranking cases. Inline JS syntax validated. Browser executable unavailable: rendering, voice and physical iPhone tests pending.
