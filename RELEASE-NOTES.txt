@@ -1,3 +1,22 @@
+POCKETRESOLVE V59 — APPROVED DASHBOARD DESIGN PRIVATE BETA CANDIDATE
+December 16, 2026
+Baseline V58 Backup Safety release candidate; SHA-256 45a6085ff1ae3803dcb09e8c1e1d363937eddd72d10b19073a3acb77a3f47295
+
+DESIGN CORRECTION
+The owner supplied the earlier approved PocketResolve dashboard mockup to clarify the visual target. V56–V58 only partially realized it; this candidate updates the actual app's home composition and navigation chrome, not a separate preview.
+• Dark navy/mint Midnight Teal appearance, compact PR header with a functional reminder icon, large recovery total and mint filled line graph, side-by-side potential recovery and upcoming bills, four icon shortcuts (Scan, Refunds, Subscriptions, Savings), compact action-center rows and five dedicated icon tabs.
+• Existing official brand assets remain the app icon, intro and other existing settings/brand uses; the header uses the PR monogram shown in the owner's reference. All six themes remain available and saved preferences are unchanged. Choose Midnight Teal to see the reference palette.
+• The chart plots the six actual dated monthly recovery amounts with bounded smooth segments. A clearly labeled flat zero-state appears if no dated payments are recorded; it never generates a fake rising chart. All-time recovery is user-recorded (not independently verified savings); undated payments are included only in the all-time amount. Monthly values and dates remain visible; unavailable data hides the chart.
+• The upcoming-bills card uses only uncompleted, user-entered bills due today through six days ahead; excludes overdue bills, income, optional purchases and watchlist renewals. Unreadable or signed-in guest-only data is labeled unavailable.
+• The quick actions and reminder icon open existing working screens; Savings opens Monthly Budget. Refunds opens a new recovery case. Action rows show actual queued recovery estimates and due subscription recorded costs, not projected/guaranteed savings. When no real action exists, setup suggestions have no dollar amounts. Existing additional tools remain reachable lower on the dashboard.
+• V58 backup verify/restore protection, data keys, finance engines, legal notices, existing logo/assets, and other tools preserved. No new financial providers, earnings claims, spending or deployment.
+• App Settings and cache identify V59. Preserve V58/V57 rollback copies, back up each data type separately, and update all files together on the same host/path/origin only after coordinating any newer development. Never clear site data to update. Use fictional data to assess all 19 device checks.
+
+VALIDATION
+28 core groups, 21 full-app simulated DOM PASS checkpoints, receipt/backup/navigation, scanners/consent, extended service worker and theme tests passed. Additional dashboard static color-pair tests passed all six palettes. Actual iPhone/Safari rendering and visual comparison still require inspection; this is an implementation candidate, not a pixel-verified match or public-launch approval. No fabricated financial activity is included. Real device rendering, actual camera/offline/backup and security/privacy/legal review remain pending.
+
+OLDER RELEASE NOTES FOLLOW
+
 POCKETRESOLVE V58 — BACKUP SAFETY PRIVATE BETA CANDIDATE
 December 16, 2026 (New York)
 Independent development checkpoint; baseline V57 Navigation Release Candidate

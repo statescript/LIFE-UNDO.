@@ -1,4 +1,4 @@
-const CACHE='lifeundo-v58';
+const CACHE='lifeundo-v59';
 const ASSETS=['./index.html','./privacy.html','./terms.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
 const VIDEO='./launch-intro.mp4';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
