@@ -1,14 +1,21 @@
-const CACHE='lifeundo-v70-liquid-access-preview';
-const ASSETS=['./index.html','./privacy.html','./terms.html','./terms.es.review.html','./privacy.es.review.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
-const VIDEO='./launch-intro.mp4',JINGLE='./intro-jingle.mp3';
+const CACHE='lifeundo-v76-automation-lite-preview';
+const ASSETS=['./index.html','./regional-geography.js','./regional-us-ny-preview.html','./sync-preview.html','./sync-config.js','./sync-engine.js','./sync-ui.js','./business-engine.js','./business-ui.js','./automation-center-engine.js','./automation-center-ui.js','./privacy.html','./terms.html','./terms.es.review.html','./privacy.es.review.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
+const VIDEO='./launch-intro.mp4',JINGLE='./intro-jingle.mp3',EDITION='lite';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})));
  // Optional intro media must never cause the core app install to fail.
- for(const clip of [VIDEO,JINGLE])try{await cache.add(new Request(clip,{cache:'reload'}))}catch{}
+ for(const clip of EDITION==='full'?[VIDEO,JINGLE]:[JINGLE])try{await cache.add(new Request(clip,{cache:'reload'}))}catch{}
  await self.skipWaiting();
 })()));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^lifeundo-v\d+(?:-theme-candidate|-display-preview|-opening-audio-preview|-budget-draft-preview|-combined-preview|-assistant-studio-preview|-local-voice-input-preview)?$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ const ownIndex=new URL('./index.html',self.registration.scope).href;
+ const old=(await caches.keys()).filter(k=>/^lifeundo-v\d+(?:-theme-candidate|-display-preview|-opening-audio-preview|-budget-draft-preview|-combined-preview|-assistant-studio-preview|-local-voice-input-preview|-liquid-access-preview|-pockora-navigation-preview|-liquid-glass-drawer-preview|-regional-compliance-preview|-storage-full-preview|-storage-lite-preview|-staging-sync-full-preview|-staging-sync-lite-preview|-business-full-preview|-business-lite-preview|-automation-full-preview|-automation-lite-preview)?$/.test(k)&&k!==CACHE);
+ // An edition deployed at another scope on this origin may have its own cache.
+ // Do not discard that edition's offline shell.
+ for(const key of old){const previous=await caches.open(key);if(await previous.match(ownIndex))await caches.delete(key);}
+ await self.clients.claim();
+})()));
 async function cachedRange(response,range){
  const data=await response.arrayBuffer(),length=data.byteLength,m=/^bytes=(\d*)-(\d*)$/.exec(range);
  const fail=()=>new Response(null,{status:416,headers:{'Content-Range':'bytes */'+length}});
@@ -23,7 +30,7 @@ self.addEventListener('fetch',e=>{
  const url=new URL(e.request.url);
  if(e.request.method!=='GET'||url.origin!==location.origin)return;
  const videoUrl=new URL(VIDEO,self.registration.scope).href;
- if(url.href===videoUrl){
+ if(EDITION==='full'&&url.href===videoUrl){
   e.respondWith((async()=>{
    const cache=await caches.open(CACHE),saved=await cache.match(videoUrl);
    const range=e.request.headers.get('range');

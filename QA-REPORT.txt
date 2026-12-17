@@ -1,13 +1,12 @@
-V70 LIQUID ACCESS — PRIVATE DEVELOPER QA
-Automated regression and simulated DOM tests; Web Crypto used for mock
-browser PIN flow. Test evidence is in the separate QA archive.
-Tested PIN opt-in/cancel, secure browser capability, numeric keypad, weak
-PIN rejection, confirmation mismatch, salted KDF verifier, attempt cooldown,
-manual/background lock, underlying screen inert state, password visibility,
-current-PIN-required change/remove, unchanged cloud auth boundaries,
-no network or financial storage writes caused by PIN actions.
-Prior V69 regression suites retained. Selected text/solid color pairs
-checked: minimum 6.80:1 among six chosen pairs. Not a complete visual audit.
-Actual browser rendering, iPhone installed PWA, permission/audio, physical
-device lock/recovery, live cloud auth and legal review remain unverified.
-Chromium executable missing in test environment. No live services used.
+Candidate QA: 53 inherited checks and 5 new engine cases passed in this edition. Desktop Chromium (full: 1280px), or phone-size Chromium (lite: 393px and 320px), passed the stated flows. No real Safari/iPhone, staging backend, or live financial data was tested.
+
+--- Original V76 report ---
+V76 BUSINESS CENTER / RECEIPT — DEVELOPER QA
+Per edition: 13 regional + 7 storage + 12 sync engine/contract + 6 simulated
+sync UI + 9 business/receipt engine + 6 simulated business UI = 53 passing.
+The new UI simulation exercises the actual event handlers with mock DOM,
+automatic calculation, invalidation, file download/reopen, malformed import,
+receipt generation/download, clearing and inactive actions. Chromium could
+not launch (missing browser executable); not visual or live-device QA.
+No real data, real browser/iPhone rendering, live staging auth, database
+execution, actual payment verification, or deployed web/production service.

@@ -1,0 +1,78 @@
+POCKETRESOLVE · V73 — REGIONAL RELEASE CHECKLIST
+17 December 2026 · developer preview only
+
+CURRENT STATUS
+- Geography selector: 249 ISO country/territory entries and 3,590 top-level
+  subdivision entries. This is not the list of Apple storefronts. Some places
+  have administrative hierarchies that need finer verification; unknown or
+  unreviewed locations must fail closed.
+- US / New York: invited adults, local fictional-data preview only. No jurisdiction
+  or feature has legal or production approval. Other locations: review required.
+- The currently operative documents for the private test remain the unchanged
+  English base drafts, plus the new English New York testing supplement. Spanish
+  base-document translations remain review-only; all other localized legal
+  bundles remain unfinished. Never present a machine translation as reviewed law.
+- The client is untrusted and local declarations/receipts are not legal proof.
+
+APPLE REFERENCES (checked 17 December 2026)
+https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/manage-availability-for-your-app-on-the-app-store
+Apple describes availability across 175 countries or regions and allows
+storefront selection, subject to regional restrictions.
+https://developer.apple.com/app-store/review/guidelines/
+Review the current guidelines, especially section 5 (legal), 5.1 (privacy),
+5.1.1 (data collection/storage) and 5.1.2 (data use/sharing), plus applicable
+payment and subscription rules. Apple requires compliance where distributed.
+https://developer.apple.com/design/human-interface-guidelines/managing-accounts
+Document and test the in-app account deletion path before release.
+
+PRODUCTION POLICY RECORD (one approved record per market/submarket + feature)
+1. Country ISO code, relevant subdivision(s), age/eligibility rules, supported
+   languages, reviewed currency/date formats and customer support channels.
+2. Country-specific terms, privacy notice, applicable state/province addenda,
+   consumer notices, data-processing permissions and any required disclosures.
+   Record authoritative sources, counsel/reviewer, review date, effective dates,
+   next review date and explicit signoff. Preserve versioned immutable copies
+   and content hashes in a document repository.
+3. Feature-by-feature permission: manual budgeting, local receipt processing,
+   subscription tracking, recovery guidance, tax estimates, AI chat, device voice,
+   third-party AI, cloud backup, bank data connections, regulated advice,
+   payments, advances, lending and investments. Unreviewed = disabled. Separate
+   data-rights operations from ordinary data access.
+4. Privacy checks: documented data map and processors, collection minimization,
+   opt-in where required, AI/provider disclosure and permission, appropriate
+   retention and deletion/export/access workflows, cross-border transfer
+   review and incident response. Test the real data-rights pathway.
+5. Consumer and financial compliance review: licensing/permissions if relevant,
+   permitted feature design and advertising, disclosures, complaints/refund policy,
+   subscription pricing, transaction and tax treatment, local accessibility
+   and consumer remedies. Recheck for changes before accepting customers.
+6. Server enforces region and feature authorization at every endpoint; not merely
+   by hiding buttons. Verify jurisdiction only to the level a feature requires.
+   Self declaration can be used for nonregulated preview but is not enough
+   for regulated services. Minimize location data; implement change/re-review,
+   tamper-resistant versioned receipts tied to an authenticated account, revocation,
+   audit log, server time and policy expiration. Deny missing or stale records.
+7. Owner console: restricted role, MFA, policy editing, dual review and explicit
+   approval, immutable publish events, rollback, emergency feature disable,
+   country and storefront status. Admin permissions never bypass licensing,
+   user consent or consumer protections. Console not implemented in V73.
+8. Separate App Store Connect availability review with allowed territory list,
+   platform disclosures, legal entity requirements where applicable, review
+   approval and distribution setup. A store account region is not proof of
+   residence. Region changes should not delete user data or eliminate rights.
+
+EXPANSION ORDER (proposal, not approved)
+A. NY first: professional review of relevant United States federal and New
+   York state/local privacy, consumer, finance, tax, AI and app rules.
+B. Other US states and DC: individual state overlays and feature permissions.
+C. Canada by province/territory, UK, Australia and EEA country by country:
+   local privacy, consumer, financial/AI obligations and support/translation
+   validation. Continue country-by-country to all eligible storefronts.
+D. More territories only after review. Production broad rollout cannot be
+   verified or guaranteed from the ISO list or the private preview.
+
+COSTS
+Code and tests were produced without buying services. Production App Store
+distribution, legal and compliance review, supported providers, registration,
+licensing, hosting/security and ongoing review may require funding. Do not
+market the beta as compliant or available worldwide.

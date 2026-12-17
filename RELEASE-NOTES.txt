@@ -1,31 +1,29 @@
-PocketResolve V70 — Liquid Access developer preview | 2026-12-17
-Private development only; no public deployment or paid services.
-Updated from V69 without replacing prior release files.
+Pocket Resolve V76 Automation Center • Dot developer preview
+Private testing with fictional data only. Do not deploy over the live app.
 
-• Original midnight/emerald account and welcome design with pearl, aqua
-  and emerald liquid-gradient bubbles, glass panels, existing PocketResolve
-  branding, and reduced-motion support. The floating shapes are CSS
-  3D-style illustrations, not a rendered 3D engine.
-• Login/create-account modes, preserved eligibility and consent checks,
-  password show/hide, email and existing provider buttons. Google/Apple
-  remain gated by actual provider readiness. Account recovery directs
-  users to the private beta organizer; no live password reset implemented.
-• Optional six-digit browser-local PIN accessible from Account or Settings.
-  Two-entry confirmation, weak PIN rejection, numeric keypad, manual lock,
-  automatic background/reopen screen lock, change/remove with current PIN,
-  five invalid attempts trigger a 30-second local cooldown.
-• PBKDF2-SHA-256 (600,000 rounds), random 128-bit salt, no plaintext PIN
-  persisted. No server request, credential transfer, or financial writes
-  performed by PIN operations. Pending authenticated data remains governed
-  by the existing cloud security and consent checks.
-• Important: this is a local screen-privacy feature, not encryption of
-  underlying browser records, OS biometric security, or replacement for
-  cloud account authentication. Local browser access or clearing site data
-  can bypass it; clearing may destroy local-only records. No PIN reset
-  through password or social provider; verified account recovery separate.
-  Do not use on shared/untrusted devices or with real sensitive data in
-  this preview. Export/maintain backups before opting in.
-• Existing Pockora, budget, tracker, privacy consent and voice preview
-  preserved. New PIN/recovery text is English-labelled in this preview;
-  the existing language system remains intact. Real-device and translated
-  privacy/legal review are pending. No document revisions or backend changes.
+Money → Daily Money Check shows overdue/upcoming bills, subscription
+renewals and reported spending above a saved monthly target. The check
+refreshes when this screen opens, returns into focus, or stays open.
+Pause is saved per local workspace. There are no closed-app or push alerts.
+
+Eligible renewals can prefill an existing Bill Planner form. Matching
+or ambiguous entries are skipped. Saving is explicit; no money moves,
+no provider contact occurs, and no new cloud calls or datasets are added.
+The calculator, hosted sync validation and physical iPhone QA remain open.
+
+Source: saved V76 business/receipt developer preview. Both originals
+preserved. Node regression checks and desktop/mobile Chromium flows
+passed. No production changes or spending.
+
+--- Original V76 preview notes ---
+Pocket Resolve V76 — Business Center & customer receipt developer preview
+New: manual business cash planning, automatic comparison of valid planned and
+recorded figures, explicit scenario download/import and fictional receipt file.
+Both editions share the same lightweight JS. No new paid service or media.
+Open Money Center > Business Center. Use the sample business; no real data.
+Receipt totals are arithmetic only; manually entered tax is not calculated.
+The business workspace is temporary; download if needed. Business scenario
+and receipt records are not included in V75 staging sync. No actual funds
+are processed; commercial receipts, tax rules and integrations remain pending.
+All V75 regional, storage and staging restrictions remain. Do not enable
+the candidate sync schema until authorized isolated backend review.
