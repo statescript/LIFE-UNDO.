@@ -1,5 +1,5 @@
-const CACHE='lifeundo-v59';
-const ASSETS=['./index.html','./privacy.html','./terms.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
+const CACHE='lifeundo-v67';
+const ASSETS=['./index.html','./privacy.html','./terms.html','./terms.es.review.html','./privacy.es.review.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./brand-logo.png'];
 const VIDEO='./launch-intro.mp4';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
@@ -46,5 +46,20 @@ self.addEventListener('fetch',e=>{
   const saved=await cache.match(navigation?indexUrl.href:url.href);
   if(saved)return saved;
   try{return await fetch(e.request,{cache:'no-store'})}catch{return Response.error()}
+ })());
+});
+
+// Tap a locally generated system notification to open the in-app Notification Center.
+self.addEventListener('notificationclick',event=>{
+ if(event.notification?.data?.screen!=='notifications')return;
+ event.notification.close();
+ event.waitUntil((async()=>{
+  const target=new URL('./index.html',self.registration.scope),root=new URL('./',self.registration.scope);
+  const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  for(const client of windows){
+   const url=new URL(client.url);if(url.origin!==target.origin||![target.pathname,root.pathname].includes(url.pathname))continue;
+   await client.focus();client.postMessage({type:'pocketresolve-open-notifications'});return;
+  }
+  await self.clients.openWindow(target.href+'#notifications');
  })());
 });
