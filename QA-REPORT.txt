@@ -1,9 +1,5 @@
-V81 — PREMIUM INTERFACE REBUILD DEVELOPER QA
-Date: December 18, 2026 (ET)
-Base: verified V80 Full Web developer preview, preserved unchanged.
-
-118 named automated tests passed: 9 friendly-assistant, 7 storage, 12 staging sync engine, 6 staging sync UI, 9 business/receipt engine, 6 business/receipt UI, 18 premium experience, 16 regional/language/legal, 5 automation, 4 calculator, 14 goal/payday and 12 V81 tests. Premium suite now checks actual default premium mascot and saved color selection in a simulated DOM, in addition to existing customizable bases. V81 verifies integer cents, unique dates, graph only for entered data, fresh empty state, save/reopen, same-date confirmation, future dates rejected, backup and removal, gate and corrupt data handling, speech ranking and cleanup preserving dollar amounts, and static nav/asset links.
-
-Static verification: 1,258 unique HTML IDs; 75 script tags; all executable inline and external JavaScript parse; referenced assets and offline cache paths present. Build metadata 2026121803 / lifeundo-v81-premium-interface-full-preview. Three optimized WebP visual assets retain alpha. Prior legal document hashes unchanged. App uses real DOM, controls and stored user-entered data; not a single mockup image.
-
-IMPORTANT: local Chrome/Chromium was attempted via Playwright at a 402x874 phone viewport but failed to launch because /usr/lib/chromium points at a missing executable. Actual visual rendering and iPhone/Safari touch/speech quality have NOT been verified. Unit and mock DOM tests are not physical-device tests. Some inherited screen translation and design details remain partial; no unsupported provider or production claims.
+V83 — BRAND ASSET CLEANUP DEVELOPER QA
+December 18, 2026 (ET), build 2026121805. Base V82 Full Web preserved unchanged.
+133 named automated tests pass (129 inherited + four V83). New tests verify retired images/video/audio absent, real current logo/menu and intro assets present, service worker requests only existing current assets, only same-scope old caches removed during activation, and current audio still supports byte ranges while retired URLs are not intercepted. Storage QA updated to verify safe removal of legacy cache entries without affecting hero audio, legal docs or unrelated cache. All earlier app tests passed.
+Static checks: 1,261 unique HTML IDs; 76 script tags; 23 external JavaScripts; executable JS and referenced live assets verified. Prior legal document hashes unchanged. V82 fallback ZIP preserved unchanged. New archive content and integrity verified.
+No real iPhone/Safari rendered QA or live deployment; local Chromium executable unavailable. Safari may block audio autoplay. Existing financial account/PIN/local data keys and privacy controls unchanged. No external service, cost or provider capability added.

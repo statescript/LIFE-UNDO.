@@ -1,4 +1,4 @@
-Pocket Resolve V81 — Premium Interface Rebuild
-Full Web developer preview — 2026-12-18, build 2026121803
-Rebuilt compact light/dark dashboard and app-wide visual system; generated transparent brand mascot, flowing ribbon and logo; new manual available-balance history and graph, functional goal savings and subscriptions cards, recovery tools retained below primary dashboard, compact dock, premium mascot color looks and improved local voice selection. Existing saved-data keys preserved; balance snapshots have separate private backup.
-118 named automated checks pass. Static asset and JavaScript validation passes. Actual browser / iPhone rendering and audio QA unavailable. Device-only speech is not Siri-quality neural TTS. No bank connection, remote AI, external action or paid service activated. Use fictional data; not production-ready.
+Pocket Resolve V83 — Brand Asset Cleanup
+Full Web developer preview — December 18, 2026, build 2026121805
+Removed unused legacy launch-poster.jpg (old receipt logo), launch-intro.mp4, intro-jingle.mp3 and pr79-logo.png (previous flat P). All active app logo styles use the current glass P. Existing home screen, notification and sign-in icons checked visually and retained; they already use the premium glass P. V82 superhero intro, transition, new chime and both approved brand lines remain intact. Retired assets are not requested/cached by V83, and removed files are no longer in the package. Old names remain only in the scoped legacy cache cleanup list, not active UI. V82 archive kept as fallback. Existing data preserved.
+133 automated tests pass. Actual iPhone rendering, audio and deployment pending. $0 spent; no new integration.

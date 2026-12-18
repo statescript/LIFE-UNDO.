@@ -220,7 +220,7 @@ html[data-theme] .pr79HomeGreeting{font-size:clamp(27px,6.6vw,38px);letter-spaci
 .pr79HomeCompanion .pr79HomeWords strong{font-size:1.1rem;line-height:1.2}
 .pr79HomeCompanion .pr79HomeWords small{display:block;font-size:.83rem;margin-top:4px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){html[data-theme] body:before,html[data-theme] body:after{animation:none}}
-html[data-theme] .brandMonogram,html[data-theme][data-pr-access-view] .brandMonogram{background:var(--glass-fill) url("pr79-logo.png") center 40% / 76% auto no-repeat}
+html[data-theme] .brandMonogram,html[data-theme][data-pr-access-view] .brandMonogram{background:var(--glass-fill) url("pr81-logo.webp") center 40% / 76% auto no-repeat}
 .brandMonogram span:after{content:none}
 .pr79Back[hidden]{display:none!important}
 .pr79DialogTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -234,9 +234,9 @@ html[data-theme] #pr79Dock[hidden]{display:none!important}
 html[data-theme] #pr79Dock button{color:var(--muted);background:transparent;border-radius:17px;border:0}
 html[data-theme] #pr79Dock button[aria-current=page]{color:var(--accent);background:var(--accent-wash)}
 html[data-theme] #pr79Dock button svg{stroke:currentColor}
-.prDrawerLogo,.prLaunchFace{background:linear-gradient(160deg,#323574,#191b48) url("pr79-logo.png") center center / 76% auto no-repeat!important;color:transparent!important}
+.prDrawerLogo,.prLaunchFace{background:linear-gradient(160deg,#323574,#191b48) url("pr81-logo.webp") center center / 76% auto no-repeat!important;color:transparent!important}
 .prDrawerLogo{min-height:40px;min-width:40px;border:1px solid var(--glass-edge)}
-.prDrawerLogo,.prLaunchFace{background-image:url("pr79-logo.png"),linear-gradient(160deg,#323574,#191b48)!important;background-position:center!important;background-size:76% auto,cover!important;background-repeat:no-repeat!important}
+.prDrawerLogo,.prLaunchFace{background-image:url("pr81-logo.webp"),linear-gradient(160deg,#323574,#191b48)!important;background-position:center!important;background-size:76% auto,cover!important;background-repeat:no-repeat!important}
 .pr79HousingFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pr79HousingFields label{min-width:0;font-weight:600}.pr79HousingFields input{min-width:0}
 .pr79HousingHero{padding:16px;background:linear-gradient(145deg,var(--hero-start),var(--surface2));border-radius:20px;border:1px solid var(--glass-line)}
