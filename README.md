@@ -1,4 +1,4 @@
-# Pocket Resolve V88 Private QA Preview 10
+# Pocket Resolve V88 Private QA Preview 12
 Private browser QA package; not a native iPhone install and not a public release. Test on a separate authorized staging origin with fictional data. Do not overwrite the live site or clear Safari website data. Keep the existing build as a fallback.
 
 Changes prompted by the iPhone screenshot:
@@ -23,3 +23,7 @@ Preview 8 adds an optional Money → Bank and card connections → Try with samp
 Preview 9 adds Money → Add an iPhone subscription, with a link to Apple's own subscription management page and a route back to the existing manual watchlist. Customers confirm each entry and only Save writes data. The app cannot read other apps' Apple subscriptions, does not require an Apple login inside Pocket Resolve, and never treats an expiration as a renewal. Drafts are in memory while moving between this guide and the watchlist. No automatic import or cancellation.
 
 Preview 10 changes Money Monitor’s local transaction review. Generic apple.com/bill and itunes.com/bill debits are grouped for review rather than treated as named subscriptions. They remain visible as observed charges but do not add to recurring/cancellation estimates or create watchlist or billing-issue drafts. Check Apple purchase history or Apple’s subscription list for detail. No live bank linking is included.
+
+Preview 11 fixes the Buddy Studio phone layout: original mascot and caption span the first row; controls sit underneath. Device voice preview filters known novelty voices and does not play a cloud voice. Future live voice is visibly unavailable and stored preferences can still be changed in an optional collapsed section. Nothing enables a live call, microphone, service or billing.
+
+Preview 12 changes Buddy’s chat layout: a compact original mascot at the top on phones, distinct left/right bubbles, clear Help and Chat tools, and one visible message box near the bottom on tested phone-sized views. Optional history remains off by default and is under Chat tools. Voice, reminder, consent and help features are not removed. This private package is separate from the hosted Preview 11 device test. No live deployment, call or cost.

@@ -158,3 +158,66 @@ html[data-pr88-chat-keyboard] #poStudio #pockoraChat {
 html[data-pr88-chat-keyboard] #screenContent {
  scroll-padding-block-end:8px;
 }
+
+/* Explicit slots prevent the portrait from being auto-placed in a control rail. */
+#prCompDialog .pr79StageRow > .prCompStage{grid-area:1 / 2;width:100%;min-width:0}
+#prCompDialog .pr79StageRow > .pr79ControlRail:first-child{grid-area:1 / 1;min-width:0}
+#prCompDialog .pr79StageRow > .pr79ControlRail:last-child{grid-area:1 / 3;min-width:0}
+#prCompDialog .pr87VoiceChoices summary{cursor:pointer;min-block-size:44px;display:flex;align-items:center}
+@media(max-width:660px){
+ #prCompDialog .pr79StageRow{grid-template-columns:minmax(0,1fr);gap:7px}
+ #prCompDialog .pr79StageRow > .prCompStage{grid-area:1 / 1}
+ #prCompDialog .pr79StageRow > .pr79ControlRail:first-child{grid-area:2 / 1}
+ #prCompDialog .pr79StageRow > .pr79ControlRail:last-child{grid-area:3 / 1}
+ #prCompDialog .pr79ControlRail{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #prCompDialog #prCompHero{height:clamp(180px,61vw,280px)}
+ #prCompDialog .prCompStage figcaption{overflow-wrap:break-word;line-height:1.35}
+ #prCompDialog .pr79ControlRail button{min-height:48px}
+}
+
+/* Conversation-first layout; customization stays off the message path. */
+#poStudio .pr88ChatUtility{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:6px;
+ margin-block:5px;
+}
+html[data-theme] #screen-pockora #poStudio .pr88ChatUtility>details{
+ margin:0;min-inline-size:0;
+}
+#poStudio .pr88ChatUtility>details[open]{grid-column:1/-1}
+html[data-theme] #screen-pockora #poStudio #pr84Support summary{overflow-wrap:anywhere}
+html[data-theme] #screen-pockora #poStudio .pr79ChatStorage{margin-block:6px 3px}
+html[data-theme] #screen-pockora #poStudio .pockoraBubble:not(.user){
+ background:var(--pr-chat-notice-bg);color:var(--pr-chat-notice-text);border-color:var(--po-line);
+ margin-inline-end:auto;border-radius:17px 17px 17px 5px;
+}
+html[data-theme] #screen-pockora #poStudio .pockoraBubble.user{
+ background:#36285e;color:#fff5ff;border-color:#5e458a;
+ margin-inline-start:auto;border-radius:17px 17px 5px 17px;
+}
+html[data-theme] #screen-pockora #poStudio .pockoraBubble strong{color:inherit}
+#poStudio #pockoraChat .pockoraBubble{inline-size:fit-content;max-inline-size:min(90%,47ch);padding:8px 11px;overflow-wrap:anywhere}
+@media(max-width:660px){
+ #screen-pockora #poStudio .poHero{
+  display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;
+  align-items:center;justify-items:start;text-align:start;column-gap:9px;padding:4px 1px;
+ }
+ #screen-pockora #poStudio .poHero #prChatMascot{
+  inline-size:64px!important;block-size:78px!important;margin:0;
+  min-inline-size:0;min-block-size:0;grid-column:1;grid-row:1 / 3;
+ }
+ #screen-pockora #poStudio .poHero #poStudioHeading{
+  grid-column:2;grid-row:1;margin:0;font-size:1rem;align-self:end;
+ }
+ #screen-pockora #poStudio .poHero #poStudioSub{
+  grid-column:2;grid-row:2;margin:2px 0 0;font-size:.875rem;align-self:start;
+ }
+ #screen-pockora #poStudio .poHero #pr87HeroProp{
+  inset-inline-start:43px;top:50%;font-size:18px;padding:4px;
+ }
+ #screen-pockora #poStudio #pr88ChatComposerDock #pockoraAsk button{
+  min-height:44px;border-radius:18px;padding-inline:13px;
+ }
+ #screen-pockora #poStudio #pr88ChatComposerDock #pockoraQuestion{border-radius:18px}
+}
+html[data-theme] #screen-pockora #poStudio .pr88ChatUtility>#pr84Support{margin:0;padding-block:0}
+html[data-theme] #screen-pockora #poStudio .pr88ChatUtility>#pr84Support>summary{display:list-item;padding-block:10px}

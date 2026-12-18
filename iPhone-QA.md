@@ -31,3 +31,9 @@ In Money, open Add an iPhone subscription. Check the iPhone Settings instruction
 
 ## Generic Apple billing
 Use a fictional Money Monitor CSV with three monthly Apple.com/bill debits and a separate fictional subscription. Verify there is one Apple review card, that it offers no named renewal, and that the independent subscription still shows its estimate. Withdraw consent and make sure scan results vanish. No real statements needed.
+
+## Buddy Studio and voice differences
+Open Assistant → Chat tools → Customize. Portrait and caption should span the dialog above two rows of controls. In Voice, look for the local preview first; novelty voices shown earlier (Bubbles, Bad News, etc.) should be gone. Verify aloud with device voices, including a device without a compatible voice. Future voice preferences must not play audio or trigger a mic.
+
+## Conversation-first Buddy layout
+On the Assistant tab, check that the composer is visible without a scroll on a typical portrait iPhone viewport. Send a fictional message, scroll back, and use Jump to latest. Chat tools still includes Customize and optional local history; Get help now is outside it. Check light/dark, larger text and physical keyboard opening; test the unchanged live-voice availability message.

@@ -61,7 +61,7 @@ const server=http.createServer((req,res)=>{
  assert(!/123456/.test(await log.innerText()));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
- assert(await page.evaluate(async()=>(await caches.keys()).includes('lifeundo-v88-private-qa-2026121819:%2F')));
+ assert(await page.evaluate(async()=>(await caches.keys()).includes('lifeundo-v88-private-qa-2026121821:%2F')));
  await page.context().setOffline(true);await page.reload();
  await page.evaluate(()=>showScreen('pockora'));
  await log.waitFor();await ask('Ciao');
@@ -83,6 +83,7 @@ const server=http.createServer((req,res)=>{
   assert(await revise.isVisible(),locale);
   await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await page.locator('#pockoraBudgetPrompt').click();assert(!(await revise.isVisible()),locale);
  }
+ await page.evaluate(()=>document.getElementById('pr88ChatTools').open=true);
  await page.locator('#pr79KeepChat').check();
  await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await page.locator('#pr88StartSavings').click();await ask('77777,5');
  await page.locator('#pr88CancelSavings').click();
@@ -117,6 +118,7 @@ const server=http.createServer((req,res)=>{
   assert(actual.includes(money(200)),l+' '+actual);
   assert(!(await page.locator('#pr88CancelSavings').isVisible()),l);
  }
+ await page.evaluate(()=>document.getElementById('pr88ChatTools').open=true);
  await page.locator('#pr79KeepChat').check();
  await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await purchase.click();await ask('77777,5');
  await page.locator('#pr88CancelSavings').click();
@@ -174,6 +176,7 @@ const server=http.createServer((req,res)=>{
  const protectedResult=page.locator('[data-pr88-budget-result]');
  for(const [locale] of notifications){
   await page.evaluate(l=>{showScreen('home');prRegionApplyLanguage(l);showScreen('pockora')},locale);
+ await page.evaluate(()=>document.getElementById('pr88ChatTools').open=true);
   await page.locator('#pr79KeepChat').check();
   await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await page.locator('#pockoraBudgetPrompt').click();
   assert.equal(await over.getAttribute('lang'),locale);
