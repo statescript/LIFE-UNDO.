@@ -29,7 +29,7 @@ function render(){
  status('pr80Overview',d.goals.length?completed+' of '+d.goals.length+' goals reached.':'No goals yet.');return d;
 }
 function clear(){resetEditor();$('pr80Goals').replaceChildren();fill(payIds,{});fill(draftIds,{});$('pr80PayResults').replaceChildren();for(const id of ['pr80Overview','pr80GoalStatus','pr80Gate','pr80BackupStatus'])status(id,'');$('pr80Local').hidden=true}
-function refresh(){clear();if(currentScreen!=='goals')return;if(!scope()){status('pr80Gate','Savings and payday planning is available only in the authorized local preview.');return}
+function refresh(){window.PR81?.queue();clear();if(currentScreen!=='goals')return;if(!scope()){status('pr80Gate','Savings and payday planning is available only in the authorized local preview.');return}
  $('pr80Local').hidden=false;try{const d=render();blocked=false;fill(payIds,d.pay);fill(draftIds,d.draft);for(const id of ['pr80GoalForm','pr80PayForm','pr80Export'])$(id).hidden=false}catch{blocked=true;for(const id of ['pr80GoalForm','pr80PayForm','pr80Export'])$(id).hidden=true;status('pr80Gate','Saved records could not be read. They have not been changed. Restore a valid backup or explicitly delete these records.')}
 }
 function saveDraft(ids,field){if(!scope()||currentScreen!=='goals'||blocked||field==='draft'&&editing)return;try{mutate(d=>{d[field]=inputState(ids)})}catch{status('pr80GoalStatus','Draft not saved; check device storage.')}}
@@ -48,6 +48,7 @@ $('pr80Export').onclick=()=>{if(!scope()||currentScreen!=='goals'||blocked)retur
 $('pr80Restore').onchange=async()=>{const f=$('pr80Restore').files[0];$('pr80Restore').value='';if(!f||!scope()||currentScreen!=='goals')return;const epoch=workspaceEpoch;try{const raw=localStorage.getItem(key);if(f.size>3000000)throw Error();const next=validate(JSON.parse(await f.text()));if(epoch!==workspaceEpoch||!scope()||currentScreen!=='goals'||localStorage.getItem(key)!==raw)throw Error();if(!confirm('Replace saved goals, histories and payday drafts with this backup?'))return;lastRaw=raw;write(next);refresh();status('pr80BackupStatus','Backup restored.');refreshNoticeBadge()}catch{status('pr80BackupStatus','Backup rejected; existing records were not changed.')}};
 $('pr80Delete').onclick=()=>{if(!scope()||currentScreen!=='goals'||!confirm('Delete all savings goals, contribution histories and payday drafts on this device?'))return;try{localStorage.removeItem(key);refresh();status('pr80BackupStatus','Savings and payday records deleted.');refreshNoticeBadge()}catch{status('pr80BackupStatus','Could not delete records.')}};
 function notices(today){if(!scope())return [];try{return read().goals.filter(g=>g.remind&&g.due<=today&&E.summary(g,today).remaining>0).map(g=>({row:{source:'pr80goal',id:g.id,name:g.name},ev:{kind:'Savings goal due',date:g.due},key:JSON.stringify(['pr80goal',g.id,g.due]),today}))}catch{return []}}
-window.PR80=Object.freeze({refresh,clear,notices});refresh();
+function goalSavings(){if(!scope())return null;try{return read().goals.reduce((n,g)=>n+E.summary(g,localDay()).saved,0)}catch{return null}}
+window.PR80=Object.freeze({refresh,clear,notices,goalSavings});refresh();
 window.addEventListener('storage',e=>{if(e.key===key||e.key===null){if(currentScreen==='goals')refresh();if(scope())refreshNoticeBadge()}});
 })();

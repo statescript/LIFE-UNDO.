@@ -54,6 +54,7 @@ let count=0;async function test(label,fn){await fn();console.log('PASS '+label);
   a.ctx.poLocale=()=> 'en';a.ctx.poText=x=>x;a.ctx.poLocalVoices=()=>[];a.ctx.poDictReset=()=>{};a.ctx.poStopSpeech=()=>{};
   vm.runInContext(read('companion-creator.js'),a.ctx);
   a.$('pr79Customize').click();assert.equal(dialog.open,true);
+  assert.equal(a.$('prCompHero').children[0].dataset.base,'premium');assert.equal(a.$('prCompHero').children[0].children[0].src,'pr81-mascot.webp');a.$('prCompLooks').children[1].click();assert.equal(a.$('prCompHero').children[0].dataset.look,'1');
   a.$('prCompBases').children[3].click();
   const chosen={prCompShape:'prism',prCompFinish:'aurora',prCompOutfit:'blazer',prCompAccessory:'glasses',prCompEyes:'sparkle',prCompMood:'wink',prCompIris:'violet'};
   for(const [id,value] of Object.entries(chosen)){a.$(id).value=value;a.$(id).onchange()}

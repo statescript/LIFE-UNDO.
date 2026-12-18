@@ -1,6 +1,4 @@
-Pocket Resolve V80 — Savings & Payday Planning
-Full Web developer preview — 2026-12-18
-Build 2026121802
-New: savings goals, date targets, recorded savings ledger, contribution progress, opt-in due date notices, next payday cash-flow preview using saved unpaid bills, automatic draft persistence, and separate savings & payday backup controls. No external financial transfers or verification.
-Retains V79 premium purple/cyan dual mode, P logo drawer, bell, back navigation, customization, calculator and other legacy tools. See V80-HANDOFF.md and QA-REPORT.txt.
-Private fictional-data preview; English-only V80 panel. 106 automated checks pass; browser/iPhone/device testing pending. No paid services activated.
+Pocket Resolve V81 — Premium Interface Rebuild
+Full Web developer preview — 2026-12-18, build 2026121803
+Rebuilt compact light/dark dashboard and app-wide visual system; generated transparent brand mascot, flowing ribbon and logo; new manual available-balance history and graph, functional goal savings and subscriptions cards, recovery tools retained below primary dashboard, compact dock, premium mascot color looks and improved local voice selection. Existing saved-data keys preserved; balance snapshots have separate private backup.
+118 named automated checks pass. Static asset and JavaScript validation passes. Actual browser / iPhone rendering and audio QA unavailable. Device-only speech is not Siri-quality neural TTS. No bank connection, remote AI, external action or paid service activated. Use fictional data; not production-ready.

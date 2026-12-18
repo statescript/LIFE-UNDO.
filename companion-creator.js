@@ -6,14 +6,15 @@ const groups={
  buddy:{label:'Pocket Buddy',looks:[['Lavender',''],['Mint','']]},
  male:{label:'Male',looks:[['Midnight',''],['Daylight','']]},
  female:{label:'Female',looks:[['Aurora',''],['Daylight','']]},
- glass:{label:'Liquid Glass',looks:[['Prism',''],['Ice','']]}
+ glass:{label:'Liquid Glass',looks:[['Prism',''],['Ice','']]},
+ premium:{label:'Premium Buddy',looks:[['Aurora',''],['Mint',''],['Rose','']]}
 };
 const lights=['violet','ice','pearl'],tones=['friendly','direct','encouraging'],backgrounds=['night','mist','bloom','app'];
 const copy={en:['Hi, I’m here to help you make a plan for your money.','Let’s review what you want to plan.','One step at a time. Let’s find a good next move.'],es:['Hola, estoy aquí para ayudarte a planificar tu dinero.','Revisemos lo que quieres planear.','Paso a paso. Busquemos un buen próximo paso.'],fr:['Bonjour, je suis là pour vous aider à gérer votre budget.','Voyons ce que vous souhaitez planifier.','Une étape à la fois. Choisissons la prochaine.'],pt:['Olá, posso ajudar a planejar seu dinheiro.','Vamos revisar o que você quer planejar.','Um passo de cada vez. Vamos escolher o próximo.'],de:['Hallo, ich helfe dir bei deiner Geldplanung.','Was möchtest du planen?','Schritt für Schritt. Finden wir den nächsten.'],ar:['مرحبًا، يمكنني مساعدتك في التخطيط لأموالك.','لنراجع ما تريد التخطيط له.','خطوة بخطوة. لنحدد خطوتك التالية.'],'zh-Hans':['你好，我可以帮你制定财务计划。','我们来看看你想规划什么。','一步一步来，先找出合适的下一步。'],hi:['नमस्ते, मैं पैसों की योजना बनाने में आपकी मदद कर सकता हूँ।','आइए देखें कि आपको किस चीज़ की योजना बनानी है।','एक बार में एक कदम। आइए अगला कदम चुनें।']};
 const amount=v=>Number.isFinite(v)&&v>=.75&&v<=1.25?Math.round(v*20)/20:1;
 const cleanName=v=>typeof v==='string'&&/^[\p{L}\p{M} .’'\-]{1,24}$/u.test(v.trim())?v.trim():'';
 const clean=v=>{
- const base=v&&Object.hasOwn(groups,v.base)?v.base:'buddy';
+ const base=v&&Object.hasOwn(groups,v.base)?v.base:'premium';
  return {...Object.fromEntries(Object.entries(choices).map(([k,vals])=>[k,vals.includes(v?.[k])?v[k]:vals[0]])),base,look:Number.isInteger(v?.look)&&v.look>=0&&v.look<groups[base].looks.length?v.look:0,light:lights.includes(v?.light)?v.light:'violet',
  bg:backgrounds.includes(v?.bg)?v.bg:'night',tone:tones.includes(v?.tone)?v.tone:'friendly',
  name:cleanName(v?.name),voice:typeof v?.voice==='string'&&v.voice.length<=240?v.voice:'',rate:amount(v?.rate),pitch:amount(v?.pitch)};
@@ -25,13 +26,14 @@ const session=()=>dialog.open&&draft&&allowed()&&scope===key()&&!document.hidden
 const greeting=p=>(copy[poLocale()]||copy.en)[tones.indexOf(p.tone)];
 function read(){
  const k=key();if(!k)return {current:null,presets:[]};
- try{const s=JSON.parse(localStorage.getItem(k)||'null');return {current:s?.current?clean(s.current):null,presets:Array.isArray(s?.presets)?s.presets.slice(0,4).map(clean):[]}}catch{return {current:null,presets:[]}}
+ try{const s=JSON.parse(localStorage.getItem(k)||'null');let current=s?.current?clean(s.current):null;/* Upgrade only the unmodified legacy Buddy appearance. Keep custom characters, voice, nickname, and presets. */if(current&&current.base==='buddy'&&!s?.premiumMigrated&&Object.entries(choices).every(([key,values])=>current[key]===values[0]))current=clean({...current,base:'premium'});return {current,presets:Array.isArray(s?.presets)?s.presets.slice(0,4).map(clean):[]}}catch{return {current:null,presets:[]}}
 }
-function write(next){if(!session())return false;try{localStorage.setItem(scope,JSON.stringify(next));return true}catch{return false}}
+function write(next){if(!session())return false;try{localStorage.setItem(scope,JSON.stringify({...next,premiumMigrated:true}));return true}catch{return false}}
 function portrait(host,base,look,profile={}){
  const p=clean({...profile,base,look}),model=document.createElement('div');
  model.className='pr79Avatar';for(const [k,v] of Object.entries(p))if(k in choices||['base','look'].includes(k))model.dataset[k]=String(v);
  model.setAttribute('aria-hidden','true');
+ if(base==='premium'){const img=document.createElement('img');img.className='pr81PremiumImage';img.src='pr81-mascot.webp';img.alt='';model.append(img);host.replaceChildren(model);return}
  model.innerHTML='<div class="pr79ModelShadow"></div><div class="pr79Model"><div class="pr79HairBack"></div><div class="pr79Head"><div class="pr79Ear l"></div><div class="pr79Ear r"></div><div class="pr79Hair"></div><div class="pr79Brow l"></div><div class="pr79Brow r"></div><div class="pr79Eye l"><i></i></div><div class="pr79Eye r"><i></i></div><div class="pr79Nose"></div><div class="pr79Mouth"></div><div class="pr79Blush l"></div><div class="pr79Blush r"></div><div class="pr79Glasses"></div><div class="pr79Headset"></div><div class="pr79Cap"></div></div><div class="pr79Neck"></div><div class="pr79Torso"><div class="pr79Collar"></div><div class="pr79Zip"></div><b class="pr79Badge">P</b></div><div class="pr79Arm l"><div class="pr79Hand"></div></div><div class="pr79Arm r"><div class="pr79Hand"></div></div><div class="pr79Leg l"><span></span></div><div class="pr79Leg r"><span></span></div></div>';
  host.replaceChildren(model);
 }
@@ -52,8 +54,8 @@ function cards(){
  });
 }
 function voices(){
- const list=poLocalVoices(),sel=$('prCompVoice');sel.replaceChildren(new Option(list.length?'Automatic local voice':'No compatible local voices',''));
- for(const v of list)sel.add(new Option(String(v.name||v.voiceURI).slice(0,100)+' · '+v.lang,v.voiceURI));
+ const list=poLocalVoices(),sel=$('prCompVoice');sel.replaceChildren(new Option(list.length?'Best available local voice':'No compatible local voices',''));
+ for(const v of list)sel.add(new Option(String(v.name||v.voiceURI).slice(0,100)+' · '+v.lang+(/enhanced|premium|natural|neural/i.test(String(v.name))?' · Enhanced name (device)':''),v.voiceURI));
  sel.value=list.some(v=>v.voiceURI===draft.voice)?draft.voice:'';sel.disabled=!list.length;$('prCompTalk').disabled=!list.length;
 }
 function presets(){
@@ -63,8 +65,8 @@ function presets(){
  sel.value=presetIndex;$('prCompLoad').disabled=$('prCompRemove').disabled=!selected;$('prCompSavePreset').disabled=list.length>=4;
 }
 function showPreview(){
- const glass=draft.base==='glass',abstract=glass&&['droplet','prism','heart'].includes(draft.shape),human=['male','female'].includes(draft.base);for(const [id,enabled] of Object.entries({prCompShape:glass,prCompFinish:glass,prCompSkin:human,prCompHair:!abstract&&draft.base!=='buddy',prCompHairStyle:!abstract&&draft.base!=='buddy',prCompFace:!abstract&&draft.base!=='buddy'})){const node=$(id);node.disabled=!enabled;const label=node.closest('label');if(label)label.hidden=!enabled}portrait(root,draft.base,draft.look,draft);root.dataset.light=draft.light;root.dataset.compTone='slow';
- $('prCompCaption').textContent=(draft.name||'Assistant')+' · '+(window.PR79L?.word(groups[draft.base].label,poLocale())||groups[draft.base].label);
+ const glass=draft.base==='glass',abstract=glass&&['droplet','prism','heart'].includes(draft.shape),human=['male','female'].includes(draft.base);for(const [id,enabled] of Object.entries({prCompShape:glass,prCompFinish:glass,prCompSkin:human,prCompHair:!abstract&&draft.base!=='buddy'&&draft.base!=='premium',prCompHairStyle:!abstract&&draft.base!=='buddy'&&draft.base!=='premium',prCompFace:!abstract&&draft.base!=='buddy'&&draft.base!=='premium',prCompOutfit:draft.base!=='premium',prCompAccessory:draft.base!=='premium',prCompEyes:draft.base!=='premium',prCompMood:draft.base!=='premium',prCompIris:draft.base!=='premium'})){const node=$(id);node.disabled=!enabled;const label=node.closest('label');if(label)label.hidden=!enabled}portrait(root,draft.base,draft.look,draft);root.dataset.light=draft.light;root.dataset.compTone='slow';
+ $('prCompCaption').textContent=(draft.name||'Assistant')+' · '+(window.PR79L?.word(groups[draft.base].label,poLocale())||groups[draft.base].label)+(draft.base==='premium'?' · Color and voice presets':'');
  $('prCompReview').textContent=groups[draft.base].label+' · '+groups[draft.base].looks[draft.look][0]+'\nGreeting: '+greeting(draft);
 }
 function render(){
@@ -84,7 +86,7 @@ function say(){
  if(!v||typeof window.SpeechSynthesisUtterance!=='function'){status('No compatible local voice is available on this device.');return}
  poDictReset();poStopSpeech();stop();
  try{
-  const msg=new window.SpeechSynthesisUtterance(greeting(draft));msg.voice=v;msg.lang=v.lang;msg.rate=draft.rate;msg.pitch=draft.pitch;speech=msg;
+  const msg=new window.SpeechSynthesisUtterance(window.PRFriendly?.speechText(greeting(draft))||greeting(draft));msg.voice=v;msg.lang=v.lang;msg.rate=draft.rate===1?.96:draft.rate;msg.pitch=draft.pitch;msg.volume=1;speech=msg;
   msg.onend=()=>{if(speech===msg){speech=null;$('prCompStop').disabled=true;status('Voice sample complete.')}};
   msg.onerror=()=>{if(speech===msg){speech=null;$('prCompStop').disabled=true;status('This device could not play the local voice sample.')}};
   window.speechSynthesis.speak(msg);$('prCompStop').disabled=false;status('Playing a local voice sample.');
@@ -96,7 +98,7 @@ function refresh(){
  const banner=$('prCompBanner');banner.hidden=!allowed();$('prCompSettings').hidden=!allowed();
  const p=read().current||clean(null);if(currentScreen==='pockora'&&allowed()){const mini=$('prCompMini');if(mini.dataset.look!==JSON.stringify(p)){portrait(mini,p.base,p.look,p);mini.dataset.look=JSON.stringify(p)}mini.dataset.light=p.light;}
  $('prCompBannerName').textContent=p.name||'Pocket Resolve Assistant';$('prCompEntry').textContent=read().current?'Customize companion':'Create your companion';
- applyStudio($('poStudio'));const home=$('pr79HomeMascot');if(home&&home.dataset.look!==JSON.stringify(p)){portrait(home,p.base,p.look,p);home.dataset.look=JSON.stringify(p);}
+ applyStudio($('poStudio'));
  const mascot=$('prChatMascot');if(mascot&&mascot.dataset.look!==JSON.stringify(p)){portrait(mascot,p.base,p.look,p);mascot.dataset.look=JSON.stringify(p)}
 
 }

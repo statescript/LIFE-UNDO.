@@ -23,6 +23,7 @@ function reply(input,locale='en',context=''){
  if(/^(?:tell me a joke|make me laugh)[!.? ]*$/.test(q))return r("Why did the piggy bank get a promotion? It made a lot of cents! 😄");
  return null;
 }
-function voiceRank(v){return (/premium|enhanced|natural|neural/i.test(String(v.name)+' '+String(v.voiceURI))?4:0)+(v.default?1:0);}
-const api={reply,voiceRank};if(typeof module==='object'&&module.exports)module.exports=api;else root.PRFriendly=Object.freeze(api);
+function voiceRank(v,locale=''){const desc=String(v.name||'')+' '+String(v.voiceURI||'');let score=(/premium|enhanced|natural|neural|high quality/i.test(desc)?20:0)+(v.default?2:0);if(locale&&String(v.lang||'').toLowerCase()===locale.toLowerCase())score+=3;if(/compact|novelty|robot|zarvox|bells|whisper/i.test(desc))score-=15;return score}
+function speechText(value){return String(value).replace(/[*_`#]+/g,'').replace(/\p{Extended_Pictographic}(?:\uFE0F|\u200D)?/gu,'').replace(/^[ \t]*[-•][ \t]*/gm,'').replace(/([.!?。！？])\s*\n+\s*/g,'$1 ').replace(/\s*\n+\s*/g,'. ').replace(/\.{2,}/g,'.').replace(/\s{2,}/g,' ').trim()}
+const api={reply,voiceRank,speechText};if(typeof module==='object'&&module.exports)module.exports=api;else root.PRFriendly=Object.freeze(api);
 })(typeof window==='object'?window:globalThis);

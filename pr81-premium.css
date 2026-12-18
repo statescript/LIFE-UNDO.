@@ -1,0 +1,130 @@
+/* V81 design system rebuilt from the owner's approved light/dark dashboard.
+   Generated original transparent logo, mascot, and ribbon assets; functional HTML cards. */
+:root[data-theme="midnight"]{
+ --bg:#08091e;--bg-end:#08091b;--text:#f9f8ff;--muted:#d3d2e9;--soft:#b6b8d4;--field:#10132d;--surface:#131632e3;--surface2:#202344d9;--glass-fill:#141830bd;--glass-line:#bcb3ffb8;--glass-edge:#8085b169;--accent:#e19bff;--accent2:#7953ef;--ink:#fff;--focus:#dba7ff;--accent-wash:#52387e60;--dash-bg:#08091e;--dash-hero:#151833c9;--dash-accent:#d891ff;--dash-muted:#d8d9f0;--hero-start:#343c68b5;--hero-end:#15142dc9;--nav:#161831c9;--pr81-icon:#df9bff;--pr81-line:#e491ff;--pr81-cardtop:#5968a447;--pr81-cardend:#161831bd;--pr81-shadow:#00021588;--pr81-edge:#9a9fdc88;--pr81-highlight:#dbe4ffab;--pr81-borderbright:#bfd6ffba;--pr81-glow:#473bfb35;--pr81-bottom:#51dfff83;
+}
+:root[data-theme="light"]{
+ --bg:#efeffd;--bg-end:#f5f4ff;--text:#10133a;--muted:#33365b;--soft:#4b4d73;--field:#ffffffea;--surface:#ffffffa8;--surface2:#eeedffb3;--glass-fill:#f8f7ffab;--glass-line:#fff;--glass-edge:#ffffffdd;--accent:#6839e1;--accent2:#7145e5;--ink:#fff;--focus:#6836d2;--accent-wash:#d9ccfb70;--dash-bg:#f1efff;--dash-hero:#ffffff75;--dash-accent:#7445e4;--dash-muted:#32345b;--hero-start:#ffffffa1;--hero-end:#e9e6ffaa;--nav:#f7f5ffe0;--pr81-icon:#7439f4;--pr81-line:#9355ee;--pr81-cardtop:#ffffffae;--pr81-cardend:#e6e4ff8c;--pr81-shadow:#7973c32d;--pr81-edge:#ffffffea;--pr81-highlight:#fff;--pr81-borderbright:#fff;--pr81-glow:#a791ff27;--pr81-bottom:#bbeaff99;
+}
+html[data-theme] body,html[data-theme][data-pr-access-view] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:radial-gradient(ellipse at 74% 25%,var(--pr81-glow),transparent 60%),var(--bg);color:var(--text);isolation:isolate}
+html[data-theme] body:before,html[data-theme] body:after{z-index:-1;content:"";position:fixed;pointer-events:none;inset:auto;background:url("pr81-ribbon.webp") center/contain no-repeat;animation:none;transform:none;filter:none}
+html[data-theme] body:before{width:min(1200px,156vw);height:calc(min(1200px,156vw) / 2.75);right:-35vw;top:9vh;opacity:.85;transform:rotate(-17deg)}
+html[data-theme] body:after{width:min(1200px,156vw);height:calc(min(1200px,156vw) / 2.75);left:-34vw;bottom:8vh;opacity:.8;transform:rotate(13deg)}
+:root[data-theme="light"] body:before,:root[data-theme="light"] body:after{opacity:.54}
+html[data-theme] body>header,html[data-theme] #screenContent,html[data-theme] #screen-home{background:transparent}
+html[data-theme] header{max-width:650px;padding:calc(10px + env(safe-area-inset-top)) 18px 5px}
+html[data-theme] header .brand{gap:9px}
+html[data-theme] .brandMonogram,html[data-theme][data-pr-access-view] .brandMonogram{width:46px;height:46px;min-width:46px;min-height:46px;border:0;box-shadow:none;background:transparent url("pr81-logo.webp") center / 128% no-repeat;overflow:visible;position:relative;padding:0;margin:0;border-radius:12px}
+html[data-theme] .brandMonogram svg{display:none}
+html[data-theme] header .brandWords h1{font-size:clamp(19px,5.6vw,24px);font-weight:710;line-height:1.13;letter-spacing:-.8px;margin:0;white-space:nowrap}
+html[data-theme] header .brandWords p{display:none}
+html[data-theme] header .headerBell{width:43px;min-width:43px;height:43px;min-height:43px;color:var(--text);background:transparent}
+html[data-theme] #workspaceMode{font-size:10px;font-weight:500;margin:2px 0 0 5px;opacity:.83;color:var(--muted);gap:5px;line-height:1.2}
+#workspaceMode:before{width:6px!important;height:6px!important}
+html[data-theme] #localePartial{font-size:11px;line-height:1.25;margin:3px 0}
+html[data-theme] .screen{padding:8px 16px 20px;max-width:650px}
+html[data-theme] .screen>h2{font-size:25px;font-weight:720;letter-spacing:-.7px;margin:8px 0 13px;line-height:1.16}
+html[data-theme] :is(section,article,.toolTile,.homeShortcut,.moneyActionRow,.premiumStat,.pockoraEntry,.pr80GoalTile){border-radius:21px;color:var(--text);border-color:var(--pr81-edge)}
+/* One shared optical glass treatment on every interactive page */
+html[data-theme] .screen>section,html[data-theme] .screen article,html[data-theme] .premiumStat,html[data-theme] .homeShortcut,html[data-theme] .toolTile,html[data-theme] .moneyActionRow,html[data-theme] .pockoraEntry,html[data-theme] .pr80GoalTile,html[data-theme] .pr81BalanceCard,html[data-theme] .pr79HomeMetrics button,html[data-theme] .pr79HomeShortcuts button,html[data-theme] .pr81RecoveryDetail{
+ background:radial-gradient(ellipse at 95% 100%,var(--pr81-glow),transparent 44%),linear-gradient(152deg,var(--pr81-cardtop),var(--pr81-cardend) 72%);
+ border:1px solid var(--pr81-edge);
+ border-top-color:var(--pr81-highlight);border-bottom-color:var(--pr81-bottom);
+ box-shadow:inset 0 1px 2px var(--pr81-highlight),inset 0 -2px 10px var(--pr81-glow),0 7px 18px var(--pr81-shadow);
+ backdrop-filter:blur(16px) saturate(125%);-webkit-backdrop-filter:blur(16px) saturate(125%);
+}
+html[data-theme] .screen>section{padding:16px;margin:12px 0}
+html[data-theme] .screen section>h2,html[data-theme] .screen h3{font-weight:690;letter-spacing:-.38px}
+html[data-theme] .screen :is(p,small,label){line-height:1.42}
+html[data-theme] .screen input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-theme] .screen select,html[data-theme] .screen textarea{background:var(--field);border:1px solid var(--pr81-edge);color:var(--text);border-radius:12px;box-shadow:inset 0 1px 3px var(--pr81-shadow);min-height:44px}
+html[data-theme] .screen button:not(.secondary):not(.premiumStat):not(.premiumQuick):not(.pockoraEntry):not(.homeShortcut):not(.toolTile):not(.prCompChoice):not(.pr81BalanceCard):not(.pr79Back):not([data-pr79-step]){border-radius:14px;min-height:44px;font-weight:650;background:linear-gradient(120deg,#7053d9,#8353df);color:#fff;border:1px solid #c4b3ff91}
+html[data-theme] .screen button.secondary,html[data-theme] .screen .pr79Back{font-weight:620;border-color:var(--pr81-edge);background:linear-gradient(140deg,var(--pr81-cardtop),var(--pr81-cardend));color:var(--text);border-radius:14px}
+html[data-theme] .screen .pr79Back{font-size:13px;min-height:38px;padding:5px 11px!important;margin:1px 0 7px!important;box-shadow:none}
+html[data-theme] .screen .pr79Back:before{font-size:1.15em}
+html[data-theme] #screen-home{padding:8px 16px 20px;position:relative}
+html[data-theme] #screen-home .pr79Back:not([hidden]){position:absolute;right:16px;top:7px;font-size:11px!important;min-height:36px;padding:4px 9px!important;z-index:1}
+html[data-theme] #screen-home .pr79HomeGreeting{font-size:clamp(27px,7.1vw,35px);font-weight:740;letter-spacing:-1.15px;line-height:1.14;margin:5px 0 17px}
+html[data-theme] #screen-home:has(>.pr79Back:not([hidden])) .pr79HomeGreeting{padding-inline-end:68px;font-size:clamp(24px,6.5vw,31px)}
+/* Real available balance snapshot, no fake financial data */
+html[data-theme] #screen-home .pr81BalanceCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:138px;height:clamp(138px,34vw,180px);padding:17px 19px;position:relative;overflow:hidden;margin:0 0 13px;border-radius:25px;color:var(--text);text-align:left;isolation:isolate}
+.pr81BalanceCard:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:url("pr81-ribbon.webp") right -65px bottom -34px / 100% auto no-repeat;opacity:.26}
+:root[data-theme=midnight] #screen-home .pr81BalanceCard{border-color:#91a3e2b0;border-left-color:#9edaffda;border-bottom-color:#7d89f5a3;box-shadow:inset 3px 0 8px #8cbdff6b,inset 0 1px 2px #dfd6ff9c,inset -3px -4px 11px #53dfff4d,0 5px 18px #25235840}
+:root[data-theme=light] #screen-home .pr81BalanceCard{box-shadow:inset 0 1px 3px #fff,inset 0 -3px 8px #ffffffcc,0 7px 18px #8d82cb27}
+.pr81BalanceLabel{font-size:15px;font-weight:570;line-height:1.2;z-index:1}
+.pr81BalanceCard .amount{font-size:clamp(32px,8.4vw,43px);line-height:1.14;font-weight:760;letter-spacing:-1.3px;color:var(--text);margin-top:6px;z-index:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pr81BalanceSub{font-size:11px;font-weight:550;color:var(--muted);margin-top:auto;z-index:1}
+.pr81BalanceArrow{position:absolute;top:11px;right:15px;color:var(--muted);font-size:22px;line-height:1}
+.pr81BalancePlot{position:absolute;bottom:3px;right:10px;width:70%;height:67%;overflow:visible;z-index:-1;opacity:.98}
+#pr81BalanceLine{stroke:var(--pr81-line);fill:none;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#pr81BalanceDot{fill:var(--pr81-line);stroke:#fff;stroke-width:1.8;vector-effect:non-scaling-stroke}
+#pr81BalanceGradient stop{stop-color:var(--pr81-line)}
+/* Home cards / actions exactly in the four-card arrangement */
+html[data-theme] #screen-home .pr79HomeMetrics,html[data-theme] #screen-home .pr79HomeShortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+html[data-theme] #screen-home .pr79HomeMetrics button{min-height:83px;height:auto;border-radius:22px;padding:11px 12px;margin:0!important;display:flex;align-items:center;justify-content:flex-start;gap:10px;color:var(--text)!important}
+.pr81TileIcon{display:block;flex:none;width:28px;height:28px;color:var(--pr81-icon)}
+.pr81TileIcon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.pr81TileText{min-width:0;text-align:start}
+html[data-theme] #screen-home .pr79HomeMetrics small{font-size:12px;line-height:1.2;font-weight:550;color:var(--text);display:block}
+html[data-theme] #screen-home .pr79HomeMetrics strong{font-size:clamp(16px,4.9vw,24px);font-weight:720;line-height:1.09;margin-top:5px;letter-spacing:-.65px;overflow-wrap:anywhere}
+html[data-theme] #screen-home .pr79HomeShortcuts button{min-height:54px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:640;line-height:1.23;padding:9px!important;margin:0!important;text-align:left}
+html[data-theme] #screen-home .pr79HomeShortcuts .pr81TileIcon{width:27px;height:27px}
+html[data-theme] #screen-home .pr79HomeCompanion{min-height:128px;height:clamp(128px,34vw,166px);padding:0 10px 0 0;margin:3px 0 13px;gap:7px;overflow:hidden;display:flex;align-items:center;position:relative;text-align:left;border-radius:25px;background:radial-gradient(ellipse at 65% 95%,var(--pr81-glow),transparent 64%),url("pr81-ribbon.webp") center bottom -12px / 112% auto no-repeat,linear-gradient(140deg,var(--pr81-cardtop),var(--pr81-cardend));border-color:var(--pr81-highlight);box-shadow:0 7px 20px var(--pr81-shadow),inset 0 1px 3px var(--pr81-highlight)}
+html[data-theme] #screen-home #pr79HomeMascot{height:100%;width:44%;min-width:0;flex:0 0 44%;position:relative;display:block;overflow:visible;border:0;box-shadow:none;background:none;container-type:normal}
+#pr79HomeMascot img{position:absolute;width:115%;height:auto;max-height:none;object-fit:contain;object-position:center;bottom:-62%;left:-2%;filter:drop-shadow(0 0 8px #ae8fff43)}
+html[data-theme] #screen-home .pr79HomeWords{flex:1;min-width:0}
+html[data-theme] #screen-home .pr79HomeWords strong{display:block;font-size:clamp(17px,4.9vw,23px);font-weight:720;line-height:1.13;letter-spacing:-.45px;color:var(--text)}
+html[data-theme] #screen-home .pr79HomeWords small{display:none}
+html[data-theme] #screen-home .pr79HomeCompanion .arrow{width:33px;height:33px;flex:0 0 33px;border-radius:50%;border:1px solid var(--pr81-highlight);background:var(--pr81-cardtop);color:var(--text);font-size:25px;display:grid;place-items:center;line-height:1}
+html[data-theme] .pr81RecoveryDetail{margin:15px 0 12px;padding:13px;border-radius:17px}
+.pr81RecoveryDetail summary{font-size:14px;font-weight:640;cursor:pointer}
+html[data-theme] #screen-home .pr81RecoveryDetail .premiumHero{margin:10px 0 0;padding:9px 4px;background:transparent;box-shadow:none;border:0}
+html[data-theme] #screen-home .premiumHero .premiumTotal{font-size:30px}
+.pr81RecoveryDetail .premiumLinePlot{height:75px}
+.pr81HistoryRow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--pr81-edge);padding:7px 0}
+.pr81HistoryRow button{width:auto;margin:0;min-height:40px}
+html[data-theme] .premiumStatsGrid{margin:0 0 12px}
+html[data-theme] .premiumStatsGrid .premiumStat{padding:12px;border:1px solid var(--pr81-edge);border-radius:19px;background:linear-gradient(145deg,var(--pr81-cardtop),var(--pr81-cardend));box-shadow:0 6px 15px var(--pr81-shadow)}
+/* Floating polished dock */
+html[data-theme] #pr79Dock{width:calc(100% - 28px);max-width:620px;min-height:62px;margin:2px auto max(8px,env(safe-area-inset-bottom));padding:4px 7px;gap:3px;border-radius:25px;border:1px solid var(--pr81-edge);border-top-color:var(--pr81-highlight);border-bottom-color:var(--pr81-bottom);background:linear-gradient(155deg,var(--pr81-cardtop),var(--nav));box-shadow:inset 0 1px 2px var(--pr81-highlight),0 5px 20px var(--pr81-shadow);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+html[data-theme] #pr79Dock button{min-height:52px;gap:3px;font-size:11px;font-weight:560;position:relative;max-width:none;border-radius:17px;background:transparent;margin:0;padding:6px 2px 8px;color:var(--text)}
+html[data-theme] #pr79Dock button svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.6}
+html[data-theme] #pr79Dock button[aria-current="page"]{color:var(--pr81-icon);background:none}
+html[data-theme] #pr79Dock button[aria-current="page"]:after{content:"";height:4px;width:31px;max-width:65%;border-radius:4px;position:absolute;bottom:-4px;background:var(--pr81-line);box-shadow:0 0 8px var(--pr81-line)}
+html[data-theme] #pr79Dock button[data-go="home"][aria-current="page"] svg{fill:currentColor}
+html[data-theme] #prNavDialog,html[data-theme] #prBellPanel,html[data-theme] #prCalcDialog,html[data-theme] #pr79ReminderDialog{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--pr81-highlight);box-shadow:0 12px 40px var(--pr81-shadow);color:var(--text);backdrop-filter:blur(20px)}
+html[data-theme] .prDrawerLogo,html[data-theme] .prLaunchFace{background:transparent url("pr81-logo.webp") center/125% no-repeat!important;box-shadow:none!important;border:0!important}
+html[data-theme] #prAccessBackdrop,html[data-theme] #prPinDialog .prFullLiquid{background:radial-gradient(ellipse at 65% 27%,var(--pr81-glow),transparent 55%),url("pr81-ribbon.webp") 65% 12% / 150% auto no-repeat,url("pr81-ribbon.webp") 24% 85% / 130% auto no-repeat,var(--bg)}
+html[data-theme] .prFullLiquid i{display:none}
+html[data-theme] #screen-account #accountLogin,html[data-theme] #screen-legal section,html[data-theme] #screen-language section,html[data-theme] .prPinPanel{background:linear-gradient(140deg,var(--pr81-cardtop),var(--pr81-cardend));border:1px solid var(--pr81-highlight);box-shadow:0 10px 36px var(--pr81-shadow)}
+html[data-theme] #prCompDialog{background:radial-gradient(ellipse at 70% 40%,var(--pr81-glow),transparent 65%),url("pr81-ribbon.webp") center 10%/130% auto no-repeat,var(--bg);border-color:var(--pr81-highlight);color:var(--text)}
+html[data-theme] #prCompDialog .prCompPane,html[data-theme] #prCompDialog .pr79ControlRail button{background:linear-gradient(145deg,var(--pr81-cardtop),var(--pr81-cardend));color:var(--text);border:1px solid var(--pr81-edge)}
+html[data-theme] #prCompDialog #prCompHero{background:transparent;box-shadow:none}
+.pr79Avatar[data-base="premium"]{aspect-ratio:727/900;width:min(92cqw,80cqh);height:min(92cqh,115cqw);display:grid;place-items:center}
+.pr79Avatar[data-base="premium"] .pr81PremiumImage{display:block;object-fit:contain;width:100%;height:100%;max-height:100%;filter:drop-shadow(0 0 9px #af94ff66);animation:pr81Float 5s ease-in-out infinite}
+.pr79Avatar[data-base="premium"][data-look="1"] .pr81PremiumImage{filter:hue-rotate(-35deg) drop-shadow(0 0 9px #a1ffdf66)}
+.pr79Avatar[data-base="premium"][data-look="2"] .pr81PremiumImage{filter:hue-rotate(28deg) drop-shadow(0 0 9px #ff9cdd77)}
+.pr79Avatar[data-base="premium"].pr79Waving .pr81PremiumImage{animation:pr81Greeting .65s ease-in-out 4}
+.pr79Avatar[data-base="premium"].pr79Posing .pr81PremiumImage{animation:pr81Greeting 1.4s ease-in-out 1}
+#poStudio[data-po-speaking="active"] .pr79Avatar[data-base="premium"] .pr81PremiumImage{animation:pr81Float 1.8s ease-in-out infinite}
+@keyframes pr81Float{0%,100%{transform:translateY(1px)}50%{transform:translateY(-4px) rotate(-1deg)}}
+@keyframes pr81Greeting{50%{transform:rotate(5deg) translateY(-5px)}}
+.prCompChoice:has([data-base="premium"]){order:-1}
+.pr81VoiceHint{font-size:12px;line-height:1.4;color:var(--muted)}
+@media(max-width:375px){html[data-theme] #screen-home{padding-inline:12px}html[data-theme] #screen-home .pr79HomeMetrics button{gap:7px;padding:9px 8px}.pr81TileIcon{width:24px;height:24px}html[data-theme] #screen-home .pr79HomeCompanion .arrow{width:28px;height:28px;flex-basis:28px}html[data-theme] #screen-home .pr79HomeShortcuts button{gap:7px;font-size:12px}}
+@media(max-height:730px){html[data-theme] header{padding-top:calc(6px + env(safe-area-inset-top))}html[data-theme] #screen-home .pr79HomeGreeting{margin-bottom:12px}html[data-theme] #screen-home .pr81BalanceCard{min-height:116px;height:116px;padding:13px 15px;margin-bottom:10px}html[data-theme] #screen-home .pr79HomeMetrics button{min-height:73px}html[data-theme] #screen-home .pr79HomeCompanion{height:112px;min-height:112px}html[data-theme] #screen-home .pr79HomeShortcuts button{min-height:48px}html[data-theme] #screen-home .pr79HomeMetrics,html[data-theme] #screen-home .pr79HomeShortcuts{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.pr79Avatar[data-base="premium"] .pr81PremiumImage{animation:none!important}}
+html[data-theme] #screen-home .pr79HomeMetrics button{background:radial-gradient(ellipse at 95% 100%,var(--pr81-glow),transparent 44%),linear-gradient(152deg,var(--pr81-cardtop),var(--pr81-cardend) 72%)!important}
+#pr79HomeMascot img{width:109%;bottom:-60%}
+html[data-theme] #screen-home .pr79HomeShortcuts button{background:radial-gradient(ellipse at 95% 100%,var(--pr81-glow),transparent 44%),linear-gradient(152deg,var(--pr81-cardtop),var(--pr81-cardend) 72%)}
+html[data-theme] .screen :is(h2,h3,h4,legend){color:var(--text)}
+html[data-theme] .screen :is(progress,meter){accent-color:var(--accent2)}
+html[data-theme] .screen :is(a:not(.cancelProviderLink),summary){color:var(--accent)}
+html[data-theme] .screen label{color:var(--text)}
+html[data-theme] .screen button:focus-visible,html[data-theme] .brandMonogram:focus-visible,html[data-theme] #pr79Dock button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(min-width:700px){html[data-theme] #screen-home{max-width:550px}html[data-theme] #screen-home .pr81BalanceCard{height:180px}html[data-theme] #screen-home .pr79HomeCompanion{height:166px}}
+/* Higher specificity neutralizes legacy primary-button fills on the compact balance card. */
+html[data-theme] #screen-home button.pr81BalanceCard{background:radial-gradient(ellipse at 91% 100%,var(--pr81-glow),transparent 49%),linear-gradient(152deg,var(--pr81-cardtop),var(--pr81-cardend) 72%);border:1px solid var(--pr81-edge);border-top-color:var(--pr81-highlight);border-bottom-color:var(--pr81-bottom);color:var(--text)}
+:root[data-theme=midnight] #screen-home button.pr81BalanceCard{border-color:#91a3e2b0;border-left-color:#9edaffda;border-bottom-color:#7d89f5a3}
+html[data-theme] #screen-home button.pr81BalanceCard .amount{color:var(--text)}
+html[data-theme] #screen-home .pr79HomeCompanion .arrow{position:static;margin:0;transform:none}
+html[data-theme] #screen-home .pr79HomeCompanion .pr79HomeWords{padding:0}
