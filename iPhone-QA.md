@@ -1,0 +1,7 @@
+# iPhone Safari / Home Screen checklist (not yet run)
+1. Use only a separate private staging site, never the live production URL. Use fictional data and leave Safari website data alone. Stage V87 first, create a fake refund and grocery budget, and note them using the same Safari context throughout. Do not enter bank credentials or other real records.
+2. Have the developer update that same private staging URL to V88. Settings → App version should display “V88 Private QA Preview” after reopening. Reopening once online, rather than clearing Safari data, should let the browser finish updating. Stop if the wrong host or build is displayed.
+3. Verify the fake refund and budget still appear. Test opening the staging page once offline after it has loaded online, then reconnect.
+4. In Assistant chat, try Italiano and a $500 savings goal with $100 saved and $50 per month (8 months). Try read-aloud with a matching installed device voice and Stop midway. If a compatible voice is unavailable, confirm the text remains readable. Do not test live calls; they are off.
+5. With VoiceOver and larger text enabled, check focus on the logo, notification bell, controls and text answers. Turn on Reduce Motion and reopen Assistant: the greeting wave should be skipped. Return to your normal device settings afterward.
+Report failed steps and the test build label, without screenshots containing personal or financial data.
