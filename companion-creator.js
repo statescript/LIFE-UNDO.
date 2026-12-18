@@ -1,13 +1,13 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id), dialog=$('prCompDialog'), root=$('prCompHero');
-const choices={outfit:['hoodie','blazer','tee','sweater'],accessory:['none','glasses','headphones','cap'],eyes:['round','almond','sparkle'],mood:['smile','wink','calm'],skin:['peach','tan','deep','lavender'],hair:['brown','black','blonde','silver'],shape:['neutral','masculine','feminine','droplet','prism','heart'],finish:['ice','aurora','pearl','obsidian','opal','rose'],iris:['blue','brown','green','gray','violet'],hairStyle:['classic','short','long','bun'],face:['soft','oval','square']};
+const choices={neuralVoice:['sunny','luna','finn','milo','willow','nova'],gender:['unspecified','feminine','masculine','nonbinary'],bodyStyle:['classic','round','tall','petite'],outfit:['hoodie','blazer','tee','sweater'],accessory:['none','glasses','headphones','cap'],eyes:['round','almond','sparkle'],mood:['smile','wink','calm'],skin:['peach','tan','deep','lavender'],hair:['brown','black','blonde','silver'],shape:['neutral','masculine','feminine','droplet','prism','heart'],finish:['ice','aurora','pearl','obsidian','opal','rose'],iris:['blue','brown','green','gray','violet'],hairStyle:['classic','short','long','bun'],face:['soft','oval','square']};
 const groups={
- buddy:{label:'Pocket Buddy',looks:[['Lavender',''],['Mint','']]},
+ buddy:{label:'Mascot',looks:[['Lavender',''],['Mint','']]},
  male:{label:'Male',looks:[['Midnight',''],['Daylight','']]},
  female:{label:'Female',looks:[['Aurora',''],['Daylight','']]},
  glass:{label:'Liquid Glass',looks:[['Prism',''],['Ice','']]},
- premium:{label:'Premium Buddy',looks:[['Aurora',''],['Mint',''],['Rose','']]}
+ premium:{label:'Glass mascot',looks:[['Aurora',''],['Mint',''],['Rose','']]}
 };
 const lights=['violet','ice','pearl'],tones=['friendly','direct','encouraging'],backgrounds=['night','mist','bloom','app'];
 const copy={en:['Hi, I’m here to help you make a plan for your money.','Let’s review what you want to plan.','One step at a time. Let’s find a good next move.'],es:['Hola, estoy aquí para ayudarte a planificar tu dinero.','Revisemos lo que quieres planear.','Paso a paso. Busquemos un buen próximo paso.'],fr:['Bonjour, je suis là pour vous aider à gérer votre budget.','Voyons ce que vous souhaitez planifier.','Une étape à la fois. Choisissons la prochaine.'],pt:['Olá, posso ajudar a planejar seu dinheiro.','Vamos revisar o que você quer planejar.','Um passo de cada vez. Vamos escolher o próximo.'],de:['Hallo, ich helfe dir bei deiner Geldplanung.','Was möchtest du planen?','Schritt für Schritt. Finden wir den nächsten.'],ar:['مرحبًا، يمكنني مساعدتك في التخطيط لأموالك.','لنراجع ما تريد التخطيط له.','خطوة بخطوة. لنحدد خطوتك التالية.'],'zh-Hans':['你好，我可以帮你制定财务计划。','我们来看看你想规划什么。','一步一步来，先找出合适的下一步。'],hi:['नमस्ते, मैं पैसों की योजना बनाने में आपकी मदद कर सकता हूँ।','आइए देखें कि आपको किस चीज़ की योजना बनानी है।','एक बार में एक कदम। आइए अगला कदम चुनें।']};
@@ -31,9 +31,9 @@ function read(){
 function write(next){if(!session())return false;try{localStorage.setItem(scope,JSON.stringify({...next,premiumMigrated:true}));return true}catch{return false}}
 function portrait(host,base,look,profile={}){
  const p=clean({...profile,base,look}),model=document.createElement('div');
- model.className='pr79Avatar';for(const [k,v] of Object.entries(p))if(k in choices||['base','look'].includes(k))model.dataset[k]=String(v);
+ model.className='pr79Avatar';for(const [k,v] of Object.entries(p))if((k in choices&&k!=='neuralVoice')||['base','look'].includes(k))model.dataset[k]=String(v);
  model.setAttribute('aria-hidden','true');
- if(base==='premium'){const img=document.createElement('img');img.className='pr81PremiumImage';img.src='pr81-mascot.webp';img.alt='';model.append(img);host.replaceChildren(model);return}
+ if(base==='premium'){const img=document.createElement('img');img.className='pr81PremiumImage';img.src='pr81-mascot.webp';img.alt='';if(host.id==='prChatMascot'&&window.PR88BuddyMotion)window.PR88BuddyMotion.mount(model,img);else model.append(img);host.replaceChildren(model);return}
  model.innerHTML='<div class="pr79ModelShadow"></div><div class="pr79Model"><div class="pr79HairBack"></div><div class="pr79Head"><div class="pr79Ear l"></div><div class="pr79Ear r"></div><div class="pr79Hair"></div><div class="pr79Brow l"></div><div class="pr79Brow r"></div><div class="pr79Eye l"><i></i></div><div class="pr79Eye r"><i></i></div><div class="pr79Nose"></div><div class="pr79Mouth"></div><div class="pr79Blush l"></div><div class="pr79Blush r"></div><div class="pr79Glasses"></div><div class="pr79Headset"></div><div class="pr79Cap"></div></div><div class="pr79Neck"></div><div class="pr79Torso"><div class="pr79Collar"></div><div class="pr79Zip"></div><b class="pr79Badge">P</b></div><div class="pr79Arm l"><div class="pr79Hand"></div></div><div class="pr79Arm r"><div class="pr79Hand"></div></div><div class="pr79Leg l"><span></span></div><div class="pr79Leg r"><span></span></div></div>';
  host.replaceChildren(model);
 }
@@ -43,7 +43,7 @@ function button(label,pressed,action){
 }
 function cards(){
  const bases=$('prCompBases');bases.replaceChildren();
- for(const [base,g] of Object.entries(groups)){
+ for(const [base,g] of Object.entries(groups).filter(([k])=>k==='premium')){
   const b=button(g.label,base===draft.base,()=>{if(!session())return;draft.base=base;draft.look=0;render();persistDraft();[...bases.children].find(x=>x.getAttribute('aria-pressed')==='true')?.focus()});
   const pane=document.createElement('span');pane.className='prCompPortrait';portrait(pane,base,0);b.prepend(pane);bases.append(b);
  }
@@ -99,12 +99,12 @@ function refresh(){
  const p=read().current||clean(null);if(currentScreen==='pockora'&&allowed()){const mini=$('prCompMini');if(mini.dataset.look!==JSON.stringify(p)){portrait(mini,p.base,p.look,p);mini.dataset.look=JSON.stringify(p)}mini.dataset.light=p.light;}
  $('prCompBannerName').textContent=p.name||'Pocket Resolve Assistant';$('prCompEntry').textContent=read().current?'Customize companion':'Create your companion';
  applyStudio($('poStudio'));
- const mascot=$('prChatMascot');if(mascot&&mascot.dataset.look!==JSON.stringify(p)){portrait(mascot,p.base,p.look,p);mascot.dataset.look=JSON.stringify(p)}
+ const mascot=$('prChatMascot');if(mascot&&mascot.dataset.look!==JSON.stringify(p)){portrait(mascot,'premium',p.base==='premium'?p.look:0,p);mascot.dataset.look=JSON.stringify(p)}
 
 }
 function open(e){
  if(!allowed()||typeof dialog.showModal!=='function')return;
- poDictReset();poStopSpeech();comingFrom=e.currentTarget;scope=key();draft=read().current||clean(null);step=0;presetIndex='';status('');render();dialog.showModal();$('prCompClose').focus();
+ poDictReset();poStopSpeech();comingFrom=e.currentTarget;scope=key();const saved=read().current;draft=clean({...saved,base:'premium',look:saved?.base==='premium'?saved.look:0});step=1;presetIndex='';status('');render();dialog.showModal();$('prCompClose').focus();
 }
 function closed(){
  stop();draft=null;scope='';presetIndex='';if(comingFrom&&!comingFrom.closest('[hidden]'))comingFrom.focus();comingFrom=null;
@@ -132,7 +132,7 @@ $('prCompTone').onchange=()=>{if(session()&&tones.includes($('prCompTone').value
 $('prCompName').oninput=()=>{if(session()){draft.name=cleanName($('prCompName').value);$('prCompCaption').textContent=(draft.name||'Assistant')+' · '+groups[draft.base].label;persistDraft()}};
 $('prCompTalk').onclick=say;$('prCompStop').onclick=()=>{stop();status('Voice stopped.')};
 $('prCompSaved').onchange=()=>{if(session()){presetIndex=$('prCompSaved').value;presets()}};
-$('prCompLoad').onclick=()=>{if(session()){const item=read().presets[presetIndex];if(item){draft=clean(item);render();persistDraft();status('Saved look applied.')}}};
+$('prCompLoad').onclick=()=>{if(session()){const item=read().presets[presetIndex];if(item){draft=clean({...item,base:'premium',look:item.base==='premium'?item.look:0});render();persistDraft();status('Saved look applied.')}}};
 $('prCompSavePreset').onclick=()=>{if(session()&&draftName()){const s=read();if(s.presets.length<4&&write({...s,presets:[...s.presets,clean(draft)]})){presetIndex=String(s.presets.length);presets();status('Preset saved.')}else status('Could not save the preset.')}};
 $('prCompRemove').onclick=()=>{if(session()&&/^[0-3]$/.test(presetIndex)){const s=read();if(write({...s,presets:s.presets.filter((_,i)=>i!==Number(presetIndex))})){presetIndex='';presets();status('Preset removed.')}}};
 window.addEventListener('storage',e=>{if(e.key===null||e.key===key()){close();refresh()}});
@@ -140,6 +140,6 @@ window.addEventListener('pagehide',close);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 try{window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if(session())voices()})}catch{}
 window.PRCompanion=Object.freeze({refresh,close,applyStudio,currentName,voice:()=>read().current?.voice??null,speechSettings:()=>read().current,
- profile:()=>read().current,restoreProfile:p=>{if(!allowed()||!p||typeof p!=='object')return false;try{localStorage.setItem(key(),JSON.stringify({...read(),current:clean(p)}));refresh();return true}catch{return false}},greet:()=>{const p=read().current;if(poLocale()==='en')return 'Hey! 😊 I’m your Pocket Resolve assistant. I can chat, help you explore the app, or make a plan for your money. How’s your day going?';return p?greeting(p)+' '+poText('poWelcome'):null}});
+ neuralVoice:()=>allowed()?(read().current?.neuralVoice||'sunny'):null,profile:()=>read().current,restoreProfile:p=>{if(!allowed()||!p||typeof p!=='object')return false;try{localStorage.setItem(key(),JSON.stringify({...read(),current:clean(p)}));refresh();return true}catch{return false}},greet:()=>{const p=read().current;if(poLocale()==='en')return 'Hey! 😊 I’m your Pocket Resolve assistant. I can chat, help you explore the app, or make a plan for your money. How’s your day going?';return p?greeting(p)+' '+poText('poWelcome'):null}});
 refresh();
 })();

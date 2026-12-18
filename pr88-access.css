@@ -1,0 +1,54 @@
+/* Focus has two contrasting rings, independent of the theme palette. */
+:is(#screen-language,#prRegionCard,#poStudio,#mainNavigation,#poResults) :is(button,input,select,textarea,summary,a[href]):focus-visible {
+ outline: 2px solid #fff;
+ outline-offset: 2px;
+ box-shadow: 0 0 0 6px #111827;
+}
+:is(#screen-language,#prRegionCard,#poStudio,#mainNavigation) :is(button,select,summary) {min-block-size: 44px}
+#pockoraQuestion {min-block-size: 44px;min-inline-size:0}
+#pockoraAsk {min-inline-size:0}
+#mainNavigation button[aria-current=page] {text-decoration: underline; text-underline-offset:.2em; text-decoration-thickness:.12em}
+#screen-language button[aria-pressed=true] {border-style: double; border-width: 3px}
+#pockoraChat, #prRegionCard {overflow-wrap:anywhere}
+@media (forced-colors: active) {
+ :is(#screen-language,#prRegionCard,#poStudio,#mainNavigation,#poResults) :focus-visible {outline-color:Highlight; box-shadow:none}
+}
+
+/* Keep the compact panel intact when translated labels or larger text wrap. */
+html #prBellPanel .prBellHead {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ grid-template-areas:"heading close" "clear clear";
+ align-items:start;
+}
+html #prBellPanel #prBellTitle {
+ grid-area:heading; align-self:center; font-size:1rem;
+ overflow-wrap:anywhere; white-space:normal; min-width:0; margin:0;
+}
+html #prBellPanel #prBellClear {
+ grid-area:clear; justify-self:end; font-size:.875rem;
+ max-width:100%; white-space:normal; overflow-wrap:anywhere;
+}
+/* Put the actions on one line when there is room and when default text fits. */
+@media (min-width: 370px) {
+ html #prBellPanel .prBellHead {
+  grid-template-columns:minmax(0,1fr) minmax(0,40%) 44px;
+  grid-template-areas:"heading clear close"; align-items:center;
+ }
+ html #prBellPanel #prBellClear {max-width:7em}
+}
+html #prBellPanel #prBellClose {grid-area:close}
+html #prBellPanel :is(#prBellStatus,#prBellView) {font-size:.875rem; overflow-wrap:anywhere}
+html #prBellPanel button:focus-visible {outline:2px solid #fff;outline-offset:-4px;box-shadow:inset 0 0 0 5px #111827}
+@media (forced-colors: active) {
+ html #prBellPanel button:focus-visible {outline-color:Highlight;box-shadow:none}
+}
+html #prBellPanel :is(.prBellHead,.prBellActions,#prBellView,#prBellStatus,#prBellList) {
+ min-inline-size:0; max-inline-size:100%;
+}
+html #prBellPanel #prBellView {white-space:normal}
+
+#poStudio #pr88ChatAudio:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-block:8px 12px;min-width:0}
+#poStudio #pr88ChatSpeak{margin:0;width:auto;min-block-size:44px;max-inline-size:100%;white-space:normal}
+#poStudio #pr88ChatAudio :is(small,[role="status"]){color:var(--po-muted);overflow-wrap:anywhere}
+#poStudio #pr88ChatAudio [role="status"]{flex:0 0 100%}

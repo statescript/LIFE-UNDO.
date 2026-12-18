@@ -25,7 +25,7 @@ button.addEventListener('click',async()=>{
   const remote=await response.json();
   if(remote?.schema!==1||!Number.isSafeInteger(remote.sequence)||remote.sequence<1||
      !Object.hasOwn(editionLabel,remote.edition)||typeof remote.label!=='string'||
-     !/^[A-Za-z0-9][A-Za-z0-9 .()-]{0,55}$/.test(remote.label))throw Error();
+     !/^[A-Za-z0-9][A-Za-z0-9 .()&-]{0,79}$/.test(remote.label))throw Error();
   const name=remote.label+' ('+editionLabel[remote.edition]+')';
   if(remote.sequence>sequence)status.textContent='Newer build listed on this host: '+name+'. Save any open work before reopening the app. This check won’t reload it or clear saved records.';
   else if(remote.sequence<sequence)status.textContent='This host lists an older build: '+name+'. Nothing was changed.';

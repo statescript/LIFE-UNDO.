@@ -1,0 +1,20 @@
+#pr84CallMount{margin-inline-start:auto;flex:none}
+#pr84CallMount .bc-launch{width:44px;height:44px;display:grid;place-items:center;padding:8px}
+#pr84CallMount .bc-launch svg{display:block;width:22px;height:22px}
+#pr84CallMount .bc-dialog button{width:auto}
+#pr84CallMount .bc-dialog h2{color:inherit}
+#screen-pockora #poStudio #prChatMascot{width:min(60vw,218px)!important;height:clamp(235px,37vh,310px)!important}
+#prCompHero .pr79Avatar[data-base="premium"]{width:100%;height:100%;max-width:none}
+.pr79Avatar[data-body-style="round"] .pr81PremiumImage{scale:1.08 .98}
+.pr79Avatar[data-body-style="tall"] .pr81PremiumImage{scale:.92 1.06}
+.pr79Avatar[data-body-style="petite"] .pr81PremiumImage{scale:.91 .88}
+#prBellPanel{width:min(280px,calc(100vw - 24px));max-height:min(300px,calc(100dvh - var(--pr-bell-top,68px) - 16px - env(safe-area-inset-bottom)));padding:8px;overflow:auto}
+#prBellPanel::backdrop{background:transparent}
+#prBellPanel .prBellHead{gap:5px;position:sticky;top:-8px;background:var(--dash-bg);z-index:1}
+#prBellPanel h2{margin-inline-end:auto;font-size:15px}
+#prBellPanel #prBellClear{width:auto;padding:6px 8px;font-size:12px;white-space:nowrap}
+#prBellPanel #prBellClose{width:44px}
+#prBellList{max-height:175px;overflow:auto;overscroll-behavior:contain}
+#pr84Support{padding:8px 12px;border:1px solid var(--po-line);border-radius:12px;background:var(--po-card)}
+#pr84Support summary{font-weight:650;padding:8px 0;cursor:pointer}
+#pr84Support :is(p,a){color:var(--po-ink)}

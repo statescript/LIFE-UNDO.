@@ -1,0 +1,10 @@
+.bc-dialog { width:min(28rem,calc(100% - 2rem)); box-sizing:border-box; padding:1.25rem; border:1px solid #8576c6; border-radius:1.3rem; color:#201939; background:#faf8ff; }
+.bc-dialog::backdrop { background:#1b132bbb; }
+.bc-dialog h2 { margin:0 0 .75rem; }
+.bc-dialog p { line-height:1.5; }
+.bc-launch,.bc-dialog button { min-height:44px; padding:.55rem .85rem; font:inherit; border-radius:.7rem; border:1px solid #7667a4; background:#f0ebff; color:#231b39; cursor:pointer; }
+.bc-dialog button:disabled { opacity:.52; cursor:default; }
+.bc-start:not(:disabled) { color:white; background:#5234a6; }
+.bc-end { margin-inline-start:.25rem; }
+.bc-status { min-height:1.5rem; font-weight:650; }
+@media(prefers-color-scheme:dark) { .bc-dialog { background:#241b3a; color:#f5efff; } }
