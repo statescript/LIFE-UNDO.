@@ -38,9 +38,9 @@
 /* Independent wrist cutout, anchored at the original wrist attachment. */
 #prChatMascot .pr88WaveArt{display:none}
 @media (prefers-reduced-motion:no-preference){
- #poStudio[data-pr88-wave="yes"] #prChatMascot .pr88WaveArt{display:inline}
+ #poStudio[data-pr88-wave="yes"] #prChatMascot .pr88BuddyFrame[data-pr88-wave-ready="yes"] .pr88WaveArt{display:inline}
  #poStudio[data-pr88-wave="yes"] #prChatMascot .pr88BuddyFrame{animation:none}
- #poStudio[data-pr88-wave="yes"] #prChatMascot .pr88BuddyFrame > img{visibility:hidden}
+ #poStudio[data-pr88-wave="yes"] #prChatMascot .pr88BuddyFrame[data-pr88-wave-ready="yes"] > img{visibility:hidden}
  #poStudio[data-pr88-wave="yes"] #prChatMascot .pr88Wrist{transform-origin:566px 389px;animation:pr88HandWave 1.12s ease-in-out both}
 }
 @keyframes pr88HandWave{

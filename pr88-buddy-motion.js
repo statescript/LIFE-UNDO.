@@ -45,6 +45,10 @@ const map={goal:'saving',saving:'saving',purchase:'purchase',budget:'budget',cat
 function mount(model,img){
  const frame=document.createElement('div');
  frame.className='pr88BuddyFrame';frame.innerHTML=art;
+ const waveImages=[...frame.querySelectorAll('.pr88WaveArt image')];let ready=0;
+ for(const image of waveImages)image.addEventListener('load',()=>{
+  if(++ready===waveImages.length)frame.dataset.pr88WaveReady='yes';
+ },{once:true});
  frame.prepend(img);model.append(frame);
  frame.addEventListener('animationend',ev=>{
   if(ev.animationName==='pr88HandWave')stop(frame.closest('#poStudio'));

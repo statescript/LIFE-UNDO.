@@ -22,13 +22,14 @@ html[data-theme] #launchOverlay.pr82Intro[hidden]{display:none!important}
 .pr82Word{font-weight:790;letter-spacing:-.035em;line-height:1.05;font-size:clamp(24px,8vw,44px);color:var(--pr82-ink)}
 .pr82BrandLine{font-size:clamp(13px,4vw,18px);font-weight:680;line-height:1.2;color:var(--pr82-ink);opacity:.89;}
 html[data-theme] .pr82Final #launchStatus{font-size:clamp(12px,3.8vw,17px);color:var(--pr82-sub);margin:3px 0 6px;animation:none!important;}
-.pr82LandMascot{display:block;width:min(68vw,330px);height:min(43dvh,350px);object-fit:contain;filter:drop-shadow(0 0 15px #a689fa65)}
+.pr82LandPose{--pr82-pose-width:min(100%,282.7px,34.73dvh);position:relative;display:grid;place-items:center;width:min(68vw,330px);height:min(43dvh,350px);filter:drop-shadow(0 0 15px #a689fa65)}
+.pr82LandMascot{display:block;width:var(--pr82-pose-width);height:auto;aspect-ratio:727 / 900;object-fit:contain}
 .pr82Sweep{position:absolute;inset:-20%;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(120deg,transparent 28%,#6337c92c 37%,#b7a8ff92 44%,#bdf9ffb9 48%,#a170ff7d 55%,#4434df28 63%,transparent 73%),url("pr81-ribbon.webp") center/cover no-repeat;transform:translate(-110%,35%) rotate(-12deg);filter:saturate(1.08)}
 .pr82Bridge{position:fixed;z-index:4;display:block;pointer-events:none;object-fit:contain;transform-origin:top left;filter:drop-shadow(0 0 6px #b598f65a)}
 .pr82Bridge[hidden]{display:none!important}
 .pr82-landing-target{visibility:hidden!important}
-#launchOverlay:not([hidden])[data-motion="on"] .pr82Fly{animation:pr82Fly 1.44s cubic-bezier(.22,.59,.18,1) both}
-#launchOverlay:not([hidden])[data-motion="on"] .pr82Shield{animation:pr82Shield .99s 1.39s cubic-bezier(.18,.72,.3,1) both}
+#launchOverlay:not([hidden])[data-motion="on"] .pr82Fly{animation:pr82Fly 1.44s linear both}
+#launchOverlay:not([hidden])[data-motion="on"] .pr82Shield{animation:pr82Shield .99s 1.39s linear both}
 #launchOverlay:not([hidden])[data-motion="on"] .pr82Final{animation:pr82FinalIn .36s 2.28s cubic-bezier(.19,.72,.19,1) both}
 #launchOverlay:not([hidden])[data-motion="on"] .pr82Ribbon.back{animation:pr82RibbonBack 3.05s ease-out both}
 #launchOverlay:not([hidden])[data-motion="on"] .pr82Ribbon.front{animation:pr82RibbonFront 3.05s ease-out both}
@@ -36,17 +37,43 @@ html[data-theme] .pr82Final #launchStatus{font-size:clamp(12px,3.8vw,17px);color
 #launchOverlay:not([hidden])[data-motion="on"] .pr82Halo{animation:pr82Halo 3.05s ease-in-out both}
 #launchOverlay[data-phase="reveal"] .pr82Scene{animation:pr82SceneExit .68s cubic-bezier(.22,.65,.32,1) both}
 #launchOverlay[data-phase="reveal"] .pr82Sweep{animation:pr82GlassSweep .70s cubic-bezier(.18,.68,.21,1) both}
+/* Keep the original timeline; sample a continuous arc instead of stopping at each pose. */
 @keyframes pr82Fly{
- 0%{opacity:0;transform:translate(-62%,-18%) scale(.62) rotate(-10deg)}
- 14%{opacity:1;transform:translate(-60%,-44%) scale(.78) rotate(-6deg)}
- 48%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
- 74%{opacity:1;transform:translate(-34%,-60%) scale(1.03) rotate(1deg)}
+ 0%{opacity:0;transform:translate(-69%,5%) scale(.56) rotate(-13deg);animation-timing-function:cubic-bezier(.18,.65,.46,1)}
+ 16%{opacity:1;transform:translate(-64%,-37%) scale(.77) rotate(-8deg)}
+ 32%{opacity:1;transform:translate(-59%,-46%) scale(.91) rotate(-4deg)}
+ 48%{opacity:1;transform:translate(-51%,-50%) scale(1) rotate(-1deg)}
+ 63%{opacity:1;transform:translate(-42%,-54%) scale(1.034) rotate(.5deg)}
+ 75%{opacity:.98;transform:translate(-32%,-60%) scale(1.03) rotate(2deg)}
+ 86%{opacity:.83;transform:translate(-12%,-73%) scale(.97) rotate(4deg)}
+ 94%{opacity:.36;transform:translate(9%,-89%) scale(.89) rotate(5deg)}
  100%{opacity:0;transform:translate(28%,-104%) scale(.8) rotate(6deg)}
 }
 @keyframes pr82Shield{
- 0%{opacity:0;transform:translate(-67%,-37%) scale(.82) rotate(-5deg)}
- 25%,65%{opacity:1;transform:translate(-50%,-52%) scale(1) rotate(0)}
- 100%{opacity:0;transform:translate(-48%,-56%) scale(1.06)}
+ 0%{opacity:0;transform:translate(-65%,-37%) scale(.83) rotate(-5deg);animation-timing-function:cubic-bezier(.21,.65,.38,1)}
+ 24%{opacity:1;transform:translate(-52%,-51%) scale(1.018) rotate(-1deg);animation-timing-function:ease-out}
+ 50%{opacity:1;transform:translate(-50%,-52%) scale(1) rotate(0)}
+ 70%{opacity:1;transform:translate(-49.5%,-53%) scale(1.009) rotate(.25deg)}
+ 84%{opacity:.68;transform:translate(-49%,-54%) scale(1.028) rotate(.5deg)}
+ 100%{opacity:0;transform:translate(-48%,-56%) scale(1.06) rotate(1deg)}
+}
+/* The body stays anchored. Only the raised wrist is cropped from the same original art. */
+#launchOverlay[data-motion="on"]:not([data-phase="reveal"]) .pr82LandMascot{
+ animation:pr82WristBase .52s 2.51s linear
+}
+#launchOverlay[data-motion="on"]:not([data-phase="reveal"]) .pr82LandPose::after{
+ content:"";position:absolute;left:50%;top:50%;width:var(--pr82-pose-width);aspect-ratio:727 / 900;
+ background:url("pr81-mascot.webp") center/contain no-repeat;pointer-events:none;opacity:0;
+ clip-path:polygon(78% 20%,100% 20%,100% 41%,86% 47%,74% 43%,77% 37%,74% 32%);
+ transform-origin:81% 44%;animation:pr82WristWave .52s 2.51s ease-in-out
+}
+@keyframes pr82WristBase {
+ from,to{clip-path:polygon(0 0,100% 0,100% 20%,78.5% 20%,74.5% 32%,77.5% 37%,75% 42.5%,86% 46%,100% 41%,100% 100%,0 100%)}
+}
+@keyframes pr82WristWave{
+ 0%,100%{opacity:1;transform:translate(-50%,-50%) rotate(0)}
+ 28%{opacity:1;transform:translate(-50%,-50%) rotate(5deg)}
+ 67%{opacity:1;transform:translate(-50%,-50%) rotate(-4deg)}
 }
 @keyframes pr82FinalIn{from{opacity:0;transform:translateY(13px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes pr82RibbonBack{from{transform:translate(-12%,5%) rotate(-14deg) scale(.95);opacity:.16}to{transform:translate(4%,-4%) rotate(16deg) scale(1.13);opacity:.55}}
@@ -59,11 +86,11 @@ html[data-theme] .pr82Final #launchStatus{font-size:clamp(12px,3.8vw,17px);color
 #launchOverlay[data-motion="off"] .pr82Final{opacity:1}
 #launchOverlay[data-motion="off"] .pr82Scene,#launchOverlay[data-motion="off"] .pr82Ribbon,#launchOverlay[data-motion="off"] .pr82Halo,#launchOverlay[data-motion="off"] .pr82Final{animation:none!important}
 @media(prefers-reduced-motion:reduce){
- #launchOverlay.pr82Intro *{animation:none!important;transition:none!important}
+ #launchOverlay.pr82Intro *,#launchOverlay.pr82Intro .pr82LandPose::after{animation:none!important;transition:none!important}
  #launchOverlay.pr82Intro .pr82Fly,#launchOverlay.pr82Intro .pr82Shield,#launchOverlay.pr82Intro .pr82OrbitCoin{display:none!important}
  #launchOverlay.pr82Intro .pr82Final{opacity:1!important}
  #launchOverlay.pr82Intro .pr82Sweep,#launchOverlay.pr82Intro .pr82Bridge{display:none!important}
 }
 @media(max-height:500px) and (orientation:landscape){
- .pr82Final{gap:1px}.pr82FinalLogo{width:68px}.pr82Word{font-size:25px}.pr82LandMascot{height:38dvh;width:auto}.pr82Fly,.pr82Shield{height:76dvh;width:auto}
+ .pr82Final{gap:1px}.pr82FinalLogo{width:68px}.pr82Word{font-size:25px}.pr82LandPose{height:38dvh;--pr82-pose-width:min(100%,30.69dvh)}.pr82Fly,.pr82Shield{height:76dvh;width:auto}
 }

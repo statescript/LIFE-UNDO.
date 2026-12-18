@@ -52,3 +52,109 @@ html #prBellPanel #prBellView {white-space:normal}
 #poStudio #pr88ChatSpeak{margin:0;width:auto;min-block-size:44px;max-inline-size:100%;white-space:normal}
 #poStudio #pr88ChatAudio :is(small,[role="status"]){color:var(--po-muted);overflow-wrap:anywhere}
 #poStudio #pr88ChatAudio [role="status"]{flex:0 0 100%}
+
+/* Visible baseline artwork, independent of optional face and wrist layers. */
+#poStudio #prChatMascot .pr88StaticBuddy,
+#poStudio #prChatMascot .pr79Avatar[data-base="premium"] {
+ display:block;width:100%;height:100%;max-width:none;max-height:100%;min-width:0;min-height:0;
+}
+#poStudio #prChatMascot .pr88StaticBuddy {object-fit:contain}
+#poStudio .poHero :is(#poStudioHeading,#poStudioSub){
+ max-inline-size:min(100%,32ch);overflow-wrap:anywhere;white-space:normal;
+ text-wrap:pretty;margin-inline:auto;
+}
+#poStudio .poHero #poStudioSub{line-height:1.5}
+
+/* Keep the studio palette independent from the surrounding app theme. */
+html[data-theme] #screen-pockora #poStudio {
+ overflow:visible;overflow:clip;
+ --pr-chat-notice-bg:#23213e;--pr-chat-notice-text:#f4ecff;--pr-chat-control-bg:#33294f;--pr-chat-control-text:#fcf8ff;
+}
+html[data-theme] #screen-pockora #poStudio:is([data-po-bg="mist"],[data-po-bg="bloom"]),
+html[data-theme="light"] #screen-pockora #poStudio[data-po-bg="app"]{
+ --pr-chat-notice-bg:#f5eefb;--pr-chat-notice-text:#34224c;--pr-chat-control-bg:#f3edf9;--pr-chat-control-text:#34224c;
+}
+html[data-theme] #screen-pockora #poStudio #prAuditAssistantNotice{
+ color:var(--pr-chat-notice-text);background:var(--pr-chat-notice-bg);border:1px solid var(--po-line);
+ border-radius:12px;padding:9px 11px;margin:0 0 8px;font-size:.875rem;line-height:1.45;opacity:1;
+}
+html[data-theme] #screen-pockora #poStudio :is(.pr79AssistantTop button,#pr88ChatSpeak,#pr88ChatToolsLabel){
+ color:var(--pr-chat-control-text);background:var(--pr-chat-control-bg);text-shadow:none;
+}
+html[data-theme] #screen-pockora #poStudio .pr79AssistantTop{
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));
+}
+html[data-theme] #screen-pockora #poStudio .pr79AssistantTop button,
+html[data-theme] #screen-pockora #poStudio .pockoraPrompts button{
+ min-block-size:44px;padding:7px 9px;border-radius:12px;
+ font-size:.875rem;white-space:normal;overflow-wrap:anywhere;
+}
+#poStudio .pockoraPrompts button:before{display:none}
+#poStudio #pr88ChatToolsLabel{
+ display:list-item;min-block-size:44px;padding:10px 12px;
+ border-radius:12px;border:1px solid var(--po-line);cursor:pointer;overflow-wrap:anywhere;
+}
+#poStudio #pr88ChatTools{margin:6px 0 9px}
+#poStudio #pockoraChat{
+ max-block-size:clamp(155px,43dvh,410px);min-block-size:0;
+ overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;
+ padding:2px 4px 5px;scrollbar-width:thin;margin-block:8px;
+}
+#poStudio #pockoraChat .pockoraBubble{font-size:1rem;line-height:1.42}
+#poStudio #pr88ChatComposerDock{
+ position:sticky;bottom:0;z-index:3;background:var(--po-card);border-radius:13px;
+ padding:6px 6px 2px;
+}
+#poStudio #pr88ChatComposerDock .pockoraComposer{margin:0 0 4px}
+#poStudio #pr88ChatComposerDock #pockoraQuestion {font-size:1rem}
+#poStudio #pr88ChatAudio{margin:4px 0}
+#poStudio .pr87BuddyPresence{display:none}
+#poStudio[data-pr88-chat-active="yes"] .poHero{
+ grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;
+ justify-items:start;align-items:center;text-align:start;column-gap:10px;padding:6px 2px;
+}
+#screen-pockora #poStudio[data-pr88-chat-active="yes"] #prChatMascot{
+ width:64px!important;height:78px!important;min-width:0;min-height:0;margin:0;grid-row:1 / 3;align-self:center;
+}
+#poStudio[data-pr88-chat-active="yes"] .poHero :is(h3,p){margin:0;font-size:.9375rem}
+@supports not (overflow:clip){
+ html[data-theme] #screen-pockora #poStudio{overflow:visible}
+}
+html[data-theme] #screen-pockora #poStudio :is(.pr79ChatStorage,#pr84Support){
+ color:var(--pr-chat-notice-text);background:var(--pr-chat-notice-bg);
+ border-radius:12px;border:1px solid var(--po-line);padding:5px 10px;margin-block:8px;
+}
+html[data-theme] #screen-pockora #poStudio :is(.pr79ChatStorage,#pr84Support) :is(p,summary,small,a){
+ color:var(--pr-chat-notice-text);opacity:1;
+}
+#poStudio #pr84Support summary{min-block-size:44px;padding-block:8px;cursor:pointer}
+#poStudio #pr84Support a{text-decoration:underline}
+#poStudio #pr88GuideActions{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+html[data-theme] #screen-pockora #poStudio #pr88GuideActions button{
+ min-block-size:44px;max-inline-size:100%;width:auto;
+ margin:2px 0 4px;padding:6px 10px;border-radius:10px;font-size:.875rem;
+ color:var(--pr-chat-control-text);background:var(--pr-chat-control-bg);
+ overflow-wrap:anywhere;text-shadow:none;
+}
+html[data-theme] #screen-pockora #poStudio #pr88JumpLatest{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-block-size:44px;max-inline-size:100%;width:auto;margin:0 0 4px;padding:6px 10px;
+ border-radius:12px;color:var(--pr-chat-control-text);background:var(--pr-chat-control-bg);
+ font-size:.875rem;white-space:normal;overflow-wrap:anywhere;text-shadow:none;
+}
+
+/* iPhone Safari can shrink the visual viewport without resizing the app shell. */
+html[data-pr88-chat-keyboard] body {
+ top:var(--pr88-keyboard-top);
+ height:var(--pr88-keyboard-height);
+}
+html[data-pr88-chat-keyboard] #pr79Dock,
+html[data-pr88-chat-keyboard] #mainNavigation {
+ display:none !important;
+}
+html[data-pr88-chat-keyboard] #poStudio #pockoraChat {
+ max-block-size:clamp(68px,calc(var(--pr88-keyboard-height) * .34),190px);
+}
+html[data-pr88-chat-keyboard] #screenContent {
+ scroll-padding-block-end:8px;
+}

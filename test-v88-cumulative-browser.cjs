@@ -61,7 +61,7 @@ const server=http.createServer((req,res)=>{
  assert(!/123456/.test(await log.innerText()));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
- assert(await page.evaluate(async()=>(await caches.keys()).includes('lifeundo-v88-private-qa-2026121810:%2F')));
+ assert(await page.evaluate(async()=>(await caches.keys()).includes('lifeundo-v88-private-qa-2026121819:%2F')));
  await page.context().setOffline(true);await page.reload();
  await page.evaluate(()=>showScreen('pockora'));
  await log.waitFor();await ask('Ciao');
@@ -72,7 +72,7 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(l=>{showScreen('home');prRegionApplyLanguage(l);showScreen('pockora');},locale);
   const start=page.locator('#pr88StartSavings'),stop=page.locator('#pr88CancelSavings');
   assert.equal(await start.getAttribute('lang'),locale);
-  await start.click();assert(await stop.isVisible(),locale);
+  await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await start.click();assert(await stop.isVisible(),locale);
   const fmt=n=>new Intl.NumberFormat(locale,{useGrouping:false}).format(n);
   await ask(fmt(77777.5));await ask(fmt(17777.5));await ask(fmt(7500));
   assert(!(await stop.isVisible()),locale);
@@ -81,17 +81,17 @@ const server=http.createServer((req,res)=>{
   await revise.click();assert(await question.evaluate(e=>document.activeElement===e));assert(await stop.isVisible(),locale);
   await ask(fmt(10000));assert((await last.innerText()).includes(fmt(6)),locale);
   assert(await revise.isVisible(),locale);
-  await page.locator('#pockoraBudgetPrompt').click();assert(!(await revise.isVisible()),locale);
+  await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await page.locator('#pockoraBudgetPrompt').click();assert(!(await revise.isVisible()),locale);
  }
  await page.locator('#pr79KeepChat').check();
- await page.locator('#pr88StartSavings').click();await ask('77777,5');
+ await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await page.locator('#pr88StartSavings').click();await ask('77777,5');
  await page.locator('#pr88CancelSavings').click();
  assert(!(await page.locator('#pr88CancelSavings').isVisible()));
  assert(!await page.evaluate(()=>JSON.stringify({...localStorage}).includes('77777')));
  await ask('Voglio risparmiare');assert(await page.locator('#pr88CancelSavings').isVisible());
  await ask('Il codice di verifica è 123456');assert(!(await page.locator('#pr88CancelSavings').isVisible()));
  assert(!await page.locator('#pockoraChat').innerText().then(t=>t.includes('123456')));
- await page.locator('#pr88StartSavings').click();assert(await page.locator('#pr88CancelSavings').isVisible());
+ await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await page.locator('#pr88StartSavings').click();assert(await page.locator('#pr88CancelSavings').isVisible());
  await page.evaluate(()=>showScreen('home'));await page.evaluate(()=>showScreen('pockora'));
  assert(!(await page.locator('#pr88CancelSavings').isVisible()));
 
@@ -108,7 +108,7 @@ const server=http.createServer((req,res)=>{
  for(const l of localeList){
   await page.evaluate(x=>{showScreen('home');prRegionApplyLanguage(x);showScreen('pockora')},l);
   assert.equal(await purchase.getAttribute('lang'),l);
-  await purchase.click();assert(await question.evaluate(e=>document.activeElement===e));
+  await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await purchase.click();assert(await question.evaluate(e=>document.activeElement===e));
   const fmt=n=>new Intl.NumberFormat(l,{useGrouping:false}).format(n);
   const money=n=>new Intl.NumberFormat(l,{style:'currency',currency:'USD',currencyDisplay:'code'}).format(n);
   await ask('-12');assert(await page.locator('#pr88CancelSavings').isVisible());
@@ -118,16 +118,16 @@ const server=http.createServer((req,res)=>{
   assert(!(await page.locator('#pr88CancelSavings').isVisible()),l);
  }
  await page.locator('#pr79KeepChat').check();
- await purchase.click();await ask('77777,5');
+ await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await purchase.click();await ask('77777,5');
  await page.locator('#pr88CancelSavings').click();
- assert(await purchase.evaluate(e=>document.activeElement===e));
+ assert(await question.evaluate(e=>document.activeElement===e));
  assert(!await page.evaluate(()=>JSON.stringify({...localStorage}).includes('77777')));
- await purchase.click();
+ await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await purchase.click();
  await ask('Il codice di verifica è 123456');
  assert(!(await page.locator('#pr88CancelSavings').isVisible()));
  assert(!await page.locator('#pockoraChat').innerText().then(t=>t.includes('123456')));
- await purchase.click();
- await page.locator('#pockoraSpendPrompt').click();
+ await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await purchase.click();
+ await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await page.locator('#pockoraSpendPrompt').click();
  assert(await page.locator('#pockoraScenario').isVisible());
  assert(!(await page.locator('#pr88CancelSavings').isVisible()));
  const notifications=[
@@ -175,7 +175,7 @@ const server=http.createServer((req,res)=>{
  for(const [locale] of notifications){
   await page.evaluate(l=>{showScreen('home');prRegionApplyLanguage(l);showScreen('pockora')},locale);
   await page.locator('#pr79KeepChat').check();
-  await page.locator('#pockoraBudgetPrompt').click();
+  await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await page.locator('#pockoraBudgetPrompt').click();
   assert.equal(await over.getAttribute('lang'),locale);
   assert(await over.isDisabled());
   const before=await page.evaluate(()=>JSON.stringify(PR79.read('chat',[])));
@@ -220,7 +220,7 @@ const server=http.createServer((req,res)=>{
  assert(await eyes.isVisible());assert(!(await mouth.isVisible()));
  assert.equal(await rig.locator('.pr88Pupil').first().evaluate(e=>getComputedStyle(e).animationName),'pr88Blink');
  assert(await rig.locator('img').evaluate(i=>i.complete&&i.naturalWidth===727&&i.naturalHeight===900));
- await page.locator('#pr88StartPurchase').click();
+ await page.locator('#pr88ChatTools').evaluate(d=>d.open=true);await page.locator('#pr88StartPurchase').click();
  assert(await rig.locator('[data-pr88-glyph="purchase"]').isVisible());
  assert(!(await rig.locator('[data-pr88-glyph="saving"]').isVisible()));
  await page.evaluate(()=>{
