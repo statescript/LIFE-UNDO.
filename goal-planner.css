@@ -1,0 +1,14 @@
+.pr80GoalTile{padding:16px;border:1px solid rgba(132,133,250,.36);border-radius:18px;margin:12px 0;background:linear-gradient(125deg,rgba(126,91,239,.12),rgba(50,191,230,.07))}
+.pr80GoalTile h3{overflow-wrap:anywhere;margin:0 0 6px}
+.pr80GoalTile progress{width:100%;height:13px;accent-color:#8572f9}
+.pr80GoalTile small{display:block;margin:5px 0}
+.pr80Grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pr80Grid label{min-width:0}
+.pr80Grid input{width:100%;min-width:0;box-sizing:border-box}
+.pr80GoalActions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.pr80GoalActions button{flex:1 1 105px;margin:0}
+.pr80Forecast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pr80Forecast div{border:1px solid rgba(133,114,249,.28);padding:10px;border-radius:12px;overflow-wrap:anywhere}
+.pr80Forecast strong{display:block;font-size:1.15rem;margin-top:5px}
+.pr80GoalTile ul{padding-inline-start:20px;max-height:220px;overflow:auto}
+@media(max-width:380px){.pr80Grid,.pr80Forecast{grid-template-columns:1fr}}

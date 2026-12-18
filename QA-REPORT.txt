@@ -1,12 +1,8 @@
-Candidate QA: 53 inherited checks and 5 new engine cases passed in this edition. Desktop Chromium (full: 1280px), or phone-size Chromium (lite: 393px and 320px), passed the stated flows. No real Safari/iPhone, staging backend, or live financial data was tested.
-
---- Original V76 report ---
-V76 BUSINESS CENTER / RECEIPT — DEVELOPER QA
-Per edition: 13 regional + 7 storage + 12 sync engine/contract + 6 simulated
-sync UI + 9 business/receipt engine + 6 simulated business UI = 53 passing.
-The new UI simulation exercises the actual event handlers with mock DOM,
-automatic calculation, invalidation, file download/reopen, malformed import,
-receipt generation/download, clearing and inactive actions. Chromium could
-not launch (missing browser executable); not visual or live-device QA.
-No real data, real browser/iPhone rendering, live staging auth, database
-execution, actual payment verification, or deployed web/production service.
+V80 SAVINGS & PAYDAY — DEVELOPER QA
+Date 2026-12-18
+BASE V79 Premium Liquid Glass Full Web, private developer preview.
+106 named automated checks passed:
+9 friendly-assistant; 7 storage; 12 staging sync engine; 6 staging sync UI; 9 business/receipt engine; 6 business/receipt UI; 18 premium experience; 16 regional/locale/legal; 5 automation; 4 calculator; 14 new goal/payday checks.
+V80 tests: integer-cent arithmetic, deposits/withdrawals/progress, dates and duplicate records, overdraw and unavailable data rejection, paycheck estimation (past due and upcoming bills; exclude completed, optional bills and previously recorded planned income), draft and history persistence, opt-in due reminders, backup export/restore, invalid backup and corrupt storage preservation, authorized workspace isolation.
+Static validation: 1,238 unique HTML IDs, 73 scripts, every executable inline and external JS parses, referenced CSS/JS/offline asset paths exist, release sequence matches. Existing primary legal draft hashes remain unchanged.
+Automated DOM tests simulate handlers, not real browser rendering. No actual iPhone/Safari testing or deployed backend, no bank/credit or provider cancellation, real conversational model/voice/SMS, or server-based account recovery. English-only V80 planning screen; selected locale formats USD. All preview data must be fictional.
