@@ -1,47 +1,47 @@
-#prChatMascot .pr88BuddyFrame{
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88BuddyFrame{
  position:relative;width:100%;height:100%;min-width:0;min-height:0;
  animation:pr81Float 5s ease-in-out infinite;
  filter:drop-shadow(0 0 9px #af94ff66);
 }
-#prChatMascot [data-look="1"] .pr88BuddyFrame{filter:hue-rotate(-35deg) drop-shadow(0 0 9px #a1ffdf66)}
-#prChatMascot [data-look="2"] .pr88BuddyFrame{filter:hue-rotate(28deg) drop-shadow(0 0 9px #ff9cdd77)}
-#prChatMascot [data-body-style="round"] .pr88BuddyFrame{scale:1.08 .98}
-#prChatMascot [data-body-style="tall"] .pr88BuddyFrame{scale:.92 1.06}
-#prChatMascot [data-body-style="petite"] .pr88BuddyFrame{scale:.91 .88}
-#poStudio #prChatMascot .pr88BuddyFrame .pr81PremiumImage{
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-look="1"] .pr88BuddyFrame{filter:hue-rotate(-35deg) drop-shadow(0 0 9px #a1ffdf66)}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-look="2"] .pr88BuddyFrame{filter:hue-rotate(28deg) drop-shadow(0 0 9px #ff9cdd77)}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-body-style="round"] .pr88BuddyFrame{scale:1.08 .98}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-body-style="tall"] .pr88BuddyFrame{scale:.92 1.06}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-body-style="petite"] .pr88BuddyFrame{scale:.91 .88}
+:is(#poStudio,#prCompDialog,#prBuddyCall) :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88BuddyFrame .pr81PremiumImage{
  position:absolute;inset:0;scale:none;filter:none;animation:none!important;
 }
-#prChatMascot .pr88Face{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#prChatMascot :is(.pr88Eyes,.pr88Mouth,.pr88HandProp,[data-pr88-glyph]){display:none}
-#poStudio:has(.pr88BuddyFrame) #pr87HeroProp{display:none}
-#poStudio[data-pr87-reaction="typing"] #prChatMascot .pr88Eyes,
-#poStudio[data-po-speaking="active"] #prChatMascot :is(.pr88Eyes,.pr88Mouth),
-#poStudio[data-pr88-hand-prop]:not([data-pr88-hand-prop=""]) #prChatMascot .pr88HandProp,
-#poStudio[data-pr88-hand-prop="saving"] #prChatMascot [data-pr88-glyph="saving"],
-#poStudio[data-pr88-hand-prop="purchase"] #prChatMascot [data-pr88-glyph="purchase"],
-#poStudio[data-pr88-hand-prop="budget"] #prChatMascot [data-pr88-glyph="budget"],
-#poStudio[data-pr88-hand-prop="trip"] #prChatMascot [data-pr88-glyph="trip"],
-#poStudio[data-pr88-hand-prop="bill"] #prChatMascot [data-pr88-glyph="bill"]{display:inline}
-#poStudio[data-pr87-reaction="reply"] #prChatMascot .pr88BuddyFrame{animation:pr87Reply .8s ease-in-out 1}
-#poStudio[data-po-speaking="active"] #prChatMascot .pr88BuddyFrame{animation:pr87Speaking 1.1s ease-in-out infinite}
-#prChatMascot .pr88Pupil{transform-box:fill-box;transform-origin:center;animation:pr88Blink 5.8s ease-in-out infinite}
-#prChatMascot .pr88MouthShape{transform-origin:389px 298px;animation:pr88Speak .68s ease-in-out infinite}
-#prChatMascot .pr88HandProp{transform-origin:653px 175px;animation:pr88Prop 2.6s ease-in-out infinite}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88Face{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) :is(.pr88Eyes,.pr88Mouth,.pr88HandProp,[data-pr88-glyph]){display:none}
+:is(#poStudio,#prCompDialog,#prBuddyCall):has(.pr88BuddyFrame) #pr87HeroProp{display:none}
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr87-reaction="typing"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88Eyes,
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-po-speaking="active"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) :is(.pr88Eyes,.pr88Mouth),
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-hand-prop]:not([data-pr88-hand-prop=""]) :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88HandProp,
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-hand-prop="saving"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-pr88-glyph="saving"],
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-hand-prop="purchase"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-pr88-glyph="purchase"],
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-hand-prop="budget"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-pr88-glyph="budget"],
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-hand-prop="trip"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-pr88-glyph="trip"],
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-hand-prop="bill"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-pr88-glyph="bill"]{display:inline}
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr87-reaction="reply"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88BuddyFrame{animation:pr87Reply .8s ease-in-out 1}
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-po-speaking="active"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88BuddyFrame{animation:pr87Speaking 1.1s ease-in-out infinite}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88Pupil{transform-box:fill-box;transform-origin:center;animation:pr88Blink 5.8s ease-in-out infinite}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88MouthShape{transform-origin:389px 298px;animation:pr88Speak .68s ease-in-out infinite}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88HandProp{transform-origin:653px 175px;animation:pr88Prop 2.6s ease-in-out infinite}
 @keyframes pr88Blink{0%,56%,61%,100%{transform:scaleY(1)}58.5%{transform:scaleY(.12)}}
 @keyframes pr88Speak{0%,100%{transform:scale(.86,.38)}32%{transform:scale(1,1)}62%{transform:scale(.91,.62)}}
 @keyframes pr88Prop{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
 @media(prefers-reduced-motion:reduce){
- #poStudio #prChatMascot :is(.pr88BuddyFrame,.pr88Pupil,.pr88MouthShape,.pr88HandProp){animation:none!important}
- #poStudio #prChatMascot :is(.pr88Eyes,.pr88Mouth){display:none!important}
+ :is(#poStudio,#prCompDialog,#prBuddyCall) :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) :is(.pr88BuddyFrame,.pr88Pupil,.pr88MouthShape,.pr88HandProp){animation:none!important}
+ :is(#poStudio,#prCompDialog,#prBuddyCall) :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) :is(.pr88Eyes,.pr88Mouth){display:none!important}
 }
 
 /* Independent wrist cutout, anchored at the original wrist attachment. */
-#prChatMascot .pr88WaveArt{display:none}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88WaveArt{display:none}
 @media (prefers-reduced-motion:no-preference){
- #poStudio[data-pr88-wave="yes"] #prChatMascot .pr88BuddyFrame[data-pr88-wave-ready="yes"] .pr88WaveArt{display:inline}
- #poStudio[data-pr88-wave="yes"] #prChatMascot .pr88BuddyFrame{animation:none}
- #poStudio[data-pr88-wave="yes"] #prChatMascot .pr88BuddyFrame[data-pr88-wave-ready="yes"] > img{visibility:hidden}
- #poStudio[data-pr88-wave="yes"] #prChatMascot .pr88Wrist{transform-origin:566px 389px;animation:pr88HandWave 1.12s ease-in-out both}
+ :is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-wave="yes"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88BuddyFrame[data-pr88-wave-ready="yes"] .pr88WaveArt{display:inline}
+ :is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-wave="yes"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88BuddyFrame{animation:none}
+ :is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-wave="yes"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88BuddyFrame[data-pr88-wave-ready="yes"] > img{visibility:hidden}
+ :is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-wave="yes"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88Wrist{transform-origin:566px 389px;animation:pr88HandWave 1.12s ease-in-out both}
 }
 @keyframes pr88HandWave{
  0%,100%{transform:rotate(0)}
@@ -50,12 +50,48 @@
 }
 
 /* Device-supplied word timing, when available; otherwise keep the soft loop. */
-#poStudio[data-pr88-speech-cue] #prChatMascot .pr88MouthShape{animation:none;transition:transform 75ms ease-out}
-#poStudio[data-pr88-speech-cue="closed"] #prChatMascot .pr88MouthShape{transform:scale(.92,.18)}
-#poStudio[data-pr88-speech-cue="rest"] #prChatMascot .pr88MouthShape{transform:scale(.88,.35)}
-#poStudio[data-pr88-speech-cue="wide"] #prChatMascot .pr88MouthShape{transform:scale(1.13,.65)}
-#poStudio[data-pr88-speech-cue="open"] #prChatMascot .pr88MouthShape{transform:scale(1,1)}
-#poStudio[data-pr88-speech-cue="round"] #prChatMascot .pr88MouthShape{transform:scale(.73,.95)}
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-speech-cue] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88MouthShape{animation:none;transition:transform 75ms ease-out}
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-speech-cue="closed"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88MouthShape{transform:scale(.92,.18)}
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-speech-cue="rest"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88MouthShape{transform:scale(.88,.35)}
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-speech-cue="wide"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88MouthShape{transform:scale(1.13,.65)}
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-speech-cue="open"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88MouthShape{transform:scale(1,1)}
+:is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-speech-cue="round"] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88MouthShape{transform:scale(.73,.95)}
 @media(prefers-reduced-motion:reduce){
- #poStudio[data-pr88-speech-cue] #prChatMascot .pr88MouthShape{transition:none}
+ :is(#poStudio,#prCompDialog,#prBuddyCall)[data-pr88-speech-cue] :is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) .pr88MouthShape{transition:none}
 }
+
+/* The Studio wrapper owns motion; keep its layers aligned. */
+#prCompHero[data-comp-tone=slow] .pr88Face{animation:none}
+#prCompHero .pr88BuddyFrame > img{margin:0}
+@media(prefers-reduced-motion:no-preference){
+ #prBuddyCall[data-bc-connected="yes"] #prBuddyCallAvatar .pr88Eyes{display:inline}
+ #prBuddyCall[data-bc-connected="yes"]:not([data-po-speaking]) #prBuddyCallAvatar .pr88BuddyFrame{animation:prBuddyListen 5.8s ease-in-out infinite}
+}
+@keyframes prBuddyListen{0%,100%{transform:translateY(0) rotate(0)}45%,65%{transform:translateY(-2px) rotate(-2deg)}}
+/* The real incoming audio level changes mouth opening; no audio or samples are stored. */
+@media(prefers-reduced-motion:no-preference){
+ #prBuddyCall[style*="--bc-mouth"][data-po-speaking="active"] #prBuddyCallAvatar .pr88MouthShape{
+  animation:none;scale:.96 var(--bc-mouth, .45);transform-origin:389px 298px;
+  transition:scale 90ms ease-out;
+ }
+}
+
+/* Character-only layers. The default artwork, intro, and homepage remain original. */
+.pr88Face :is([data-buddy-costume],[data-buddy-hair],[data-buddy-charm]){display:none}
+[data-costume="hoodie"] .pr88Face [data-buddy-costume="hoodie"],
+[data-costume="jacket"] .pr88Face [data-buddy-costume="jacket"],
+[data-costume="sweater"] .pr88Face [data-buddy-costume="sweater"],
+[data-glass-hair="swoop"] .pr88Face [data-buddy-hair="swoop"],
+[data-glass-hair="curls"] .pr88Face [data-buddy-hair="curls"],
+[data-glass-hair="bun"] .pr88Face [data-buddy-hair="bun"],
+[data-charm="glasses"] .pr88Face [data-buddy-charm="glasses"],
+[data-charm="headphones"] .pr88Face [data-buddy-charm="headphones"],
+[data-charm="bow"] .pr88Face [data-buddy-charm="bow"]{display:inline}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-look="3"] .pr88BuddyFrame{filter:hue-rotate(-61deg) saturate(1.34) drop-shadow(0 0 9px #80c5ff70)}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-look="4"] .pr88BuddyFrame{filter:hue-rotate(102deg) saturate(1.28) drop-shadow(0 0 9px #ffbf9578)}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-look="5"] .pr88BuddyFrame{filter:hue-rotate(38deg) saturate(1.5) drop-shadow(0 0 9px #af82ff75)}
+:is(#prChatMascot,#prCompHero,#prBuddyCallAvatar) [data-look="6"] .pr88BuddyFrame{filter:hue-rotate(-20deg) saturate(.48) brightness(1.18) drop-shadow(0 0 9px #d4ecff85)}
+#prCompLooks [data-look="3"] img{filter:hue-rotate(-61deg) saturate(1.34)}
+#prCompLooks [data-look="4"] img{filter:hue-rotate(102deg) saturate(1.28)}
+#prCompLooks [data-look="5"] img{filter:hue-rotate(38deg) saturate(1.5)}
+#prCompLooks [data-look="6"] img{filter:hue-rotate(-20deg) saturate(.48) brightness(1.18)}

@@ -1,4 +1,4 @@
-# Pocket Resolve V88 Private QA Preview 12
+# Pocket Resolve V88 Private QA Preview 16
 Private browser QA package; not a native iPhone install and not a public release. Test on a separate authorized staging origin with fictional data. Do not overwrite the live site or clear Safari website data. Keep the existing build as a fallback.
 
 Changes prompted by the iPhone screenshot:
@@ -27,3 +27,11 @@ Preview 10 changes Money Monitor’s local transaction review. Generic apple.com
 Preview 11 fixes the Buddy Studio phone layout: original mascot and caption span the first row; controls sit underneath. Device voice preview filters known novelty voices and does not play a cloud voice. Future live voice is visibly unavailable and stored preferences can still be changed in an optional collapsed section. Nothing enables a live call, microphone, service or billing.
 
 Preview 12 changes Buddy’s chat layout: a compact original mascot at the top on phones, distinct left/right bubbles, clear Help and Chat tools, and one visible message box near the bottom on tested phone-sized views. Optional history remains off by default and is under Chat tools. Voice, reminder, consent and help features are not removed. This private package is separate from the hosted Preview 11 device test. No live deployment, call or cost.
+
+Preview 13 adds “Through a date I choose” to Money Check. Use a known payday or any date from today through the next 30 calendar days (inclusive). This view is not a bank balance or an inferred payday. Past dates remain separate; the date filter is temporary and never written into a bill, reminder, profile, or backup. The private Studio test site remains unchanged.
+
+Preview 14 removes the manual Wave and Pose buttons. Buddy waves when you open the Studio, floats at rest, and moves his mouth during the device voice sample. The chat keeps its existing automatic reactions. iPhone Reduce Motion suppresses animation. The voice preview uses a slightly slower default pace, honors explicit speed and pitch adjustments, and now speaks with the voice selected in the voice panel instead of silently substituting the saved Studio voice. The sample has an Italian greeting. These are device voice improvements, not a new voice engine or live calls.
+
+Preview 15 is the private live-voice engineering candidate. See VOICE-STAGING-HANDOFF.md. The testing package includes a separately hosted broker contract and consent-first call flow with automatic listening and talking movement, not an activated service. Google calls and sound were not tested. No secrets or paid accounts are included.
+
+Preview 16 makes the mouth opening follow the incoming call’s audio level and settle during pauses, instead of relying entirely on a repeating animation. It estimates output energy locally where the browser supplies it, falls back to the browser’s direct audio level or provider speech events, ignores microphone/outbound audio, and honors Reduce Motion. It does not record samples or add calls. The focused level tests and phone-size browser test use synthetic data; the real local-peer loopback was attempted but its ICE handshake did not complete in this sandbox. Real Google audio and physical iPhone QA are still pending.

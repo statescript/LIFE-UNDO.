@@ -221,3 +221,5 @@ html[data-theme] #screen-pockora #poStudio .pockoraBubble strong{color:inherit}
 }
 html[data-theme] #screen-pockora #poStudio .pr88ChatUtility>#pr84Support{margin:0;padding-block:0}
 html[data-theme] #screen-pockora #poStudio .pr88ChatUtility>#pr84Support>summary{display:list-item;padding-block:10px}
+
+@media(max-width:660px){#prCompDialog .pr79StageRow > .pr79ControlRail{grid-template-columns:repeat(2,minmax(0,1fr))}}

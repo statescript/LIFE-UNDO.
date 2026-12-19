@@ -121,7 +121,7 @@ $('pr79Import').onchange=async e=>{
 };
 $('pr79MenuCustomize').onclick=()=>{if(!scope())return;closeNavDrawer();showScreen('pockora');$('pr79Customize').click()};
 $('pr79Delete').onclick=()=>{if(scope()&&confirm('Delete local drafts, calculation history, saved chat and reminders? Existing committed budgets and financial records are not affected.')){for(const k of ['drafts','entry-draft','calc','calc-draft','chat','chat-opt','reminders'])clear(k);toast(t('saved'));setupChat();renderReminderNotices();window.PRCalc?.refreshHistory?.();refreshNoticeBadge()}};
-for(const [id,cls] of [['pr79Wave','pr79Waving'],['pr79Pose','pr79Posing']])$(id).onclick=()=>{const m=$('prCompHero').querySelector('.pr79Avatar');if(m){m.classList.remove(cls);void m.offsetWidth;m.classList.add(cls);setTimeout(()=>m.classList.remove(cls),3000)}};
+
 function readCalc(){return E.validateHistory(read('calc',[]))}
 function saveCalc(expression,result){const rows=readCalc();rows.unshift({expression,result,at:Date.now()});return write('calc',E.validateHistory(rows))}
 const api={beforeNavigation,afterNavigation,updateDock,localize,queueHome,restoreEntry,restoreBudgetDraft:()=>restoreDraft('budget'),clearHousing,chatBubble,restoreChat,clearChat,reply,unknown,getReminders,openReminders,t,scope,read,write,clear,readCalc,saveCalc,renderReminderNotices};

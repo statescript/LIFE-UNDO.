@@ -37,3 +37,33 @@ Open Assistant → Chat tools → Customize. Portrait and caption should span th
 
 ## Conversation-first Buddy layout
 On the Assistant tab, check that the composer is visible without a scroll on a typical portrait iPhone viewport. Send a fictional message, scroll back, and use Jump to latest. Chat tools still includes Customize and optional local history; Get help now is outside it. Check light/dark, larger text and physical keyboard opening; test the unchanged live-voice availability message.
+
+## Money Check through a chosen date
+Use fictional data. Open Money Check and switch from the 7-day range to “Through a date I choose.” Pick a date with a known fictional renewal or planned bill and confirm that date is included, later entries are excluded, and expected income isn’t presented as money already received. Check overdue as a separate list and then switch back to the preset.
+
+## Automatic Buddy movement and voice (Preview 14)
+- Open **Assistant → Chat tools → Customize**. Buddy should wave on his own. Wave and Pose buttons are gone. The full mascot and readable caption should be visible.
+- Choose **Voice → Preview voice**. Buddy should move his mouth only while the sample plays. Stop it and pick another available device voice. Check the sound on iPhone. No audio should play until you ask it to.
+- Repeat after turning on Reduce Motion. The voice sample should still work, without animation. Voice quality depends on the voices iPhone makes available. Do not test live voice; it is not connected.
+
+## Buddy voice choices (Preview 17)
+- Use a separate private test host and confirm Settings → App version says “V88 Private QA Preview 17.” Open Assistant → Chat tools → Customize → Voice.
+- On a fresh test workspace, the first sample should be the high-pitched, conversational Buddy. Choose an optional voice; it must stay silent until tapping Play. Close Studio or switch steps while playing: sound should stop. Reopen and confirm the choice is remembered. Re-select Buddy at any time.
+- After one online load, repeat while offline. Check VoiceOver can find the chooser and Play control. These English recordings do not alter device read-aloud or enable a live call. Do not clear website data.
+
+## Buddy appearance (Preview 18)
+On a separate private test host, open Assistant → Chat tools → Customize → Look. Change glass color, clothing, hair and accessory independently; verify each updates Buddy immediately. Choose and clear gender without changing the look. Confirm the chat mascot matches and the original comes back with Aurora, Original look, Smooth glass, and None. Check that the homepage and intro still use the original art. Leave live Safari website data alone.
+
+## Distress replies (Preview 19)
+In a private test workspace, test “I’m freaking out.” Expect a short acknowledgment and a Get help now button, not a financial menu. Check that opening help does not dial or text. Test only with fictional phrases and do not tap emergency numbers for testing. The small phrase set is not crisis monitoring or therapy and requires broader safety/language review before public launch.
+
+## Voice languages, accents, and no-card demo (Preview 22)
+- From language selection, choose a display language, then select a country. Verify currency comes from the country rather than the language. The setup currency preview does not convert or rewrite existing financial records.
+- Use Voice settings to play a clip matching the selected language. Try both English (US/UK) and Spanish (Spain/Latin America) accents. German and Arabic offer matching installed device voices when available, without falling back to English. Confirm that changing language stops the old clip. Try iPhone VoiceOver and offline sample playback; do not test live voice.
+- Before legal setup or from Home, tap Try the free demo. Confirm it requires no card or account, shows only fictional records, and closes without saving anything or changing eligibility. Review the sample draft and confirm it cannot send or charge. App Store release and billing are not included.
+
+## Money left after bills (Preview 23)
+In Money Check on an isolated private host, choose a cutoff and try fictional cash $100.25, two unpaid bills totaling $41, and $9.99 of additional costs. The estimate should show $49.26 remaining even if a future paycheck or refund appears elsewhere in the review. Try $35 cash to see the $15.99 shortfall. Change the cutoff and check the old estimate clears. Navigate away and return: both inputs should be empty.
+
+## Refund feedback (Preview 24)
+Create a fictional refund. Record a partial payment after checking that it posted, then record the remaining amount. Confirm the first update states what is still expected and only the final update has the full-recorded acknowledgment. Enable Reduce Motion and verify the text still appears without movement. Close/reopen the case or reload: the acknowledgment should not replay. Check VoiceOver, and do not enter real transaction details or clear Safari data.

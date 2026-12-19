@@ -1,0 +1,5 @@
+# Pocket Resolve V88 Private QA Preview 22 (2026121831)
+
+Cumulative voice localization and no-card guided demo, based on the previously delivered Preview 20. English has US/UK recordings, Spanish has Spain/Latin America, and there are also French, Italian, Brazilian Portuguese, Hindi and Mandarin samples. German and Arabic still rely on compatible installed device voices for on-device playback; no substitution with English. Buddy’s prerecorded Voice Studio speech follows selected app language. This is not live voice or full app-wide translation. Existing currency setup follows country and does not relabel saved records or exchange amounts. Existing eligibility gates unchanged.
+
+The free walkthrough is accessible from setup and Home. Only fictional data teaches receipt review, $80 promised/$30 received/$50 outstanding, and a sample follow-up. It collects nothing, saves nothing, and does not send, start trials, renew, or charge. Paid options are a future product plan, not a checkout or Apple release. Preview 20 is the prior delivered rollback archive. Keep testing separate from production; physical iPhone checks remain open.

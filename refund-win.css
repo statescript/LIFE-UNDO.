@@ -1,0 +1,11 @@
+#prRefundWin[hidden]{display:none}
+.prRefundWin{display:flex;align-items:flex-start;gap:.65rem;flex-wrap:wrap;margin:.6rem 0;padding:.8rem;border:1px solid currentColor;border-radius:1rem;color:var(--text);background:var(--panel)}
+.prRefundWin>div{flex:1;min-width:9rem}
+.prRefundWin p{margin:.25rem 0 0}
+.prRefundWinIcon{display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid currentColor;border-radius:50%;font-weight:800;flex:none}
+.prRefundWin button{min-height:44px}
+.prRefundWinSr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ .prRefundWin[data-complete="true"] .prRefundWinIcon{animation:prRefundWinNudge .42s ease-out 1}
+ @keyframes prRefundWinNudge{0%{scale:.92}55%{scale:1.08}100%{scale:1}}
+}

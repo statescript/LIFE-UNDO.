@@ -1,0 +1,5 @@
+# Pocket Resolve V88 Private QA Preview 23 (2026121832)
+
+Money Check now includes What’s left after bills? Use fictional data only in this preview. Select a review window (including any chosen date), enter cash already available after pending amounts, and enter other costs and cushion. The estimate subtracts uncompleted Bill Planner bills due through the cutoff, including past-due bills, plus the other amount. It does not add expected income or promised refunds. The estimator does not automatically add Watchlist totals to avoid double-counting a renewal listed in Bill Planner; account manually for any renewal not included there.
+
+The private US-NY preview uses USD and labels the result as an estimate or shortfall, not a verified balance or permission to spend. Inputs stay in memory only and clear on navigation, hiding, or page exit. Invalid/unavailable Bill Planner records suppress the card. Preview 22 is the rollback archive. No live backend, provider, subscriptions, or production behavior changed. Do not clear Safari data or deploy the archive to the live app.
