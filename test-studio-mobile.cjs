@@ -54,6 +54,7 @@ const server=http.createServer((req,res)=>{
  }
  await page.setViewportSize({width:393,height:740});
  await dialog.locator('[data-pr79-step="2"]').click();
+ await dialog.locator('.pr87LocalFallback summary').click();
  const chooser=dialog.locator('#prCompVoice'), later=dialog.locator('.pr87VoiceChoices');
  assert(!(await later.evaluate(e=>e.open)));
  assert(await chooser.isVisible());

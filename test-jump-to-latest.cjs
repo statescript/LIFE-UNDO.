@@ -100,7 +100,8 @@ const server=http.createServer((req,res)=>{
  assert(rect.y<content.y+content.height && rect.y+rect.height<=content.y+content.height+10);
  await page.evaluate(()=>{document.documentElement.style.fontSize='200%'});
  assert(await subtitle.evaluate(e=>e.scrollWidth<=e.clientWidth));
- const rig=page.locator('.pr88BuddyFrame');
+ // Inspect the chat mascot only; newer builds also mount a call-dialog mascot.
+ const rig=page.locator('#prChatMascot .pr88BuddyFrame');
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.evaluate(()=>{$('poStudio').dataset.pr88Wave='yes';document.querySelector('#prChatMascot .pr88BuddyFrame').removeAttribute('data-pr88-wave-ready')});
  assert(await art.isVisible());

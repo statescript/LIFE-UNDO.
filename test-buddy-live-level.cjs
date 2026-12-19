@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const {incomingRms:calc}=require('../app/buddy-call.js');
+const row=(energy,duration,audioLevel)=>({id:'rx',kind:'audio',type:'inbound-rtp',totalAudioEnergy:energy,totalSamplesDuration:duration,audioLevel});
+let x=calc([row(.05,.2)],new Map());assert.equal(x.peak,null);
+x=calc([row(.067,.3)],x.next);assert.ok(Math.abs(x.peak-Math.sqrt(.17))<1e-7);
+x=calc([row(.067,.4)],x.next);assert.equal(x.peak,0);
+x=calc([row(.001,.05,.2)],x.next);assert.equal(x.peak,.2);
+x=calc([row(undefined,undefined,9)],x.next);assert.equal(x.peak,1);
+x=calc([{...row(0,1,1),kind:'video'},{...row(0,1,1),type:'outbound-rtp'}],x.next);assert.equal(x.peak,null);
+console.log('PASS inbound energy delta, silence, counter reset, level fallback, clamps, ignores camera and outbound audio');

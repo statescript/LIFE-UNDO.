@@ -61,7 +61,7 @@ const server=http.createServer((req,res)=>{
  assert(!/123456/.test(await log.innerText()));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
- assert(await page.evaluate(async()=>(await caches.keys()).includes('lifeundo-v88-private-qa-2026121821:%2F')));
+ assert(await page.evaluate(async()=>(await caches.keys()).includes('lifeundo-v88-private-qa-2026121833:%2F')));
  await page.context().setOffline(true);await page.reload();
  await page.evaluate(()=>showScreen('pockora'));
  await log.waitFor();await ask('Ciao');
